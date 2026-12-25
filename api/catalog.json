@@ -1,0 +1,1582 @@
+{
+  "cases": [
+    {
+      "assess": null,
+      "category": "credentials",
+      "controls": [
+        {
+          "control": "Risk-based and step-up authentication",
+          "covers": [
+            "impossible-travel"
+          ],
+          "id": "risk-based-auth",
+          "kind": "prevent"
+        },
+        {
+          "control": "Lock down recovery and notify on changes",
+          "covers": [
+            "mfa-reset-anomaly"
+          ],
+          "id": "recovery-hardening",
+          "kind": "detect"
+        }
+      ],
+      "frameworks": [
+        {
+          "framework": "attack",
+          "id": "T1078",
+          "name": "Valid Accounts"
+        },
+        {
+          "framework": "attack",
+          "id": "T1586",
+          "name": "Compromise Accounts"
+        }
+      ],
+      "id": "account-takeover",
+      "indicators": [
+        {
+          "id": "impossible-travel",
+          "signal": "Sign-in from an impossible or unusual location",
+          "weight": 3
+        },
+        {
+          "id": "mfa-reset-anomaly",
+          "signal": "Unexpected MFA or recovery-method change",
+          "weight": 2
+        }
+      ],
+      "name_cs": "Account takeover",
+      "name_en": "Account takeover",
+      "references": [
+        "https://attack.mitre.org/techniques/T1078/"
+      ],
+      "summary_cs": "Prevzeti kontroly nad cizim uctem.",
+      "summary_en": "Taking control of another persons account."
+    },
+    {
+      "assess": null,
+      "category": "ai",
+      "controls": [
+        {
+          "control": "Scope agent permissions and require approval",
+          "covers": [
+            "out-of-scope-action"
+          ],
+          "id": "scoped-permissions",
+          "kind": "prevent"
+        },
+        {
+          "control": "Audit and bound every agent action",
+          "covers": [
+            "untrusted-tool-input",
+            "out-of-scope-action"
+          ],
+          "id": "action-audit",
+          "kind": "detect"
+        }
+      ],
+      "frameworks": [
+        {
+          "framework": "owasp-llm",
+          "id": "LLM08",
+          "name": "Excessive Agency"
+        }
+      ],
+      "id": "ai-agent-hijacking",
+      "indicators": [
+        {
+          "id": "untrusted-tool-input",
+          "signal": "Agent acts on untrusted tool or web content",
+          "weight": 3
+        },
+        {
+          "id": "out-of-scope-action",
+          "signal": "Agent takes an action outside its scope",
+          "weight": 3
+        }
+      ],
+      "name_cs": "AI agent hijacking",
+      "name_en": "AI agent hijacking",
+      "references": [
+        "https://atlas.mitre.org/"
+      ],
+      "summary_cs": "Neopravnene ovlivneni chovani autonomniho agenta.",
+      "summary_en": "Unauthorised influence over an autonomous agents behaviour."
+    },
+    {
+      "assess": null,
+      "category": "ai",
+      "controls": [
+        {
+          "control": "Approval gates for consequential actions",
+          "covers": [
+            "excessive-agency"
+          ],
+          "id": "human-in-the-loop",
+          "kind": "prevent"
+        },
+        {
+          "control": "Bound rate, depth and tool scope",
+          "covers": [
+            "unbounded-loop",
+            "excessive-agency"
+          ],
+          "id": "rate-and-depth-bounds",
+          "kind": "prevent"
+        }
+      ],
+      "frameworks": [
+        {
+          "framework": "owasp-llm",
+          "id": "LLM08",
+          "name": "Excessive Agency"
+        }
+      ],
+      "id": "autonomous-agent-abuse",
+      "indicators": [
+        {
+          "id": "excessive-agency",
+          "signal": "Agent granted more autonomy than needed",
+          "weight": 3
+        },
+        {
+          "id": "unbounded-loop",
+          "signal": "Agent loops or fans out without bounds",
+          "weight": 2
+        }
+      ],
+      "name_cs": "Autonomous agent abuse",
+      "name_en": "Autonomous agent abuse",
+      "references": [
+        "https://atlas.mitre.org/"
+      ],
+      "summary_cs": "Zneuziti autonomie softwarovych agentu ke skodlivym operacim.",
+      "summary_en": "Misusing agent autonomy for harmful operations."
+    },
+    {
+      "assess": null,
+      "category": "credentials",
+      "controls": [
+        {
+          "control": "Protect credential stores and least privilege",
+          "covers": [
+            "lsass-access"
+          ],
+          "id": "credential-guard",
+          "kind": "prevent"
+        },
+        {
+          "control": "Scan repos and logs for secrets",
+          "covers": [
+            "cred-in-code"
+          ],
+          "id": "secret-scanning",
+          "kind": "detect"
+        }
+      ],
+      "frameworks": [
+        {
+          "framework": "attack",
+          "id": "T1003",
+          "name": "OS Credential Dumping"
+        },
+        {
+          "framework": "attack",
+          "id": "T1555",
+          "name": "Credentials from Password Stores"
+        }
+      ],
+      "id": "credential-theft",
+      "indicators": [
+        {
+          "id": "lsass-access",
+          "signal": "Suspicious access to credential stores",
+          "weight": 3
+        },
+        {
+          "id": "cred-in-code",
+          "signal": "Secrets found in code, logs or config",
+          "weight": 2
+        }
+      ],
+      "name_cs": "Credential theft",
+      "name_en": "Credential theft",
+      "references": [
+        "https://attack.mitre.org/techniques/T1003/"
+      ],
+      "summary_cs": "Odcizeni autentizacnich udaju.",
+      "summary_en": "Stealing authentication credentials."
+    },
+    {
+      "assess": null,
+      "category": "harm",
+      "controls": [
+        {
+          "control": "Use platform blocking, filtering and reporting",
+          "covers": [
+            "abusive-messages"
+          ],
+          "id": "platform-controls",
+          "kind": "prevent"
+        },
+        {
+          "control": "Support process and escalation to authorities",
+          "covers": [
+            "brigading",
+            "abusive-messages"
+          ],
+          "id": "support-and-escalation",
+          "kind": "respond"
+        }
+      ],
+      "frameworks": [
+        {
+          "framework": "attack",
+          "id": "T1656",
+          "name": "Impersonation"
+        }
+      ],
+      "id": "cyberharassment",
+      "indicators": [
+        {
+          "id": "abusive-messages",
+          "signal": "Sustained abusive or threatening messages",
+          "weight": 3
+        },
+        {
+          "id": "brigading",
+          "signal": "Coordinated group harassment",
+          "weight": 2
+        }
+      ],
+      "name_cs": "Cyberharassment",
+      "name_en": "Cyberharassment",
+      "references": [
+        "https://www.cisa.gov/"
+      ],
+      "summary_cs": "Obtezovani prostrednictvim digitalnich kanalu.",
+      "summary_en": "Harassment through digital channels."
+    },
+    {
+      "assess": null,
+      "category": "harm",
+      "controls": [
+        {
+          "control": "Lock down accounts, location and privacy settings",
+          "covers": [
+            "persistent-tracking"
+          ],
+          "id": "privacy-lockdown",
+          "kind": "prevent"
+        },
+        {
+          "control": "Preserve evidence and report to authorities",
+          "covers": [
+            "multi-channel-contact",
+            "persistent-tracking"
+          ],
+          "id": "evidence-and-report",
+          "kind": "respond"
+        }
+      ],
+      "frameworks": [
+        {
+          "framework": "attack",
+          "id": "T1591",
+          "name": "Gather Victim Org Information"
+        }
+      ],
+      "id": "cyberstalking",
+      "indicators": [
+        {
+          "id": "persistent-tracking",
+          "signal": "Persistent tracking of a persons activity",
+          "weight": 3
+        },
+        {
+          "id": "multi-channel-contact",
+          "signal": "Unwanted contact across many channels",
+          "weight": 2
+        }
+      ],
+      "name_cs": "Cyberstalking",
+      "name_en": "Cyberstalking",
+      "references": [
+        "https://www.cisa.gov/"
+      ],
+      "summary_cs": "Opakovane nezadouci digitalni sledovani a obtezovani.",
+      "summary_en": "Repeated unwanted digital surveillance and harassment."
+    },
+    {
+      "assess": null,
+      "category": "impact",
+      "controls": [
+        {
+          "control": "Offline, immutable, tested backups",
+          "covers": [
+            "bulk-deletion"
+          ],
+          "id": "immutable-backups",
+          "kind": "respond"
+        },
+        {
+          "control": "Append-only, shipped-off-host logs",
+          "covers": [
+            "log-tampering",
+            "bulk-deletion"
+          ],
+          "id": "append-only-logs",
+          "kind": "detect"
+        }
+      ],
+      "frameworks": [
+        {
+          "framework": "attack",
+          "id": "T1485",
+          "name": "Data Destruction"
+        }
+      ],
+      "id": "data-destruction",
+      "indicators": [
+        {
+          "id": "bulk-deletion",
+          "signal": "Bulk deletion or wiping of data",
+          "weight": 3
+        },
+        {
+          "id": "log-tampering",
+          "signal": "Logs cleared to hide destruction",
+          "weight": 2
+        }
+      ],
+      "name_cs": "Data destruction",
+      "name_en": "Data destruction",
+      "references": [
+        "https://attack.mitre.org/techniques/T1485/"
+      ],
+      "summary_cs": "Umyslne niceni digitalnich informaci.",
+      "summary_en": "Deliberate destruction of digital information."
+    },
+    {
+      "assess": null,
+      "category": "exfiltration",
+      "controls": [
+        {
+          "control": "Data-loss prevention on egress paths",
+          "covers": [
+            "large-egress"
+          ],
+          "id": "dlp-egress",
+          "kind": "prevent"
+        },
+        {
+          "control": "Baseline and alert on egress anomalies",
+          "covers": [
+            "large-egress",
+            "staging-archive"
+          ],
+          "id": "egress-baselining",
+          "kind": "detect"
+        }
+      ],
+      "frameworks": [
+        {
+          "framework": "attack",
+          "id": "T1041",
+          "name": "Exfiltration Over C2 Channel"
+        },
+        {
+          "framework": "attack",
+          "id": "T1567",
+          "name": "Exfiltration Over Web Service"
+        }
+      ],
+      "id": "data-exfiltration",
+      "indicators": [
+        {
+          "id": "large-egress",
+          "signal": "Unusual large outbound transfer",
+          "weight": 3
+        },
+        {
+          "id": "staging-archive",
+          "signal": "Data staged and archived before egress",
+          "weight": 2
+        }
+      ],
+      "name_cs": "Data exfiltration",
+      "name_en": "Data exfiltration",
+      "references": [
+        "https://attack.mitre.org/techniques/T1041/"
+      ],
+      "summary_cs": "Neopravneny prenos duvernych dat.",
+      "summary_en": "Unauthorised transfer of confidential data."
+    },
+    {
+      "assess": null,
+      "category": "ai",
+      "controls": [
+        {
+          "control": "Vet and track data provenance",
+          "covers": [
+            "tainted-source"
+          ],
+          "id": "data-provenance",
+          "kind": "prevent"
+        },
+        {
+          "control": "Validate datasets and detect drift",
+          "covers": [
+            "label-anomaly",
+            "tainted-source"
+          ],
+          "id": "dataset-validation",
+          "kind": "detect"
+        }
+      ],
+      "frameworks": [
+        {
+          "framework": "owasp-llm",
+          "id": "LLM03",
+          "name": "Training Data Poisoning"
+        },
+        {
+          "framework": "atlas",
+          "id": "AML.T0020",
+          "name": "Poison Training Data"
+        }
+      ],
+      "id": "data-poisoning",
+      "indicators": [
+        {
+          "id": "tainted-source",
+          "signal": "Training or retrieval data from an untrusted source",
+          "weight": 3
+        },
+        {
+          "id": "label-anomaly",
+          "signal": "Anomalous labels or distribution shift",
+          "weight": 2
+        }
+      ],
+      "name_cs": "Data poisoning",
+      "name_en": "Data poisoning",
+      "references": [
+        "https://owasp.org/www-project-top-10-for-large-language-model-applications/"
+      ],
+      "summary_cs": "Naruseni integrity dat pouzivanych systemem AI.",
+      "summary_en": "Corrupting the integrity of data used by an AI system."
+    },
+    {
+      "assess": null,
+      "category": "impact",
+      "controls": [
+        {
+          "control": "File and record integrity monitoring",
+          "covers": [
+            "unexpected-write",
+            "integrity-mismatch"
+          ],
+          "id": "integrity-monitoring",
+          "kind": "detect"
+        },
+        {
+          "control": "Sign and verify critical records",
+          "covers": [
+            "integrity-mismatch"
+          ],
+          "id": "signed-records",
+          "kind": "prevent"
+        }
+      ],
+      "frameworks": [
+        {
+          "framework": "attack",
+          "id": "T1565",
+          "name": "Data Manipulation"
+        }
+      ],
+      "id": "data-tampering",
+      "indicators": [
+        {
+          "id": "unexpected-write",
+          "signal": "Unexpected writes to records or stored data",
+          "weight": 3
+        },
+        {
+          "id": "integrity-mismatch",
+          "signal": "Checksums or signatures no longer match",
+          "weight": 3
+        }
+      ],
+      "name_cs": "Data tampering",
+      "name_en": "Data tampering",
+      "references": [
+        "https://attack.mitre.org/techniques/T1565/"
+      ],
+      "summary_cs": "Neopravnena manipulace s obsahem dat.",
+      "summary_en": "Unauthorised manipulation of data content."
+    },
+    {
+      "assess": null,
+      "category": "social",
+      "controls": [
+        {
+          "control": "Liveness checks and callback verification",
+          "covers": [
+            "urgent-voice-request"
+          ],
+          "id": "liveness-and-callback",
+          "kind": "prevent"
+        },
+        {
+          "control": "Media provenance and detection tooling",
+          "covers": [
+            "synthetic-media"
+          ],
+          "id": "provenance-checks",
+          "kind": "detect"
+        }
+      ],
+      "frameworks": [
+        {
+          "framework": "attack",
+          "id": "T1656",
+          "name": "Impersonation"
+        }
+      ],
+      "id": "deepfake-abuse",
+      "indicators": [
+        {
+          "id": "synthetic-media",
+          "signal": "Audio or video that appears synthetic",
+          "weight": 3
+        },
+        {
+          "id": "urgent-voice-request",
+          "signal": "Urgent request by cloned voice or video",
+          "weight": 3
+        }
+      ],
+      "name_cs": "Deepfake abuse",
+      "name_en": "Deepfake abuse",
+      "references": [
+        "https://www.cisa.gov/"
+      ],
+      "summary_cs": "Zneuziti syntetickeho obrazu, videa ci hlasu.",
+      "summary_en": "Misuse of synthetic image, video or voice."
+    },
+    {
+      "assess": null,
+      "category": "availability",
+      "controls": [
+        {
+          "control": "Upstream DDoS scrubbing and rate limits",
+          "covers": [
+            "traffic-flood"
+          ],
+          "id": "upstream-scrubbing",
+          "kind": "prevent"
+        },
+        {
+          "control": "Autoscaling and load shedding",
+          "covers": [
+            "resource-exhaustion",
+            "traffic-flood"
+          ],
+          "id": "autoscale-and-shed",
+          "kind": "respond"
+        }
+      ],
+      "frameworks": [
+        {
+          "framework": "attack",
+          "id": "T1498",
+          "name": "Network Denial of Service"
+        },
+        {
+          "framework": "attack",
+          "id": "T1499",
+          "name": "Endpoint Denial of Service"
+        }
+      ],
+      "id": "denial-of-service",
+      "indicators": [
+        {
+          "id": "traffic-flood",
+          "signal": "Sudden flood of traffic or requests",
+          "weight": 3
+        },
+        {
+          "id": "resource-exhaustion",
+          "signal": "Resource exhaustion on a service",
+          "weight": 2
+        }
+      ],
+      "name_cs": "Denial of service",
+      "name_en": "Denial of service",
+      "references": [
+        "https://attack.mitre.org/techniques/T1498/"
+      ],
+      "summary_cs": "Naruseni dostupnosti digitalnich sluzeb.",
+      "summary_en": "Disrupting the availability of digital services."
+    },
+    {
+      "assess": null,
+      "category": "impact",
+      "controls": [
+        {
+          "control": "Extortion incident and legal playbook",
+          "covers": [
+            "extortion-demand"
+          ],
+          "id": "incident-playbook",
+          "kind": "respond"
+        },
+        {
+          "control": "Reduce leakable exposure and segment data",
+          "covers": [
+            "proof-of-access"
+          ],
+          "id": "exposure-reduction",
+          "kind": "prevent"
+        }
+      ],
+      "frameworks": [
+        {
+          "framework": "attack",
+          "id": "T1657",
+          "name": "Financial Theft"
+        }
+      ],
+      "id": "digital-extortion",
+      "indicators": [
+        {
+          "id": "extortion-demand",
+          "signal": "A demand backed by threat of leak or damage",
+          "weight": 3
+        },
+        {
+          "id": "proof-of-access",
+          "signal": "Attacker shows proof of access or data",
+          "weight": 2
+        }
+      ],
+      "name_cs": "Digital extortion",
+      "name_en": "Digital extortion",
+      "references": [
+        "https://attack.mitre.org/techniques/T1657/"
+      ],
+      "summary_cs": "Vydirani prostrednictvim digitalnich prostredku.",
+      "summary_en": "Extortion carried out by digital means."
+    },
+    {
+      "assess": null,
+      "category": "influence",
+      "controls": [
+        {
+          "control": "Monitor narratives and coordinated behaviour",
+          "covers": [
+            "coordinated-amplification",
+            "false-narrative"
+          ],
+          "id": "narrative-monitoring",
+          "kind": "detect"
+        },
+        {
+          "control": "Prepared facts and rapid rebuttal process",
+          "covers": [
+            "false-narrative"
+          ],
+          "id": "rapid-rebuttal",
+          "kind": "respond"
+        }
+      ],
+      "frameworks": [
+        {
+          "framework": "disarm",
+          "id": "DISARM",
+          "name": "DISARM disinformation framework"
+        }
+      ],
+      "id": "disinformation",
+      "indicators": [
+        {
+          "id": "coordinated-amplification",
+          "signal": "Coordinated inauthentic amplification",
+          "weight": 3
+        },
+        {
+          "id": "false-narrative",
+          "signal": "A false narrative targeting the org",
+          "weight": 2
+        }
+      ],
+      "name_cs": "Disinformation",
+      "name_en": "Disinformation",
+      "references": [
+        "https://www.disarm.foundation/"
+      ],
+      "summary_cs": "Sireni umyslne nepravdivych informaci.",
+      "summary_en": "Spreading deliberately false information."
+    },
+    {
+      "assess": null,
+      "category": "harm",
+      "controls": [
+        {
+          "control": "Minimise exposed personal data",
+          "covers": [
+            "aggregated-pii"
+          ],
+          "id": "footprint-minimisation",
+          "kind": "prevent"
+        },
+        {
+          "control": "Monitoring and rapid takedown process",
+          "covers": [
+            "public-release",
+            "aggregated-pii"
+          ],
+          "id": "takedown-process",
+          "kind": "respond"
+        }
+      ],
+      "frameworks": [
+        {
+          "framework": "attack",
+          "id": "T1591",
+          "name": "Gather Victim Org Information"
+        }
+      ],
+      "id": "doxxing",
+      "indicators": [
+        {
+          "id": "aggregated-pii",
+          "signal": "Private identifying data compiled from sources",
+          "weight": 3
+        },
+        {
+          "id": "public-release",
+          "signal": "Private data posted publicly",
+          "weight": 3
+        }
+      ],
+      "name_cs": "Doxxing",
+      "name_en": "Doxxing",
+      "references": [
+        "https://www.cisa.gov/"
+      ],
+      "summary_cs": "Zverejnovani soukromych identifikacnich udaju bez souhlasu.",
+      "summary_en": "Publishing private identifying data without consent."
+    },
+    {
+      "assess": null,
+      "category": "fraud",
+      "controls": [
+        {
+          "control": "Out-of-band verification of payment changes",
+          "covers": [
+            "payment-redirect"
+          ],
+          "id": "payment-verification",
+          "kind": "prevent"
+        },
+        {
+          "control": "Transaction anomaly analytics",
+          "covers": [
+            "anomalous-transaction",
+            "payment-redirect"
+          ],
+          "id": "fraud-analytics",
+          "kind": "detect"
+        }
+      ],
+      "frameworks": [
+        {
+          "framework": "attack",
+          "id": "T1657",
+          "name": "Financial Theft"
+        }
+      ],
+      "id": "financial-fraud",
+      "indicators": [
+        {
+          "id": "payment-redirect",
+          "signal": "Payment or invoice details changed",
+          "weight": 3
+        },
+        {
+          "id": "anomalous-transaction",
+          "signal": "Transactions outside normal pattern",
+          "weight": 2
+        }
+      ],
+      "name_cs": "Financial fraud",
+      "name_en": "Financial fraud",
+      "references": [
+        "https://attack.mitre.org/techniques/T1657/"
+      ],
+      "summary_cs": "Podvodne jednani zpusobujici financni skodu.",
+      "summary_en": "Fraudulent conduct causing financial loss."
+    },
+    {
+      "assess": null,
+      "category": "fraud",
+      "controls": [
+        {
+          "control": "Monitor for new accounts and breach exposure",
+          "covers": [
+            "new-account-anomaly"
+          ],
+          "id": "identity-monitoring",
+          "kind": "detect"
+        },
+        {
+          "control": "Strong identity proofing at onboarding",
+          "covers": [
+            "identity-doc-reuse"
+          ],
+          "id": "strong-id-proofing",
+          "kind": "prevent"
+        }
+      ],
+      "frameworks": [
+        {
+          "framework": "attack",
+          "id": "T1589",
+          "name": "Gather Victim Identity Information"
+        },
+        {
+          "framework": "attack",
+          "id": "T1586",
+          "name": "Compromise Accounts"
+        }
+      ],
+      "id": "identity-theft",
+      "indicators": [
+        {
+          "id": "new-account-anomaly",
+          "signal": "Accounts or credit opened in the subjects name",
+          "weight": 3
+        },
+        {
+          "id": "identity-doc-reuse",
+          "signal": "Leaked identity documents reused elsewhere",
+          "weight": 2
+        }
+      ],
+      "name_cs": "Identity theft",
+      "name_en": "Identity theft",
+      "references": [
+        "https://attack.mitre.org/techniques/T1589/"
+      ],
+      "summary_cs": "Neopravnene vyuziti cizi identity.",
+      "summary_en": "Unauthorised use of another persons identity."
+    },
+    {
+      "assess": null,
+      "category": "social",
+      "controls": [
+        {
+          "control": "Publish and use verified official channels",
+          "covers": [
+            "spoofed-identity"
+          ],
+          "id": "verified-channels",
+          "kind": "prevent"
+        },
+        {
+          "control": "Monitor for brand and executive abuse",
+          "covers": [
+            "brand-abuse",
+            "spoofed-identity"
+          ],
+          "id": "brand-monitoring",
+          "kind": "detect"
+        }
+      ],
+      "frameworks": [
+        {
+          "framework": "attack",
+          "id": "T1656",
+          "name": "Impersonation"
+        }
+      ],
+      "id": "impersonation",
+      "indicators": [
+        {
+          "id": "spoofed-identity",
+          "signal": "Messages or profiles that spoof a trusted party",
+          "weight": 3
+        },
+        {
+          "id": "brand-abuse",
+          "signal": "Brand or executive name abused",
+          "weight": 2
+        }
+      ],
+      "name_cs": "Impersonation",
+      "name_en": "Impersonation",
+      "references": [
+        "https://attack.mitre.org/techniques/T1656/"
+      ],
+      "summary_cs": "Vydavani se za jinou osobu nebo organizaci.",
+      "summary_en": "Posing as another person or organisation."
+    },
+    {
+      "assess": null,
+      "category": "insider",
+      "controls": [
+        {
+          "control": "Least privilege and joiner-mover-leaver process",
+          "covers": [
+            "abnormal-access"
+          ],
+          "id": "least-privilege",
+          "kind": "prevent"
+        },
+        {
+          "control": "User-behaviour analytics on sensitive data",
+          "covers": [
+            "mass-download",
+            "abnormal-access"
+          ],
+          "id": "uba-monitoring",
+          "kind": "detect"
+        }
+      ],
+      "frameworks": [
+        {
+          "framework": "attack",
+          "id": "T1078",
+          "name": "Valid Accounts"
+        }
+      ],
+      "id": "insider-threat",
+      "indicators": [
+        {
+          "id": "abnormal-access",
+          "signal": "Access outside role, hours or need",
+          "weight": 3
+        },
+        {
+          "id": "mass-download",
+          "signal": "Mass download before departure",
+          "weight": 2
+        }
+      ],
+      "name_cs": "Insider threat",
+      "name_en": "Insider threat",
+      "references": [
+        "https://attack.mitre.org/techniques/T1078/"
+      ],
+      "summary_cs": "Zneuziti legitimniho pristupu opravnenou osobou.",
+      "summary_en": "Misuse of legitimate access by an authorised person."
+    },
+    {
+      "assess": null,
+      "category": "malware",
+      "controls": [
+        {
+          "control": "Application control and signed code only",
+          "covers": [
+            "unsigned-execution"
+          ],
+          "id": "app-control",
+          "kind": "prevent"
+        },
+        {
+          "control": "EDR process and network telemetry",
+          "covers": [
+            "unsigned-execution",
+            "c2-beacon"
+          ],
+          "id": "edr-telemetry",
+          "kind": "detect"
+        }
+      ],
+      "frameworks": [
+        {
+          "framework": "attack",
+          "id": "T1204",
+          "name": "User Execution"
+        },
+        {
+          "framework": "attack",
+          "id": "T1059",
+          "name": "Command and Scripting Interpreter"
+        }
+      ],
+      "id": "malware",
+      "indicators": [
+        {
+          "id": "unsigned-execution",
+          "signal": "Unsigned or unusual process execution",
+          "weight": 3
+        },
+        {
+          "id": "c2-beacon",
+          "signal": "Beaconing to an unknown external host",
+          "weight": 2
+        }
+      ],
+      "name_cs": "Malware",
+      "name_en": "Malware",
+      "references": [
+        "https://attack.mitre.org/techniques/T1204/"
+      ],
+      "summary_cs": "Software vykonavajici nezadouci nebo skodlive operace.",
+      "summary_en": "Software that performs unwanted or harmful operations."
+    },
+    {
+      "assess": null,
+      "category": "reconnaissance",
+      "controls": [
+        {
+          "control": "Minimise and review the public footprint",
+          "covers": [
+            "exposed-staff-data"
+          ],
+          "id": "data-minimisation",
+          "kind": "prevent"
+        },
+        {
+          "control": "Monitor your own public surface",
+          "covers": [
+            "exposed-tech-footprint",
+            "exposed-staff-data"
+          ],
+          "id": "surface-monitoring",
+          "kind": "detect"
+        }
+      ],
+      "frameworks": [
+        {
+          "framework": "attack",
+          "id": "T1591",
+          "name": "Gather Victim Org Information"
+        },
+        {
+          "framework": "attack",
+          "id": "T1593",
+          "name": "Search Open Websites and Domains"
+        }
+      ],
+      "id": "osint",
+      "indicators": [
+        {
+          "id": "exposed-staff-data",
+          "signal": "Staff names, roles and emails on public sites",
+          "weight": 2
+        },
+        {
+          "id": "exposed-tech-footprint",
+          "signal": "Subdomains, certificates and tech stack public",
+          "weight": 1
+        }
+      ],
+      "name_cs": "OSINT",
+      "name_en": "OSINT",
+      "references": [
+        "https://attack.mitre.org/tactics/TA0043/"
+      ],
+      "summary_cs": "Shromazdovani verejne dostupnych informaci.",
+      "summary_en": "Collecting publicly available information about a target."
+    },
+    {
+      "assess": null,
+      "category": "access",
+      "controls": [
+        {
+          "control": "Enforce DMARC, DKIM and SPF",
+          "covers": [
+            "lookalike-domain"
+          ],
+          "id": "dmarc-dkim-spf",
+          "kind": "prevent"
+        },
+        {
+          "control": "Phishing-resistant MFA FIDO2",
+          "covers": [
+            "credential-form"
+          ],
+          "id": "phishing-resistant-mfa",
+          "kind": "prevent"
+        },
+        {
+          "control": "Detonate links and attachments in a sandbox",
+          "covers": [
+            "lookalike-domain",
+            "credential-form"
+          ],
+          "id": "mail-detonation",
+          "kind": "detect"
+        }
+      ],
+      "frameworks": [
+        {
+          "framework": "attack",
+          "id": "T1566",
+          "name": "Phishing"
+        },
+        {
+          "framework": "capec",
+          "id": "CAPEC-98",
+          "name": "Phishing"
+        }
+      ],
+      "id": "phishing",
+      "indicators": [
+        {
+          "id": "lookalike-domain",
+          "signal": "Sender or link uses a lookalike domain",
+          "weight": 3
+        },
+        {
+          "id": "credential-form",
+          "signal": "Message drives the user to a credential form",
+          "weight": 2
+        }
+      ],
+      "name_cs": "Phishing",
+      "name_en": "Phishing",
+      "references": [
+        "https://attack.mitre.org/techniques/T1566/"
+      ],
+      "summary_cs": "Podvodna komunikace smerujici k ziskani citlivych udaju.",
+      "summary_en": "Deceptive messages aimed at obtaining sensitive data."
+    },
+    {
+      "assess": null,
+      "category": "privilege",
+      "controls": [
+        {
+          "control": "Patch and harden elevation paths",
+          "covers": [
+            "local-exploit"
+          ],
+          "id": "patch-and-harden",
+          "kind": "prevent"
+        },
+        {
+          "control": "Monitor and alert on elevation events",
+          "covers": [
+            "elevation-anomaly",
+            "local-exploit"
+          ],
+          "id": "elevation-monitoring",
+          "kind": "detect"
+        }
+      ],
+      "frameworks": [
+        {
+          "framework": "attack",
+          "id": "T1068",
+          "name": "Exploitation for Privilege Escalation"
+        },
+        {
+          "framework": "attack",
+          "id": "T1548",
+          "name": "Abuse Elevation Control Mechanism"
+        }
+      ],
+      "id": "privilege-escalation",
+      "indicators": [
+        {
+          "id": "elevation-anomaly",
+          "signal": "Unexpected elevation or token manipulation",
+          "weight": 3
+        },
+        {
+          "id": "local-exploit",
+          "signal": "Local exploit against a vulnerable component",
+          "weight": 2
+        }
+      ],
+      "name_cs": "Privilege escalation",
+      "name_en": "Privilege escalation",
+      "references": [
+        "https://attack.mitre.org/techniques/T1068/"
+      ],
+      "summary_cs": "Neopravnene ziskani vyssich systemovych opravneni.",
+      "summary_en": "Unauthorised gain of higher system privileges."
+    },
+    {
+      "assess": null,
+      "category": "reconnaissance",
+      "controls": [
+        {
+          "control": "Train staff on personal public-data hygiene",
+          "covers": [
+            "aggregated-identity"
+          ],
+          "id": "privacy-hygiene",
+          "kind": "prevent"
+        },
+        {
+          "control": "Review executives public exposure",
+          "covers": [
+            "aggregated-identity",
+            "behaviour-pattern"
+          ],
+          "id": "exposure-review",
+          "kind": "detect"
+        }
+      ],
+      "frameworks": [
+        {
+          "framework": "attack",
+          "id": "T1589",
+          "name": "Gather Victim Identity Information"
+        },
+        {
+          "framework": "attack",
+          "id": "T1591",
+          "name": "Gather Victim Org Information"
+        }
+      ],
+      "id": "profiling",
+      "indicators": [
+        {
+          "id": "aggregated-identity",
+          "signal": "Identity aggregated across many sources",
+          "weight": 2
+        },
+        {
+          "id": "behaviour-pattern",
+          "signal": "Routines and relationships inferred from public data",
+          "weight": 1
+        }
+      ],
+      "name_cs": "Profiling",
+      "name_en": "Profiling",
+      "references": [
+        "https://attack.mitre.org/techniques/T1589/"
+      ],
+      "summary_cs": "Vytvareni informacniho profilu subjektu.",
+      "summary_en": "Building an information profile of a subject."
+    },
+    {
+      "assess": null,
+      "category": "ai",
+      "controls": [
+        {
+          "control": "Treat retrieved content as data, not instructions",
+          "covers": [
+            "instruction-in-content"
+          ],
+          "id": "content-isolation",
+          "kind": "prevent"
+        },
+        {
+          "control": "Output filtering and policy guardrails",
+          "covers": [
+            "guardrail-bypass",
+            "instruction-in-content"
+          ],
+          "id": "output-guardrails",
+          "kind": "detect"
+        }
+      ],
+      "frameworks": [
+        {
+          "framework": "owasp-llm",
+          "id": "LLM01",
+          "name": "Prompt Injection"
+        },
+        {
+          "framework": "atlas",
+          "id": "AML.T0051",
+          "name": "LLM Prompt Injection"
+        }
+      ],
+      "id": "prompt-injection",
+      "indicators": [
+        {
+          "id": "instruction-in-content",
+          "signal": "Instructions embedded in data or web content",
+          "weight": 3
+        },
+        {
+          "id": "guardrail-bypass",
+          "signal": "Output that bypasses the system prompt",
+          "weight": 2
+        }
+      ],
+      "name_cs": "Prompt injection",
+      "name_en": "Prompt injection",
+      "references": [
+        "https://owasp.org/www-project-top-10-for-large-language-model-applications/"
+      ],
+      "summary_cs": "Manipulace instrukcemi zpracovavanymi AI systemem.",
+      "summary_en": "Manipulating instructions processed by an AI system."
+    },
+    {
+      "assess": null,
+      "category": "impact",
+      "controls": [
+        {
+          "control": "Offline, immutable, tested backups",
+          "covers": [
+            "mass-file-rename",
+            "shadow-copy-deletion"
+          ],
+          "id": "immutable-backups",
+          "kind": "respond"
+        },
+        {
+          "control": "Canary files and mass-change detection",
+          "covers": [
+            "mass-file-rename"
+          ],
+          "id": "ransomware-canaries",
+          "kind": "detect"
+        }
+      ],
+      "frameworks": [
+        {
+          "framework": "attack",
+          "id": "T1486",
+          "name": "Data Encrypted for Impact"
+        }
+      ],
+      "id": "ransomware",
+      "indicators": [
+        {
+          "id": "mass-file-rename",
+          "signal": "Rapid mass file rename or encryption",
+          "weight": 3
+        },
+        {
+          "id": "shadow-copy-deletion",
+          "signal": "Backups or shadow copies being deleted",
+          "weight": 3
+        }
+      ],
+      "name_cs": "Ransomware",
+      "name_en": "Ransomware",
+      "references": [
+        "https://attack.mitre.org/techniques/T1486/"
+      ],
+      "summary_cs": "Znepristupneni dat spojene s vydiranim.",
+      "summary_en": "Denial of access to data coupled with extortion."
+    },
+    {
+      "assess": null,
+      "category": "credentials",
+      "controls": [
+        {
+          "control": "Bind tokens to the device with short TTLs",
+          "covers": [
+            "token-reuse-elsewhere"
+          ],
+          "id": "token-binding",
+          "kind": "prevent"
+        },
+        {
+          "control": "HttpOnly, Secure, SameSite cookies and CSP",
+          "covers": [
+            "cookie-theft-signal"
+          ],
+          "id": "secure-cookies",
+          "kind": "prevent"
+        }
+      ],
+      "frameworks": [
+        {
+          "framework": "attack",
+          "id": "T1539",
+          "name": "Steal Web Session Cookie"
+        },
+        {
+          "framework": "attack",
+          "id": "T1563",
+          "name": "Remote Service Session Hijacking"
+        }
+      ],
+      "id": "session-hijacking",
+      "indicators": [
+        {
+          "id": "token-reuse-elsewhere",
+          "signal": "Session token used from a new device or IP",
+          "weight": 3
+        },
+        {
+          "id": "cookie-theft-signal",
+          "signal": "Malware or XSS reading session cookies",
+          "weight": 2
+        }
+      ],
+      "name_cs": "Session hijacking",
+      "name_en": "Session hijacking",
+      "references": [
+        "https://attack.mitre.org/techniques/T1539/"
+      ],
+      "summary_cs": "Neopravnene prevzeti autentizovane relace.",
+      "summary_en": "Unauthorised takeover of an authenticated session."
+    },
+    {
+      "assess": null,
+      "category": "social",
+      "controls": [
+        {
+          "control": "Recurring awareness training",
+          "covers": [
+            "pretext-contact"
+          ],
+          "id": "awareness-training",
+          "kind": "prevent"
+        },
+        {
+          "control": "Verify sensitive requests on a known channel",
+          "covers": [
+            "oob-verification-fail"
+          ],
+          "id": "callback-verification",
+          "kind": "prevent"
+        }
+      ],
+      "frameworks": [
+        {
+          "framework": "attack",
+          "id": "T1598",
+          "name": "Phishing for Information"
+        },
+        {
+          "framework": "attack",
+          "id": "T1656",
+          "name": "Impersonation"
+        }
+      ],
+      "id": "social-engineering",
+      "indicators": [
+        {
+          "id": "pretext-contact",
+          "signal": "Unexpected contact building a pretext or urgency",
+          "weight": 2
+        },
+        {
+          "id": "oob-verification-fail",
+          "signal": "Request that avoids normal verification channels",
+          "weight": 2
+        }
+      ],
+      "name_cs": "Social engineering",
+      "name_en": "Social engineering",
+      "references": [
+        "https://attack.mitre.org/techniques/T1598/"
+      ],
+      "summary_cs": "Manipulace cloveka za ucelem prekonani bezpecnostnich mechanismu.",
+      "summary_en": "Manipulating a person to bypass security mechanisms."
+    },
+    {
+      "assess": null,
+      "category": "surveillance",
+      "controls": [
+        {
+          "control": "Restrict access to input and capture APIs",
+          "covers": [
+            "input-capture-api"
+          ],
+          "id": "least-privilege-apis",
+          "kind": "prevent"
+        },
+        {
+          "control": "Detect covert capture behaviour",
+          "covers": [
+            "covert-capture",
+            "input-capture-api"
+          ],
+          "id": "behaviour-detection",
+          "kind": "detect"
+        }
+      ],
+      "frameworks": [
+        {
+          "framework": "attack",
+          "id": "T1056",
+          "name": "Input Capture"
+        },
+        {
+          "framework": "attack",
+          "id": "T1113",
+          "name": "Screen Capture"
+        }
+      ],
+      "id": "spyware",
+      "indicators": [
+        {
+          "id": "input-capture-api",
+          "signal": "Processes hooking keyboard or input APIs",
+          "weight": 3
+        },
+        {
+          "id": "covert-capture",
+          "signal": "Screen or audio captured without consent",
+          "weight": 2
+        }
+      ],
+      "name_cs": "Spyware",
+      "name_en": "Spyware",
+      "references": [
+        "https://attack.mitre.org/techniques/T1056/"
+      ],
+      "summary_cs": "Neopravnene sledovani digitalni aktivity.",
+      "summary_en": "Unauthorised monitoring of digital activity."
+    },
+    {
+      "assess": null,
+      "category": "supply-chain",
+      "controls": [
+        {
+          "control": "SBOM, pinning and provenance (SLSA)",
+          "covers": [
+            "unexpected-dependency"
+          ],
+          "id": "sbom-and-pinning",
+          "kind": "prevent"
+        },
+        {
+          "control": "Signed, reproducible builds and verification",
+          "covers": [
+            "build-tamper",
+            "unexpected-dependency"
+          ],
+          "id": "signed-builds",
+          "kind": "detect"
+        }
+      ],
+      "frameworks": [
+        {
+          "framework": "attack",
+          "id": "T1195",
+          "name": "Supply Chain Compromise"
+        }
+      ],
+      "id": "supply-chain-attack",
+      "indicators": [
+        {
+          "id": "unexpected-dependency",
+          "signal": "Unexpected or unverified dependency or update",
+          "weight": 3
+        },
+        {
+          "id": "build-tamper",
+          "signal": "Build or signing pipeline tampered",
+          "weight": 3
+        }
+      ],
+      "name_cs": "Supply chain attack",
+      "name_en": "Supply chain attack",
+      "references": [
+        "https://attack.mitre.org/techniques/T1195/"
+      ],
+      "summary_cs": "Kompromitace prostrednictvim dodavatelskeho retezce.",
+      "summary_en": "Compromise through the supply chain."
+    }
+  ],
+  "count": 30,
+  "origin": "https://korczis.github.io/weapon-ceh-site"
+}

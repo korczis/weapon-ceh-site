@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CEH defensive technique catalog</title>
+<meta name="description" content="A data-driven, defensive catalog of 30 attacker techniques: knowledge, framework mapping and control-coverage scoring. Study and detection only.">
+<link rel="canonical" href="https://korczis.github.io/weapon-ceh-site/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="CEH defensive technique catalog">
+<meta property="og:description" content="A data-driven, defensive catalog of 30 attacker techniques: knowledge, framework mapping and control-coverage scoring. Study and detection only.">
+<meta property="og:url" content="https://korczis.github.io/weapon-ceh-site/">
+<meta property="og:site_name" content="CEH defensive catalog">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="CEH defensive technique catalog">
+<meta name="twitter:description" content="A data-driven, defensive catalog of 30 attacker techniques: knowledge, framework mapping and control-coverage scoring. Study and detection only.">
+<link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./assets/site.css">
+<script>try{var t=localStorage.getItem('color-theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme:dark)').matches))document.documentElement.classList.add('dark');}catch(e){}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","description":"A data-driven, defensive catalog of attacker techniques for CEH study and blue-team work.","name":"CEH defensive catalog","url":"https://korczis.github.io/weapon-ceh-site"}</script>
+<script defer src="./assets/echarts.js"></script><script defer src="./assets/app.js"></script></head>
+<body class="bg-neutral-primary-soft text-body antialiased">
+<a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:m-3 focus:rounded-base focus:bg-brand focus:px-4 focus:py-2 focus:text-white">Skip to content</a>
+<nav class="sticky top-0 z-40 border-b border-default bg-neutral-primary/90 backdrop-blur">
+  <div class="mx-auto flex h-16 max-w-5xl items-center justify-between px-4 sm:px-6">
+    <a href="./" class="flex min-h-11 items-center gap-2 font-semibold text-heading">
+      <span aria-hidden="true" class="inline-flex h-8 w-8 items-center justify-center rounded-base bg-brand text-white">C</span>
+      <span>CEH catalog</span>
+    </a>
+    <div class="flex items-center gap-1">
+      <a href="./#techniques" class="inline-flex min-h-11 items-center rounded-base px-3 text-sm font-medium text-body hover:bg-neutral-primary-medium">Techniques</a>
+      <a href="./#frameworks" class="inline-flex min-h-11 items-center rounded-base px-3 text-sm font-medium text-body hover:bg-neutral-primary-medium">Frameworks</a>
+      <a href="https://github.com/korczis/weapon-ceh-site" class="inline-flex min-h-11 items-center rounded-base px-3 text-sm font-medium text-body hover:bg-neutral-primary-medium">Source</a>
+      <button type="button" aria-label="Toggle dark mode"
+        onclick="var d=document.documentElement.classList.toggle('dark');try{localStorage.setItem('color-theme',d?'dark':'light');}catch(e){}"
+        class="inline-flex h-11 w-11 items-center justify-center rounded-base text-body hover:bg-neutral-primary-medium">
+        <svg class="h-5 w-5 dark:hidden" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm0 12a4 4 0 100-8 4 4 0 000 8zm7-4a1 1 0 01-1 1h-1a1 1 0 110-2h1a1 1 0 011 1zM5 10a1 1 0 01-1 1H3a1 1 0 110-2h1a1 1 0 011 1z"/></svg>
+        <svg class="hidden h-5 w-5 dark:block" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"/></svg>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<main id="main" class="mx-auto w-full max-w-5xl px-4 py-8 sm:px-6 lg:py-12">
+<section class="mb-10">
+  <p class="inline-flex items-center rounded-base bg-brand-subtle px-3 py-1 text-xs font-medium text-fg-brand">Defensive · 30 techniques</p>
+  <h1 class="mt-4 text-3xl font-bold tracking-tight text-heading sm:text-4xl">CEH technique catalog</h1>
+  <p class="mt-3 max-w-2xl text-lg text-body">Each technique is one module: knowledge, mapping to published frameworks (MITRE ATT&CK, MITRE ATLAS, DISARM, OWASP LLM), the indicators a defender observes, and the controls that prevent, detect or answer it. A coverage score shows how much of a technique your controls address.</p>
+  <p class="mt-3 max-w-2xl text-sm text-body-subtle">No page describes how to perform a technique. This is study and detection material only.</p>
+</section>
+<section id="frameworks" class="mb-12 scroll-mt-20 rounded-base border border-default bg-neutral-primary p-5">
+  <h2 class="text-xl font-semibold text-heading">Framework coverage</h2>
+  <p class="mt-1 text-sm text-body-subtle">How many techniques map to each published framework.</p>
+  <figure class="mt-4" data-chart="frameworks" data-series='[{&quot;name&quot;:&quot;MITRE ATLAS&quot;,&quot;value&quot;:2},{&quot;name&quot;:&quot;MITRE ATT&amp;CK&quot;,&quot;value&quot;:37},{&quot;name&quot;:&quot;MITRE CAPEC&quot;,&quot;value&quot;:1},{&quot;name&quot;:&quot;DISARM&quot;,&quot;value&quot;:1},{&quot;name&quot;:&quot;OWASP LLM Top 10&quot;,&quot;value&quot;:4}]' style="height:320px" role="img" aria-label="Techniques per framework"></figure>
+</section>
+<section id="techniques" class="scroll-mt-20"><h2 class="text-2xl font-bold text-heading">Techniques by category</h2><h3 class="mt-8 text-sm font-semibold uppercase tracking-wide text-body-subtle">access</h3>
+<ul class="mt-3 grid gap-4 sm:grid-cols-2"><li class="rounded-base border border-default bg-neutral-primary-soft p-4 transition hover:border-brand">
+  <a href="/techniques/phishing/" class="block min-h-11">
+    <div class="flex items-start justify-between gap-3">
+      <span class="font-semibold text-heading">Phishing</span>
+      <span class="shrink-0 rounded-base bg-success-soft px-2 py-0.5 text-xs font-medium text-success-strong">100% max cover</span>
+    </div>
+    <p class="mt-1 text-sm text-body">Deceptive messages aimed at obtaining sensitive data.</p>
+    <div class="mt-3 flex flex-wrap gap-1"><span class="rounded-base bg-neutral-primary-medium px-2 py-0.5 text-xs text-body">T1566</span> <span class="rounded-base bg-neutral-primary-medium px-2 py-0.5 text-xs text-body">CAPEC-98</span></div>
+  </a>
+</li></ul><h3 class="mt-8 text-sm font-semibold uppercase tracking-wide text-body-subtle">ai</h3>
+<ul class="mt-3 grid gap-4 sm:grid-cols-2"><li class="rounded-base border border-default bg-neutral-primary-soft p-4 transition hover:border-brand">
+  <a href="/techniques/ai-agent-hijacking/" class="block min-h-11">
+    <div class="flex items-start justify-between gap-3">
+      <span class="font-semibold text-heading">AI agent hijacking</span>
+      <span class="shrink-0 rounded-base bg-success-soft px-2 py-0.5 text-xs font-medium text-success-strong">100% max cover</span>
+    </div>
+    <p class="mt-1 text-sm text-body">Unauthorised influence over an autonomous agents behaviour.</p>
+    <div class="mt-3 flex flex-wrap gap-1"><span class="rounded-base bg-neutral-primary-medium px-2 py-0.5 text-xs text-body">LLM08</span></div>
+  </a>
+</li><li class="rounded-base border border-default bg-neutral-primary-soft p-4 transition hover:border-brand">
+  <a href="/techniques/autonomous-agent-abuse/" class="block min-h-11">
+    <div class="flex items-start justify-between gap-3">
+      <span class="font-semibold text-heading">Autonomous agent abuse</span>
+      <span class="shrink-0 rounded-base bg-success-soft px-2 py-0.5 text-xs font-medium text-success-strong">100% max cover</span>
+    </div>
+    <p class="mt-1 text-sm text-body">Misusing agent autonomy for harmful operations.</p>
+    <div class="mt-3 flex flex-wrap gap-1"><span class="rounded-base bg-neutral-primary-medium px-2 py-0.5 text-xs text-body">LLM08</span></div>
+  </a>
+</li><li class="rounded-base border border-default bg-neutral-primary-soft p-4 transition hover:border-brand">
+  <a href="/techniques/data-poisoning/" class="block min-h-11">
+    <div class="flex items-start justify-between gap-3">
+      <span class="font-semibold text-heading">Data poisoning</span>
+      <span class="shrink-0 rounded-base bg-success-soft px-2 py-0.5 text-xs font-medium text-success-strong">100% max cover</span>
+    </div>
+    <p class="mt-1 text-sm text-body">Corrupting the integrity of data used by an AI system.</p>
+    <div class="mt-3 flex flex-wrap gap-1"><span class="rounded-base bg-neutral-primary-medium px-2 py-0.5 text-xs text-body">LLM03</span> <span class="rounded-base bg-neutral-primary-medium px-2 py-0.5 text-xs text-body">AML.T0020</span></div>
+  </a>
+</li><li class="rounded-base border border-default bg-neutral-primary-soft p-4 transition hover:border-brand">
+  <a href="/techniques/prompt-injection/" class="block min-h-11">
+    <div class="flex items-start justify-between gap-3">
+      <span class="font-semibold text-heading">Prompt injection</span>
+      <span class="shrink-0 rounded-base bg-success-soft px-2 py-0.5 text-xs font-medium text-success-strong">100% max cover</span>
+    </div>
+    <p class="mt-1 text-sm text-body">Manipulating instructions processed by an AI system.</p>
+    <div class="mt-3 flex flex-wrap gap-1"><span class="rounded-base bg-neutral-primary-medium px-2 py-0.5 text-xs text-body">LLM01</span> <span class="rounded-base bg-neutral-primary-medium px-2 py-0.5 text-xs text-body">AML.T0051</span></div>
+  </a>
+</li></ul><h3 class="mt-8 text-sm font-semibold uppercase tracking-wide text-body-subtle">availability</h3>
+<ul class="mt-3 grid gap-4 sm:grid-cols-2"><li class="rounded-base border border-default bg-neutral-primary-soft p-4 transition hover:border-brand">
+  <a href="/techniques/denial-of-service/" class="block min-h-11">
+    <div class="flex items-start justify-between gap-3">
+      <span class="font-semibold text-heading">Denial of service</span>
+      <span class="shrink-0 rounded-base bg-success-soft px-2 py-0.5 text-xs font-medium text-success-strong">100% max cover</span>
+    </div>
+    <p class="mt-1 text-sm text-body">Disrupting the availability of digital services.</p>
+    <div class="mt-3 flex flex-wrap gap-1"><span class="rounded-base bg-neutral-primary-medium px-2 py-0.5 text-xs text-body">T1498</span> <span class="rounded-base bg-neutral-primary-medium px-2 py-0.5 text-xs text-body">T1499</span></div>
+  </a>
+</li></ul><h3 class="mt-8 text-sm font-semibold uppercase tracking-wide text-body-subtle">credentials</h3>
+<ul class="mt-3 grid gap-4 sm:grid-cols-2"><li class="rounded-base border border-default bg-neutral-primary-soft p-4 transition hover:border-brand">
+  <a href="/techniques/account-takeover/" class="block min-h-11">
+    <div class="flex items-start justify-between gap-3">
+      <span class="font-semibold text-heading">Account takeover</span>
+      <span class="shrink-0 rounded-base bg-success-soft px-2 py-0.5 text-xs font-medium text-success-strong">100% max cover</span>
+    </div>
+    <p class="mt-1 text-sm text-body">Taking control of another persons account.</p>
+    <div class="mt-3 flex flex-wrap gap-1"><span class="rounded-base bg-neutral-primary-medium px-2 py-0.5 text-xs text-body">T1078</span> <span class="rounded-base bg-neutral-primary-medium px-2 py-0.5 text-xs text-body">T1586</span></div>
+  </a>
+</li><li class="rounded-base border border-default bg-neutral-primary-soft p-4 transition hover:border-brand">
+  <a href="/techniques/credential-theft/" class="block min-h-11">
+    <div class="flex items-start justify-between gap-3">
+      <span class="font-semibold text-heading">Credential theft</span>
+      <span class="shrink-0 rounded-base bg-success-soft px-2 py-0.5 text-xs font-medium text-success-strong">100% max cover</span>
+    </div>
+    <p class="mt-1 text-sm text-body">Stealing authentication credentials.</p>
+    <div class="mt-3 flex flex-wrap gap-1"><span class="rounded-base bg-neutral-primary-medium px-2 py-0.5 text-xs text-body">T1003</span> <span class="rounded-base bg-neutral-primary-medium px-2 py-0.5 text-xs text-body">T1555</span></div>
+  </a>
+</li><li class="rounded-base border border-default bg-neutral-primary-soft p-4 transition hover:border-brand">
+  <a href="/techniques/session-hijacking/" class="block min-h-11">
+    <div class="flex items-start justify-between gap-3">
+      <span class="font-semibold text-heading">Session hijacking</span>
+      <span class="shrink-0 rounded-base bg-success-soft px-2 py-0.5 text-xs font-medium text-success-strong">100% max cover</span>
+    </div>
+    <p class="mt-1 text-sm text-body">Unauthorised takeover of an authenticated session.</p>
+    <div class="mt-3 flex flex-wrap gap-1"><span class="rounded-base bg-neutral-primary-medium px-2 py-0.5 text-xs text-body">T1539</span> <span class="rounded-base bg-neutral-primary-medium px-2 py-0.5 text-xs text-body">T1563</span></div>
+  </a>
+</li></ul><h3 class="mt-8 text-sm font-semibold uppercase tracking-wide text-body-subtle">exfiltration</h3>
+<ul class="mt-3 grid gap-4 sm:grid-cols-2"><li class="rounded-base border border-default bg-neutral-primary-soft p-4 transition hover:border-brand">
+  <a href="/techniques/data-exfiltration/" class="block min-h-11">
+    <div class="flex items-start justify-between gap-3">
+      <span class="font-semibold text-heading">Data exfiltration</span>
+      <span class="shrink-0 rounded-base bg-success-soft px-2 py-0.5 text-xs font-medium text-success-strong">100% max cover</span>
+    </div>
+    <p class="mt-1 text-sm text-body">Unauthorised transfer of confidential data.</p>
+    <div class="mt-3 flex flex-wrap gap-1"><span class="rounded-base bg-neutral-primary-medium px-2 py-0.5 text-xs text-body">T1041</span> <span class="rounded-base bg-neutral-primary-medium px-2 py-0.5 text-xs text-body">T1567</span></div>
+  </a>
+</li></ul><h3 class="mt-8 text-sm font-semibold uppercase tracking-wide text-body-subtle">fraud</h3>
+<ul class="mt-3 grid gap-4 sm:grid-cols-2"><li class="rounded-base border border-default bg-neutral-primary-soft p-4 transition hover:border-brand">
+  <a href="/techniques/financial-fraud/" class="block min-h-11">
+    <div class="flex items-start justify-between gap-3">
+      <span class="font-semibold text-heading">Financial fraud</span>
+      <span class="shrink-0 rounded-base bg-success-soft px-2 py-0.5 text-xs font-medium text-success-strong">100% max cover</span>
+    </div>
+    <p class="mt-1 text-sm text-body">Fraudulent conduct causing financial loss.</p>
+    <div class="mt-3 flex flex-wrap gap-1"><span class="rounded-base bg-neutral-primary-medium px-2 py-0.5 text-xs text-body">T1657</span></div>
+  </a>
+</li><li class="rounded-base border border-default bg-neutral-primary-soft p-4 transition hover:border-brand">
+  <a href="/techniques/identity-theft/" class="block min-h-11">
+    <div class="flex items-start justify-between gap-3">
+      <span class="font-semibold text-heading">Identity theft</span>
+      <span class="shrink-0 rounded-base bg-success-soft px-2 py-0.5 text-xs font-medium text-success-strong">100% max cover</span>
+    </div>
+    <p class="mt-1 text-sm text-body">Unauthorised use of another persons identity.</p>
+    <div class="mt-3 flex flex-wrap gap-1"><span class="rounded-base bg-neutral-primary-medium px-2 py-0.5 text-xs text-body">T1589</span> <span class="rounded-base bg-neutral-primary-medium px-2 py-0.5 text-xs text-body">T1586</span></div>
+  </a>
+</li></ul><h3 class="mt-8 text-sm font-semibold uppercase tracking-wide text-body-subtle">harm</h3>
+<ul class="mt-3 grid gap-4 sm:grid-cols-2"><li class="rounded-base border border-default bg-neutral-primary-soft p-4 transition hover:border-brand">
+  <a href="/techniques/cyberharassment/" class="block min-h-11">
+    <div class="flex items-start justify-between gap-3">
+      <span class="font-semibold text-heading">Cyberharassment</span>
+      <span class="shrink-0 rounded-base bg-success-soft px-2 py-0.5 text-xs font-medium text-success-strong">100% max cover</span>
+    </div>
+    <p class="mt-1 text-sm text-body">Harassment through digital channels.</p>
+    <div class="mt-3 flex flex-wrap gap-1"><span class="rounded-base bg-neutral-primary-medium px-2 py-0.5 text-xs text-body">T1656</span></div>
+  </a>
+</li><li class="rounded-base border border-default bg-neutral-primary-soft p-4 transition hover:border-brand">
+  <a href="/techniques/cyberstalking/" class="block min-h-11">
+    <div class="flex items-start justify-between gap-3">
+      <span class="font-semibold text-heading">Cyberstalking</span>
+      <span class="shrink-0 rounded-base bg-success-soft px-2 py-0.5 text-xs font-medium text-success-strong">100% max cover</span>
+    </div>
+    <p class="mt-1 text-sm text-body">Repeated unwanted digital surveillance and harassment.</p>
+    <div class="mt-3 flex flex-wrap gap-1"><span class="rounded-base bg-neutral-primary-medium px-2 py-0.5 text-xs text-body">T1591</span></div>
+  </a>
+</li><li class="rounded-base border border-default bg-neutral-primary-soft p-4 transition hover:border-brand">
+  <a href="/techniques/doxxing/" class="block min-h-11">
+    <div class="flex items-start justify-between gap-3">
+      <span class="font-semibold text-heading">Doxxing</span>
+      <span class="shrink-0 rounded-base bg-success-soft px-2 py-0.5 text-xs font-medium text-success-strong">100% max cover</span>
+    </div>
+    <p class="mt-1 text-sm text-body">Publishing private identifying data without consent.</p>
+    <div class="mt-3 flex flex-wrap gap-1"><span class="rounded-base bg-neutral-primary-medium px-2 py-0.5 text-xs text-body">T1591</span></div>
+  </a>
+</li></ul><h3 class="mt-8 text-sm font-semibold uppercase tracking-wide text-body-subtle">impact</h3>
+<ul class="mt-3 grid gap-4 sm:grid-cols-2"><li class="rounded-base border border-default bg-neutral-primary-soft p-4 transition hover:border-brand">
+  <a href="/techniques/data-destruction/" class="block min-h-11">
+    <div class="flex items-start justify-between gap-3">
+      <span class="font-semibold text-heading">Data destruction</span>
+      <span class="shrink-0 rounded-base bg-success-soft px-2 py-0.5 text-xs font-medium text-success-strong">100% max cover</span>
+    </div>
+    <p class="mt-1 text-sm text-body">Deliberate destruction of digital information.</p>
+    <div class="mt-3 flex flex-wrap gap-1"><span class="rounded-base bg-neutral-primary-medium px-2 py-0.5 text-xs text-body">T1485</span></div>
+  </a>
+</li><li class="rounded-base border border-default bg-neutral-primary-soft p-4 transition hover:border-brand">
+  <a href="/techniques/data-tampering/" class="block min-h-11">
+    <div class="flex items-start justify-between gap-3">
+      <span class="font-semibold text-heading">Data tampering</span>
+      <span class="shrink-0 rounded-base bg-success-soft px-2 py-0.5 text-xs font-medium text-success-strong">100% max cover</span>
+    </div>
+    <p class="mt-1 text-sm text-body">Unauthorised manipulation of data content.</p>
+    <div class="mt-3 flex flex-wrap gap-1"><span class="rounded-base bg-neutral-primary-medium px-2 py-0.5 text-xs text-body">T1565</span></div>
+  </a>
+</li><li class="rounded-base border border-default bg-neutral-primary-soft p-4 transition hover:border-brand">
+  <a href="/techniques/digital-extortion/" class="block min-h-11">
+    <div class="flex items-start justify-between gap-3">
+      <span class="font-semibold text-heading">Digital extortion</span>
+      <span class="shrink-0 rounded-base bg-success-soft px-2 py-0.5 text-xs font-medium text-success-strong">100% max cover</span>
+    </div>
+    <p class="mt-1 text-sm text-body">Extortion carried out by digital means.</p>
+    <div class="mt-3 flex flex-wrap gap-1"><span class="rounded-base bg-neutral-primary-medium px-2 py-0.5 text-xs text-body">T1657</span></div>
+  </a>
+</li><li class="rounded-base border border-default bg-neutral-primary-soft p-4 transition hover:border-brand">
+  <a href="/techniques/ransomware/" class="block min-h-11">
+    <div class="flex items-start justify-between gap-3">
+      <span class="font-semibold text-heading">Ransomware</span>
+      <span class="shrink-0 rounded-base bg-success-soft px-2 py-0.5 text-xs font-medium text-success-strong">100% max cover</span>
+    </div>
+    <p class="mt-1 text-sm text-body">Denial of access to data coupled with extortion.</p>
+    <div class="mt-3 flex flex-wrap gap-1"><span class="rounded-base bg-neutral-primary-medium px-2 py-0.5 text-xs text-body">T1486</span></div>
+  </a>
+</li></ul><h3 class="mt-8 text-sm font-semibold uppercase tracking-wide text-body-subtle">influence</h3>
+<ul class="mt-3 grid gap-4 sm:grid-cols-2"><li class="rounded-base border border-default bg-neutral-primary-soft p-4 transition hover:border-brand">
+  <a href="/techniques/disinformation/" class="block min-h-11">
+    <div class="flex items-start justify-between gap-3">
+      <span class="font-semibold text-heading">Disinformation</span>
+      <span class="shrink-0 rounded-base bg-success-soft px-2 py-0.5 text-xs font-medium text-success-strong">100% max cover</span>
+    </div>
+    <p class="mt-1 text-sm text-body">Spreading deliberately false information.</p>
+    <div class="mt-3 flex flex-wrap gap-1"><span class="rounded-base bg-neutral-primary-medium px-2 py-0.5 text-xs text-body">DISARM</span></div>
+  </a>
+</li></ul><h3 class="mt-8 text-sm font-semibold uppercase tracking-wide text-body-subtle">insider</h3>
+<ul class="mt-3 grid gap-4 sm:grid-cols-2"><li class="rounded-base border border-default bg-neutral-primary-soft p-4 transition hover:border-brand">
+  <a href="/techniques/insider-threat/" class="block min-h-11">
+    <div class="flex items-start justify-between gap-3">
+      <span class="font-semibold text-heading">Insider threat</span>
+      <span class="shrink-0 rounded-base bg-success-soft px-2 py-0.5 text-xs font-medium text-success-strong">100% max cover</span>
+    </div>
+    <p class="mt-1 text-sm text-body">Misuse of legitimate access by an authorised person.</p>
+    <div class="mt-3 flex flex-wrap gap-1"><span class="rounded-base bg-neutral-primary-medium px-2 py-0.5 text-xs text-body">T1078</span></div>
+  </a>
+</li></ul><h3 class="mt-8 text-sm font-semibold uppercase tracking-wide text-body-subtle">malware</h3>
+<ul class="mt-3 grid gap-4 sm:grid-cols-2"><li class="rounded-base border border-default bg-neutral-primary-soft p-4 transition hover:border-brand">
+  <a href="/techniques/malware/" class="block min-h-11">
+    <div class="flex items-start justify-between gap-3">
+      <span class="font-semibold text-heading">Malware</span>
+      <span class="shrink-0 rounded-base bg-success-soft px-2 py-0.5 text-xs font-medium text-success-strong">100% max cover</span>
+    </div>
+    <p class="mt-1 text-sm text-body">Software that performs unwanted or harmful operations.</p>
+    <div class="mt-3 flex flex-wrap gap-1"><span class="rounded-base bg-neutral-primary-medium px-2 py-0.5 text-xs text-body">T1204</span> <span class="rounded-base bg-neutral-primary-medium px-2 py-0.5 text-xs text-body">T1059</span></div>
+  </a>
+</li></ul><h3 class="mt-8 text-sm font-semibold uppercase tracking-wide text-body-subtle">privilege</h3>
+<ul class="mt-3 grid gap-4 sm:grid-cols-2"><li class="rounded-base border border-default bg-neutral-primary-soft p-4 transition hover:border-brand">
+  <a href="/techniques/privilege-escalation/" class="block min-h-11">
+    <div class="flex items-start justify-between gap-3">
+      <span class="font-semibold text-heading">Privilege escalation</span>
+      <span class="shrink-0 rounded-base bg-success-soft px-2 py-0.5 text-xs font-medium text-success-strong">100% max cover</span>
+    </div>
+    <p class="mt-1 text-sm text-body">Unauthorised gain of higher system privileges.</p>
+    <div class="mt-3 flex flex-wrap gap-1"><span class="rounded-base bg-neutral-primary-medium px-2 py-0.5 text-xs text-body">T1068</span> <span class="rounded-base bg-neutral-primary-medium px-2 py-0.5 text-xs text-body">T1548</span></div>
+  </a>
+</li></ul><h3 class="mt-8 text-sm font-semibold uppercase tracking-wide text-body-subtle">reconnaissance</h3>
+<ul class="mt-3 grid gap-4 sm:grid-cols-2"><li class="rounded-base border border-default bg-neutral-primary-soft p-4 transition hover:border-brand">
+  <a href="/techniques/osint/" class="block min-h-11">
+    <div class="flex items-start justify-between gap-3">
+      <span class="font-semibold text-heading">OSINT</span>
+      <span class="shrink-0 rounded-base bg-success-soft px-2 py-0.5 text-xs font-medium text-success-strong">100% max cover</span>
+    </div>
+    <p class="mt-1 text-sm text-body">Collecting publicly available information about a target.</p>
+    <div class="mt-3 flex flex-wrap gap-1"><span class="rounded-base bg-neutral-primary-medium px-2 py-0.5 text-xs text-body">T1591</span> <span class="rounded-base bg-neutral-primary-medium px-2 py-0.5 text-xs text-body">T1593</span></div>
+  </a>
+</li><li class="rounded-base border border-default bg-neutral-primary-soft p-4 transition hover:border-brand">
+  <a href="/techniques/profiling/" class="block min-h-11">
+    <div class="flex items-start justify-between gap-3">
+      <span class="font-semibold text-heading">Profiling</span>
+      <span class="shrink-0 rounded-base bg-success-soft px-2 py-0.5 text-xs font-medium text-success-strong">100% max cover</span>
+    </div>
+    <p class="mt-1 text-sm text-body">Building an information profile of a subject.</p>
+    <div class="mt-3 flex flex-wrap gap-1"><span class="rounded-base bg-neutral-primary-medium px-2 py-0.5 text-xs text-body">T1589</span> <span class="rounded-base bg-neutral-primary-medium px-2 py-0.5 text-xs text-body">T1591</span></div>
+  </a>
+</li></ul><h3 class="mt-8 text-sm font-semibold uppercase tracking-wide text-body-subtle">social</h3>
+<ul class="mt-3 grid gap-4 sm:grid-cols-2"><li class="rounded-base border border-default bg-neutral-primary-soft p-4 transition hover:border-brand">
+  <a href="/techniques/deepfake-abuse/" class="block min-h-11">
+    <div class="flex items-start justify-between gap-3">
+      <span class="font-semibold text-heading">Deepfake abuse</span>
+      <span class="shrink-0 rounded-base bg-success-soft px-2 py-0.5 text-xs font-medium text-success-strong">100% max cover</span>
+    </div>
+    <p class="mt-1 text-sm text-body">Misuse of synthetic image, video or voice.</p>
+    <div class="mt-3 flex flex-wrap gap-1"><span class="rounded-base bg-neutral-primary-medium px-2 py-0.5 text-xs text-body">T1656</span></div>
+  </a>
+</li><li class="rounded-base border border-default bg-neutral-primary-soft p-4 transition hover:border-brand">
+  <a href="/techniques/impersonation/" class="block min-h-11">
+    <div class="flex items-start justify-between gap-3">
+      <span class="font-semibold text-heading">Impersonation</span>
+      <span class="shrink-0 rounded-base bg-success-soft px-2 py-0.5 text-xs font-medium text-success-strong">100% max cover</span>
+    </div>
+    <p class="mt-1 text-sm text-body">Posing as another person or organisation.</p>
+    <div class="mt-3 flex flex-wrap gap-1"><span class="rounded-base bg-neutral-primary-medium px-2 py-0.5 text-xs text-body">T1656</span></div>
+  </a>
+</li><li class="rounded-base border border-default bg-neutral-primary-soft p-4 transition hover:border-brand">
+  <a href="/techniques/social-engineering/" class="block min-h-11">
+    <div class="flex items-start justify-between gap-3">
+      <span class="font-semibold text-heading">Social engineering</span>
+      <span class="shrink-0 rounded-base bg-success-soft px-2 py-0.5 text-xs font-medium text-success-strong">100% max cover</span>
+    </div>
+    <p class="mt-1 text-sm text-body">Manipulating a person to bypass security mechanisms.</p>
+    <div class="mt-3 flex flex-wrap gap-1"><span class="rounded-base bg-neutral-primary-medium px-2 py-0.5 text-xs text-body">T1598</span> <span class="rounded-base bg-neutral-primary-medium px-2 py-0.5 text-xs text-body">T1656</span></div>
+  </a>
+</li></ul><h3 class="mt-8 text-sm font-semibold uppercase tracking-wide text-body-subtle">supply-chain</h3>
+<ul class="mt-3 grid gap-4 sm:grid-cols-2"><li class="rounded-base border border-default bg-neutral-primary-soft p-4 transition hover:border-brand">
+  <a href="/techniques/supply-chain-attack/" class="block min-h-11">
+    <div class="flex items-start justify-between gap-3">
+      <span class="font-semibold text-heading">Supply chain attack</span>
+      <span class="shrink-0 rounded-base bg-success-soft px-2 py-0.5 text-xs font-medium text-success-strong">100% max cover</span>
+    </div>
+    <p class="mt-1 text-sm text-body">Compromise through the supply chain.</p>
+    <div class="mt-3 flex flex-wrap gap-1"><span class="rounded-base bg-neutral-primary-medium px-2 py-0.5 text-xs text-body">T1195</span></div>
+  </a>
+</li></ul><h3 class="mt-8 text-sm font-semibold uppercase tracking-wide text-body-subtle">surveillance</h3>
+<ul class="mt-3 grid gap-4 sm:grid-cols-2"><li class="rounded-base border border-default bg-neutral-primary-soft p-4 transition hover:border-brand">
+  <a href="/techniques/spyware/" class="block min-h-11">
+    <div class="flex items-start justify-between gap-3">
+      <span class="font-semibold text-heading">Spyware</span>
+      <span class="shrink-0 rounded-base bg-success-soft px-2 py-0.5 text-xs font-medium text-success-strong">100% max cover</span>
+    </div>
+    <p class="mt-1 text-sm text-body">Unauthorised monitoring of digital activity.</p>
+    <div class="mt-3 flex flex-wrap gap-1"><span class="rounded-base bg-neutral-primary-medium px-2 py-0.5 text-xs text-body">T1056</span> <span class="rounded-base bg-neutral-primary-medium px-2 py-0.5 text-xs text-body">T1113</span></div>
+  </a>
+</li></ul></section>
+</main>
+<footer class="border-t border-default bg-neutral-primary">
+  <div class="mx-auto grid max-w-5xl gap-6 px-4 py-10 sm:grid-cols-2 sm:px-6">
+    <div>
+      <p class="font-semibold text-heading">CEH defensive catalog</p>
+      <p class="mt-2 max-w-md text-sm text-body-subtle">A data-driven, defensive catalog of attacker techniques for study and blue-team work. Knowledge and control-coverage scoring only — no code performs any technique.</p>
+    </div>
+    <nav class="text-sm" aria-label="Site map">
+      <ul class="space-y-2">
+        <li><a class="text-body hover:text-fg-brand" href="./">Home</a></li>
+        <li><a class="text-body hover:text-fg-brand" href="./#techniques">All techniques</a></li>
+        <li><a class="text-body hover:text-fg-brand" href="./#frameworks">Framework cross-reference</a></li>
+        <li><a class="text-body hover:text-fg-brand" href="./api/catalog.json">JSON API</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="border-t border-default py-4 text-center text-xs text-body-subtle">Derived from the case modules · Not for offensive use</div>
+</footer>
+
+<script src="./assets/flowbite.js"></script>
+<script defer src="./assets/alpine.js"></script>
+</body>
+</html>

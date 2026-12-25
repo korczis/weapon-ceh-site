@@ -1,0 +1,36 @@
+## CEH defensive catalog
+
+> Data-driven, defensive catalog of attacker techniques: knowledge, framework mapping and control-coverage scoring. No offensive code.
+
+## Techniques
+
+- [Account takeover](https://korczis.github.io/weapon-ceh-site/techniques/account-takeover/): Taking control of another persons account.
+- [AI agent hijacking](https://korczis.github.io/weapon-ceh-site/techniques/ai-agent-hijacking/): Unauthorised influence over an autonomous agents behaviour.
+- [Autonomous agent abuse](https://korczis.github.io/weapon-ceh-site/techniques/autonomous-agent-abuse/): Misusing agent autonomy for harmful operations.
+- [Credential theft](https://korczis.github.io/weapon-ceh-site/techniques/credential-theft/): Stealing authentication credentials.
+- [Cyberharassment](https://korczis.github.io/weapon-ceh-site/techniques/cyberharassment/): Harassment through digital channels.
+- [Cyberstalking](https://korczis.github.io/weapon-ceh-site/techniques/cyberstalking/): Repeated unwanted digital surveillance and harassment.
+- [Data destruction](https://korczis.github.io/weapon-ceh-site/techniques/data-destruction/): Deliberate destruction of digital information.
+- [Data exfiltration](https://korczis.github.io/weapon-ceh-site/techniques/data-exfiltration/): Unauthorised transfer of confidential data.
+- [Data poisoning](https://korczis.github.io/weapon-ceh-site/techniques/data-poisoning/): Corrupting the integrity of data used by an AI system.
+- [Data tampering](https://korczis.github.io/weapon-ceh-site/techniques/data-tampering/): Unauthorised manipulation of data content.
+- [Deepfake abuse](https://korczis.github.io/weapon-ceh-site/techniques/deepfake-abuse/): Misuse of synthetic image, video or voice.
+- [Denial of service](https://korczis.github.io/weapon-ceh-site/techniques/denial-of-service/): Disrupting the availability of digital services.
+- [Digital extortion](https://korczis.github.io/weapon-ceh-site/techniques/digital-extortion/): Extortion carried out by digital means.
+- [Disinformation](https://korczis.github.io/weapon-ceh-site/techniques/disinformation/): Spreading deliberately false information.
+- [Doxxing](https://korczis.github.io/weapon-ceh-site/techniques/doxxing/): Publishing private identifying data without consent.
+- [Financial fraud](https://korczis.github.io/weapon-ceh-site/techniques/financial-fraud/): Fraudulent conduct causing financial loss.
+- [Identity theft](https://korczis.github.io/weapon-ceh-site/techniques/identity-theft/): Unauthorised use of another persons identity.
+- [Impersonation](https://korczis.github.io/weapon-ceh-site/techniques/impersonation/): Posing as another person or organisation.
+- [Insider threat](https://korczis.github.io/weapon-ceh-site/techniques/insider-threat/): Misuse of legitimate access by an authorised person.
+- [Malware](https://korczis.github.io/weapon-ceh-site/techniques/malware/): Software that performs unwanted or harmful operations.
+- [OSINT](https://korczis.github.io/weapon-ceh-site/techniques/osint/): Collecting publicly available information about a target.
+- [Phishing](https://korczis.github.io/weapon-ceh-site/techniques/phishing/): Deceptive messages aimed at obtaining sensitive data.
+- [Privilege escalation](https://korczis.github.io/weapon-ceh-site/techniques/privilege-escalation/): Unauthorised gain of higher system privileges.
+- [Profiling](https://korczis.github.io/weapon-ceh-site/techniques/profiling/): Building an information profile of a subject.
+- [Prompt injection](https://korczis.github.io/weapon-ceh-site/techniques/prompt-injection/): Manipulating instructions processed by an AI system.
+- [Ransomware](https://korczis.github.io/weapon-ceh-site/techniques/ransomware/): Denial of access to data coupled with extortion.
+- [Session hijacking](https://korczis.github.io/weapon-ceh-site/techniques/session-hijacking/): Unauthorised takeover of an authenticated session.
+- [Social engineering](https://korczis.github.io/weapon-ceh-site/techniques/social-engineering/): Manipulating a person to bypass security mechanisms.
+- [Spyware](https://korczis.github.io/weapon-ceh-site/techniques/spyware/): Unauthorised monitoring of digital activity.
+- [Supply chain attack](https://korczis.github.io/weapon-ceh-site/techniques/supply-chain-attack/): Compromise through the supply chain.

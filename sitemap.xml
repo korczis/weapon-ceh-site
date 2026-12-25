@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://korczis.github.io/weapon-ceh-site/</loc></url>
+  <url><loc>https://korczis.github.io/weapon-ceh-site/techniques/account-takeover/</loc></url>
+  <url><loc>https://korczis.github.io/weapon-ceh-site/techniques/ai-agent-hijacking/</loc></url>
+  <url><loc>https://korczis.github.io/weapon-ceh-site/techniques/autonomous-agent-abuse/</loc></url>
+  <url><loc>https://korczis.github.io/weapon-ceh-site/techniques/credential-theft/</loc></url>
+  <url><loc>https://korczis.github.io/weapon-ceh-site/techniques/cyberharassment/</loc></url>
+  <url><loc>https://korczis.github.io/weapon-ceh-site/techniques/cyberstalking/</loc></url>
+  <url><loc>https://korczis.github.io/weapon-ceh-site/techniques/data-destruction/</loc></url>
+  <url><loc>https://korczis.github.io/weapon-ceh-site/techniques/data-exfiltration/</loc></url>
+  <url><loc>https://korczis.github.io/weapon-ceh-site/techniques/data-poisoning/</loc></url>
+  <url><loc>https://korczis.github.io/weapon-ceh-site/techniques/data-tampering/</loc></url>
+  <url><loc>https://korczis.github.io/weapon-ceh-site/techniques/deepfake-abuse/</loc></url>
+  <url><loc>https://korczis.github.io/weapon-ceh-site/techniques/denial-of-service/</loc></url>
+  <url><loc>https://korczis.github.io/weapon-ceh-site/techniques/digital-extortion/</loc></url>
+  <url><loc>https://korczis.github.io/weapon-ceh-site/techniques/disinformation/</loc></url>
+  <url><loc>https://korczis.github.io/weapon-ceh-site/techniques/doxxing/</loc></url>
+  <url><loc>https://korczis.github.io/weapon-ceh-site/techniques/financial-fraud/</loc></url>
+  <url><loc>https://korczis.github.io/weapon-ceh-site/techniques/identity-theft/</loc></url>
+  <url><loc>https://korczis.github.io/weapon-ceh-site/techniques/impersonation/</loc></url>
+  <url><loc>https://korczis.github.io/weapon-ceh-site/techniques/insider-threat/</loc></url>
+  <url><loc>https://korczis.github.io/weapon-ceh-site/techniques/malware/</loc></url>
+  <url><loc>https://korczis.github.io/weapon-ceh-site/techniques/osint/</loc></url>
+  <url><loc>https://korczis.github.io/weapon-ceh-site/techniques/phishing/</loc></url>
+  <url><loc>https://korczis.github.io/weapon-ceh-site/techniques/privilege-escalation/</loc></url>
+  <url><loc>https://korczis.github.io/weapon-ceh-site/techniques/profiling/</loc></url>
+  <url><loc>https://korczis.github.io/weapon-ceh-site/techniques/prompt-injection/</loc></url>
+  <url><loc>https://korczis.github.io/weapon-ceh-site/techniques/ransomware/</loc></url>
+  <url><loc>https://korczis.github.io/weapon-ceh-site/techniques/session-hijacking/</loc></url>
+  <url><loc>https://korczis.github.io/weapon-ceh-site/techniques/social-engineering/</loc></url>
+  <url><loc>https://korczis.github.io/weapon-ceh-site/techniques/spyware/</loc></url>
+  <url><loc>https://korczis.github.io/weapon-ceh-site/techniques/supply-chain-attack/</loc></url>
+</urlset>

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data exfiltration — CEH defensive catalog</title>
+<meta name="description" content="Unauthorised transfer of confidential data.">
+<link rel="canonical" href="https://korczis.github.io/weapon-ceh-site/techniques/data-exfiltration/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Data exfiltration — CEH defensive catalog">
+<meta property="og:description" content="Unauthorised transfer of confidential data.">
+<meta property="og:url" content="https://korczis.github.io/weapon-ceh-site/techniques/data-exfiltration/">
+<meta property="og:site_name" content="CEH defensive catalog">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Data exfiltration — CEH defensive catalog">
+<meta name="twitter:description" content="Unauthorised transfer of confidential data.">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>try{var t=localStorage.getItem('color-theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme:dark)').matches))document.documentElement.classList.add('dark');}catch(e){}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","about":["MITRE ATT&CK T1041","MITRE ATT&CK T1567"],"description":"Unauthorised transfer of confidential data.","headline":"Data exfiltration","isPartOf":{"@type":"WebSite","name":"CEH defensive catalog","url":"https://korczis.github.io/weapon-ceh-site"},"url":"https://korczis.github.io/weapon-ceh-site/techniques/data-exfiltration/"}</script>
+<script defer src="../../assets/echarts.js"></script><script defer src="../../assets/app.js"></script></head>
+<body class="bg-neutral-primary-soft text-body antialiased">
+<a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:m-3 focus:rounded-base focus:bg-brand focus:px-4 focus:py-2 focus:text-white">Skip to content</a>
+<nav class="sticky top-0 z-40 border-b border-default bg-neutral-primary/90 backdrop-blur">
+  <div class="mx-auto flex h-16 max-w-5xl items-center justify-between px-4 sm:px-6">
+    <a href="../../" class="flex min-h-11 items-center gap-2 font-semibold text-heading">
+      <span aria-hidden="true" class="inline-flex h-8 w-8 items-center justify-center rounded-base bg-brand text-white">C</span>
+      <span>CEH catalog</span>
+    </a>
+    <div class="flex items-center gap-1">
+      <a href="../../#techniques" class="inline-flex min-h-11 items-center rounded-base px-3 text-sm font-medium text-body hover:bg-neutral-primary-medium">Techniques</a>
+      <a href="../../#frameworks" class="inline-flex min-h-11 items-center rounded-base px-3 text-sm font-medium text-body hover:bg-neutral-primary-medium">Frameworks</a>
+      <a href="https://github.com/korczis/weapon-ceh-site" class="inline-flex min-h-11 items-center rounded-base px-3 text-sm font-medium text-body hover:bg-neutral-primary-medium">Source</a>
+      <button type="button" aria-label="Toggle dark mode"
+        onclick="var d=document.documentElement.classList.toggle('dark');try{localStorage.setItem('color-theme',d?'dark':'light');}catch(e){}"
+        class="inline-flex h-11 w-11 items-center justify-center rounded-base text-body hover:bg-neutral-primary-medium">
+        <svg class="h-5 w-5 dark:hidden" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm0 12a4 4 0 100-8 4 4 0 000 8zm7-4a1 1 0 01-1 1h-1a1 1 0 110-2h1a1 1 0 011 1zM5 10a1 1 0 01-1 1H3a1 1 0 110-2h1a1 1 0 011 1z"/></svg>
+        <svg class="hidden h-5 w-5 dark:block" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"/></svg>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<main id="main" class="mx-auto w-full max-w-5xl px-4 py-8 sm:px-6 lg:py-12">
+<nav aria-label="Breadcrumb" class="mb-6 text-sm"><ol class="flex flex-wrap items-center gap-2 text-body-subtle">
+<li><a class="hover:text-fg-brand" href="../../">Home</a></li><li aria-hidden="true">/</li>
+<li><a class="hover:text-fg-brand" href="../../#techniques">Techniques</a></li><li aria-hidden="true">/</li>
+<li class="text-body">Data exfiltration</li></ol></nav><header class="mb-8">
+  <span class="rounded-base bg-neutral-primary-medium px-2 py-0.5 text-xs font-medium text-body">exfiltration</span>
+  <h1 class="mt-3 text-3xl font-bold tracking-tight text-heading">Data exfiltration</h1>
+  <p class="mt-3 max-w-2xl text-lg text-body">Unauthorised transfer of confidential data.</p>
+  <p class="mt-1 max-w-2xl text-sm italic text-body-subtle">Neopravneny prenos duvernych dat.</p>
+</header><section class="mb-10 grid gap-5 md:grid-cols-2">
+  <div class="rounded-base border border-default bg-neutral-primary p-5">
+    <h2 class="text-lg font-semibold text-heading">Framework mapping</h2>
+    <div class="mt-3"><ul class="space-y-2"><li class="flex items-center justify-between gap-2 rounded-base bg-neutral-primary-soft px-3 py-2"><span class="text-sm text-body">MITRE ATT&amp;CK</span><code class="rounded-base bg-neutral-primary-medium px-2 py-0.5 text-xs text-heading">T1041</code></li><li class="flex items-center justify-between gap-2 rounded-base bg-neutral-primary-soft px-3 py-2"><span class="text-sm text-body">MITRE ATT&amp;CK</span><code class="rounded-base bg-neutral-primary-medium px-2 py-0.5 text-xs text-heading">T1567</code></li></ul></div>
+  </div>
+  <div class="rounded-base border border-default bg-neutral-primary p-5">
+    <h2 class="text-lg font-semibold text-heading">Maximum coverage</h2>
+    <p class="mt-1 text-sm text-body-subtle">With every listed control deployed.</p>
+    <figure class="mt-2" data-chart="coverage" data-series='{&quot;covered&quot;:5,&quot;percent&quot;:100,&quot;total&quot;:5}' style="height:220px" role="img" aria-label="Coverage 100 percent"></figure>
+  </div>
+</section><section class="mb-10"><h2 class="text-xl font-semibold text-heading">Indicators (detection surface)</h2>
+<p class="mt-1 text-sm text-body-subtle">What a defender observes; weight drives the coverage score.</p>
+<div class="mt-4 overflow-x-auto rounded-base border border-default"><table class="w-full text-left text-sm">
+<thead class="bg-neutral-primary-medium text-xs uppercase text-body-subtle"><tr><th class="px-4 py-2">Indicator</th><th class="px-4 py-2">Signal</th><th class="px-4 py-2">Weight</th></tr></thead><tbody><tr class="border-t border-default bg-neutral-primary"><td class="px-4 py-2"><code class="text-heading">large-egress</code></td><td class="px-4 py-2 text-body">Unusual large outbound transfer</td><td class="px-4 py-2 text-body">3</td></tr><tr class="border-t border-default bg-neutral-primary"><td class="px-4 py-2"><code class="text-heading">staging-archive</code></td><td class="px-4 py-2 text-body">Data staged and archived before egress</td><td class="px-4 py-2 text-body">2</td></tr></tbody></table></div></section><section class="mb-10"><h2 class="text-xl font-semibold text-heading">Controls</h2>
+<p class="mt-1 text-sm text-body-subtle">Preventive, detective and responsive controls and the indicators each addresses.</p>
+<div class="mt-4 overflow-x-auto rounded-base border border-default"><table class="w-full text-left text-sm">
+<thead class="bg-neutral-primary-medium text-xs uppercase text-body-subtle"><tr><th class="px-4 py-2">Control</th><th class="px-4 py-2">Kind</th><th class="px-4 py-2">Measure</th><th class="px-4 py-2">Covers</th></tr></thead><tbody><tr class="border-t border-default bg-neutral-primary"><td class="px-4 py-2"><code class="text-heading">dlp-egress</code></td><td class="px-4 py-2"><span class="rounded-base px-2 py-0.5 text-xs font-medium bg-brand-subtle text-fg-brand">prevent</span></td><td class="px-4 py-2 text-body">Data-loss prevention on egress paths</td><td class="px-4 py-2 text-body"><code>large-egress</code></td></tr><tr class="border-t border-default bg-neutral-primary"><td class="px-4 py-2"><code class="text-heading">egress-baselining</code></td><td class="px-4 py-2"><span class="rounded-base px-2 py-0.5 text-xs font-medium bg-warning-soft text-warning-strong">detect</span></td><td class="px-4 py-2 text-body">Baseline and alert on egress anomalies</td><td class="px-4 py-2 text-body"><code>large-egress</code>, <code>staging-archive</code></td></tr></tbody></table></section><section class="mb-10"><h2 class="text-xl font-semibold text-heading">References</h2><ul class="mt-3 list-inside list-disc space-y-1 text-sm"><li><a class="text-fg-brand underline break-all" href="https://attack.mitre.org/techniques/T1041/">https://attack.mitre.org/techniques/T1041/</a></li></ul></section><section class="mb-10"><h2 class="text-xl font-semibold text-heading">Related techniques</h2><ul class="mt-3 grid gap-2 sm:grid-cols-2"><li><a class="flex min-h-11 items-center rounded-base border border-default bg-neutral-primary-soft px-3 text-sm text-body hover:border-brand" href="../account-takeover/">Account takeover</a></li><li><a class="flex min-h-11 items-center rounded-base border border-default bg-neutral-primary-soft px-3 text-sm text-body hover:border-brand" href="../credential-theft/">Credential theft</a></li><li><a class="flex min-h-11 items-center rounded-base border border-default bg-neutral-primary-soft px-3 text-sm text-body hover:border-brand" href="../cyberharassment/">Cyberharassment</a></li><li><a class="flex min-h-11 items-center rounded-base border border-default bg-neutral-primary-soft px-3 text-sm text-body hover:border-brand" href="../cyberstalking/">Cyberstalking</a></li><li><a class="flex min-h-11 items-center rounded-base border border-default bg-neutral-primary-soft px-3 text-sm text-body hover:border-brand" href="../data-destruction/">Data destruction</a></li><li><a class="flex min-h-11 items-center rounded-base border border-default bg-neutral-primary-soft px-3 text-sm text-body hover:border-brand" href="../data-tampering/">Data tampering</a></li><li><a class="flex min-h-11 items-center rounded-base border border-default bg-neutral-primary-soft px-3 text-sm text-body hover:border-brand" href="../deepfake-abuse/">Deepfake abuse</a></li><li><a class="flex min-h-11 items-center rounded-base border border-default bg-neutral-primary-soft px-3 text-sm text-body hover:border-brand" href="../denial-of-service/">Denial of service</a></li><li><a class="flex min-h-11 items-center rounded-base border border-default bg-neutral-primary-soft px-3 text-sm text-body hover:border-brand" href="../digital-extortion/">Digital extortion</a></li><li><a class="flex min-h-11 items-center rounded-base border border-default bg-neutral-primary-soft px-3 text-sm text-body hover:border-brand" href="../doxxing/">Doxxing</a></li><li><a class="flex min-h-11 items-center rounded-base border border-default bg-neutral-primary-soft px-3 text-sm text-body hover:border-brand" href="../financial-fraud/">Financial fraud</a></li><li><a class="flex min-h-11 items-center rounded-base border border-default bg-neutral-primary-soft px-3 text-sm text-body hover:border-brand" href="../identity-theft/">Identity theft</a></li><li><a class="flex min-h-11 items-center rounded-base border border-default bg-neutral-primary-soft px-3 text-sm text-body hover:border-brand" href="../impersonation/">Impersonation</a></li><li><a class="flex min-h-11 items-center rounded-base border border-default bg-neutral-primary-soft px-3 text-sm text-body hover:border-brand" href="../insider-threat/">Insider threat</a></li><li><a class="flex min-h-11 items-center rounded-base border border-default bg-neutral-primary-soft px-3 text-sm text-body hover:border-brand" href="../malware/">Malware</a></li><li><a class="flex min-h-11 items-center rounded-base border border-default bg-neutral-primary-soft px-3 text-sm text-body hover:border-brand" href="../osint/">OSINT</a></li><li><a class="flex min-h-11 items-center rounded-base border border-default bg-neutral-primary-soft px-3 text-sm text-body hover:border-brand" href="../phishing/">Phishing</a></li><li><a class="flex min-h-11 items-center rounded-base border border-default bg-neutral-primary-soft px-3 text-sm text-body hover:border-brand" href="../privilege-escalation/">Privilege escalation</a></li><li><a class="flex min-h-11 items-center rounded-base border border-default bg-neutral-primary-soft px-3 text-sm text-body hover:border-brand" href="../profiling/">Profiling</a></li><li><a class="flex min-h-11 items-center rounded-base border border-default bg-neutral-primary-soft px-3 text-sm text-body hover:border-brand" href="../ransomware/">Ransomware</a></li><li><a class="flex min-h-11 items-center rounded-base border border-default bg-neutral-primary-soft px-3 text-sm text-body hover:border-brand" href="../session-hijacking/">Session hijacking</a></li><li><a class="flex min-h-11 items-center rounded-base border border-default bg-neutral-primary-soft px-3 text-sm text-body hover:border-brand" href="../social-engineering/">Social engineering</a></li><li><a class="flex min-h-11 items-center rounded-base border border-default bg-neutral-primary-soft px-3 text-sm text-body hover:border-brand" href="../spyware/">Spyware</a></li><li><a class="flex min-h-11 items-center rounded-base border border-default bg-neutral-primary-soft px-3 text-sm text-body hover:border-brand" href="../supply-chain-attack/">Supply chain attack</a></li></ul></section>
+</main>
+<footer class="border-t border-default bg-neutral-primary">
+  <div class="mx-auto grid max-w-5xl gap-6 px-4 py-10 sm:grid-cols-2 sm:px-6">
+    <div>
+      <p class="font-semibold text-heading">CEH defensive catalog</p>
+      <p class="mt-2 max-w-md text-sm text-body-subtle">A data-driven, defensive catalog of attacker techniques for study and blue-team work. Knowledge and control-coverage scoring only — no code performs any technique.</p>
+    </div>
+    <nav class="text-sm" aria-label="Site map">
+      <ul class="space-y-2">
+        <li><a class="text-body hover:text-fg-brand" href="../../">Home</a></li>
+        <li><a class="text-body hover:text-fg-brand" href="../../#techniques">All techniques</a></li>
+        <li><a class="text-body hover:text-fg-brand" href="../../#frameworks">Framework cross-reference</a></li>
+        <li><a class="text-body hover:text-fg-brand" href="../../api/catalog.json">JSON API</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="border-t border-default py-4 text-center text-xs text-body-subtle">Derived from the case modules · Not for offensive use</div>
+</footer>
+
+<script src="../../assets/flowbite.js"></script>
+<script defer src="../../assets/alpine.js"></script>
+</body>
+</html>
