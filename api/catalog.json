@@ -6,6 +6,7 @@
       "controls": [
         {
           "control": "Risk-based and step-up authentication",
+          "control_cs": "Autentizace podle rizika a dodatečné ověření",
           "covers": [
             "impossible-travel"
           ],
@@ -14,6 +15,7 @@
         },
         {
           "control": "Lock down recovery and notify on changes",
+          "control_cs": "Zabezpečit obnovu a upozorňovat na změny",
           "covers": [
             "mfa-reset-anomaly"
           ],
@@ -38,6 +40,7 @@
         {
           "id": "impossible-travel",
           "signal": "Sign-in from an impossible or unusual location",
+          "signal_cs": "Přihlášení z nemožného nebo neobvyklého místa",
           "telemetry": [
             "auth"
           ],
@@ -46,18 +49,19 @@
         {
           "id": "mfa-reset-anomaly",
           "signal": "Unexpected MFA or recovery-method change",
+          "signal_cs": "Neočekávaná změna MFA nebo způsobu obnovy",
           "telemetry": [
             "auth"
           ],
           "weight": 2
         }
       ],
-      "name_cs": "Account takeover",
+      "name_cs": "Převzetí účtu",
       "name_en": "Account takeover",
       "references": [
         "https://attack.mitre.org/techniques/T1078/"
       ],
-      "summary_cs": "Prevzeti kontroly nad cizim uctem.",
+      "summary_cs": "Převzetí kontroly nad cizím účtem.",
       "summary_en": "Taking control of another persons account."
     },
     {
@@ -66,6 +70,7 @@
       "controls": [
         {
           "control": "Scope agent permissions and require approval",
+          "control_cs": "Omezit oprávnění agenta a vyžadovat schválení",
           "covers": [
             "out-of-scope-action"
           ],
@@ -74,6 +79,7 @@
         },
         {
           "control": "Audit and bound every agent action",
+          "control_cs": "Auditovat a omezit každou akci agenta",
           "covers": [
             "untrusted-tool-input",
             "out-of-scope-action"
@@ -94,6 +100,7 @@
         {
           "id": "untrusted-tool-input",
           "signal": "Agent acts on untrusted tool or web content",
+          "signal_cs": "Agent jedná podle nedůvěryhodného nástroje nebo webového obsahu",
           "telemetry": [
             "llm-telemetry"
           ],
@@ -102,6 +109,7 @@
         {
           "id": "out-of-scope-action",
           "signal": "Agent takes an action outside its scope",
+          "signal_cs": "Agent provede akci mimo svůj rozsah",
           "telemetry": [
             "llm-telemetry",
             "app-log"
@@ -109,12 +117,12 @@
           "weight": 3
         }
       ],
-      "name_cs": "AI agent hijacking",
+      "name_cs": "Únos AI agenta",
       "name_en": "AI agent hijacking",
       "references": [
         "https://atlas.mitre.org/"
       ],
-      "summary_cs": "Neopravnene ovlivneni chovani autonomniho agenta.",
+      "summary_cs": "Neoprávněné ovlivnění chování autonomního agenta.",
       "summary_en": "Unauthorised influence over an autonomous agents behaviour."
     },
     {
@@ -123,6 +131,7 @@
       "controls": [
         {
           "control": "Approval gates for consequential actions",
+          "control_cs": "Schvalovací brány pro závažné akce",
           "covers": [
             "excessive-agency"
           ],
@@ -131,6 +140,7 @@
         },
         {
           "control": "Bound rate, depth and tool scope",
+          "control_cs": "Omezit frekvenci, hloubku a rozsah nástrojů",
           "covers": [
             "unbounded-loop",
             "excessive-agency"
@@ -151,6 +161,7 @@
         {
           "id": "excessive-agency",
           "signal": "Agent granted more autonomy than needed",
+          "signal_cs": "Agent dostal více autonomie, než je třeba",
           "telemetry": [
             "llm-telemetry",
             "app-log"
@@ -160,6 +171,7 @@
         {
           "id": "unbounded-loop",
           "signal": "Agent loops or fans out without bounds",
+          "signal_cs": "Agent se zacyklí nebo se větví bez omezení",
           "telemetry": [
             "llm-telemetry",
             "app-log"
@@ -167,12 +179,12 @@
           "weight": 2
         }
       ],
-      "name_cs": "Autonomous agent abuse",
+      "name_cs": "Zneužití autonomního agenta",
       "name_en": "Autonomous agent abuse",
       "references": [
         "https://atlas.mitre.org/"
       ],
-      "summary_cs": "Zneuziti autonomie softwarovych agentu ke skodlivym operacim.",
+      "summary_cs": "Zneužití autonomie softwarových agentů ke škodlivým operacím.",
       "summary_en": "Misusing agent autonomy for harmful operations."
     },
     {
@@ -181,6 +193,7 @@
       "controls": [
         {
           "control": "Protect credential stores and least privilege",
+          "control_cs": "Chránit úložiště přihlašovacích údajů a nejmenší oprávnění",
           "covers": [
             "lsass-access"
           ],
@@ -189,6 +202,7 @@
         },
         {
           "control": "Scan repos and logs for secrets",
+          "control_cs": "Prohledávat repozitáře a logy na tajemství",
           "covers": [
             "cred-in-code"
           ],
@@ -213,6 +227,7 @@
         {
           "id": "lsass-access",
           "signal": "Suspicious access to credential stores",
+          "signal_cs": "Podezřelý přístup k úložištím přihlašovacích údajů",
           "telemetry": [
             "edr-process",
             "os-audit"
@@ -222,6 +237,7 @@
         {
           "id": "cred-in-code",
           "signal": "Secrets found in code, logs or config",
+          "signal_cs": "Tajemství nalezená v kódu, logách nebo konfiguraci",
           "telemetry": [
             "ci-cd",
             "app-log"
@@ -229,12 +245,12 @@
           "weight": 2
         }
       ],
-      "name_cs": "Credential theft",
+      "name_cs": "Krádež přihlašovacích údajů",
       "name_en": "Credential theft",
       "references": [
         "https://attack.mitre.org/techniques/T1003/"
       ],
-      "summary_cs": "Odcizeni autentizacnich udaju.",
+      "summary_cs": "Odcizení autentizačních údajů.",
       "summary_en": "Stealing authentication credentials."
     },
     {
@@ -243,6 +259,7 @@
       "controls": [
         {
           "control": "Use platform blocking, filtering and reporting",
+          "control_cs": "Využít blokování, filtrování a hlášení platformy",
           "covers": [
             "abusive-messages"
           ],
@@ -251,6 +268,7 @@
         },
         {
           "control": "Support process and escalation to authorities",
+          "control_cs": "Podpůrný proces a eskalace k úřadům",
           "covers": [
             "brigading",
             "abusive-messages"
@@ -271,6 +289,7 @@
         {
           "id": "abusive-messages",
           "signal": "Sustained abusive or threatening messages",
+          "signal_cs": "Trvalé urážlivé nebo výhrůžné zprávy",
           "telemetry": [
             "app-log",
             "osint-monitor"
@@ -280,18 +299,19 @@
         {
           "id": "brigading",
           "signal": "Coordinated group harassment",
+          "signal_cs": "Koordinované skupinové obtěžování",
           "telemetry": [
             "osint-monitor"
           ],
           "weight": 2
         }
       ],
-      "name_cs": "Cyberharassment",
+      "name_cs": "Kyberobtěžování",
       "name_en": "Cyberharassment",
       "references": [
         "https://www.cisa.gov/"
       ],
-      "summary_cs": "Obtezovani prostrednictvim digitalnich kanalu.",
+      "summary_cs": "Obtěžování prostřednictvím digitálních kanálů.",
       "summary_en": "Harassment through digital channels."
     },
     {
@@ -300,6 +320,7 @@
       "controls": [
         {
           "control": "Lock down accounts, location and privacy settings",
+          "control_cs": "Zabezpečit účty, polohu a nastavení soukromí",
           "covers": [
             "persistent-tracking"
           ],
@@ -308,6 +329,7 @@
         },
         {
           "control": "Preserve evidence and report to authorities",
+          "control_cs": "Zajistit důkazy a nahlásit úřadům",
           "covers": [
             "multi-channel-contact",
             "persistent-tracking"
@@ -328,6 +350,7 @@
         {
           "id": "persistent-tracking",
           "signal": "Persistent tracking of a persons activity",
+          "signal_cs": "Trvalé sledování aktivity osoby",
           "telemetry": [
             "osint-monitor",
             "physical"
@@ -337,6 +360,7 @@
         {
           "id": "multi-channel-contact",
           "signal": "Unwanted contact across many channels",
+          "signal_cs": "Nežádoucí kontakt napříč mnoha kanály",
           "telemetry": [
             "app-log",
             "osint-monitor"
@@ -344,12 +368,12 @@
           "weight": 2
         }
       ],
-      "name_cs": "Cyberstalking",
+      "name_cs": "Kyberstalking",
       "name_en": "Cyberstalking",
       "references": [
         "https://www.cisa.gov/"
       ],
-      "summary_cs": "Opakovane nezadouci digitalni sledovani a obtezovani.",
+      "summary_cs": "Opakované nežádoucí digitální sledování a obtěžování.",
       "summary_en": "Repeated unwanted digital surveillance and harassment."
     },
     {
@@ -358,6 +382,7 @@
       "controls": [
         {
           "control": "Offline, immutable, tested backups",
+          "control_cs": "Offline, neměnné, testované zálohy",
           "covers": [
             "bulk-deletion"
           ],
@@ -366,6 +391,7 @@
         },
         {
           "control": "Append-only, shipped-off-host logs",
+          "control_cs": "Logy jen pro zápis, odesílané mimo host",
           "covers": [
             "log-tampering",
             "bulk-deletion"
@@ -386,6 +412,7 @@
         {
           "id": "bulk-deletion",
           "signal": "Bulk deletion or wiping of data",
+          "signal_cs": "Hromadné mazání nebo výmaz dat",
           "telemetry": [
             "data-access",
             "os-audit"
@@ -395,18 +422,19 @@
         {
           "id": "log-tampering",
           "signal": "Logs cleared to hide destruction",
+          "signal_cs": "Smazané logy k zakrytí ničení",
           "telemetry": [
             "os-audit"
           ],
           "weight": 2
         }
       ],
-      "name_cs": "Data destruction",
+      "name_cs": "Ničení dat",
       "name_en": "Data destruction",
       "references": [
         "https://attack.mitre.org/techniques/T1485/"
       ],
-      "summary_cs": "Umyslne niceni digitalnich informaci.",
+      "summary_cs": "Úmyslné ničení digitálních informací.",
       "summary_en": "Deliberate destruction of digital information."
     },
     {
@@ -415,6 +443,7 @@
       "controls": [
         {
           "control": "Data-loss prevention on egress paths",
+          "control_cs": "Prevence úniku dat na odchozích cestách",
           "covers": [
             "large-egress"
           ],
@@ -423,6 +452,7 @@
         },
         {
           "control": "Baseline and alert on egress anomalies",
+          "control_cs": "Základní profil a výstrahy na anomálie odchozího provozu",
           "covers": [
             "large-egress",
             "staging-archive"
@@ -448,6 +478,7 @@
         {
           "id": "large-egress",
           "signal": "Unusual large outbound transfer",
+          "signal_cs": "Neobvykle velký odchozí přenos",
           "telemetry": [
             "netflow",
             "proxy-web"
@@ -457,6 +488,7 @@
         {
           "id": "staging-archive",
           "signal": "Data staged and archived before egress",
+          "signal_cs": "Data připravená a zabalená před odesláním",
           "telemetry": [
             "edr-file",
             "os-audit"
@@ -464,12 +496,12 @@
           "weight": 2
         }
       ],
-      "name_cs": "Data exfiltration",
+      "name_cs": "Exfiltrace dat",
       "name_en": "Data exfiltration",
       "references": [
         "https://attack.mitre.org/techniques/T1041/"
       ],
-      "summary_cs": "Neopravneny prenos duvernych dat.",
+      "summary_cs": "Neoprávněný přenos důvěrných dat.",
       "summary_en": "Unauthorised transfer of confidential data."
     },
     {
@@ -478,6 +510,7 @@
       "controls": [
         {
           "control": "Vet and track data provenance",
+          "control_cs": "Prověřovat a sledovat původ dat",
           "covers": [
             "tainted-source"
           ],
@@ -486,6 +519,7 @@
         },
         {
           "control": "Validate datasets and detect drift",
+          "control_cs": "Validovat datové sady a detekovat drift",
           "covers": [
             "label-anomaly",
             "tainted-source"
@@ -511,6 +545,7 @@
         {
           "id": "tainted-source",
           "signal": "Training or retrieval data from an untrusted source",
+          "signal_cs": "Trénovací nebo vyhledávaná data z nedůvěryhodného zdroje",
           "telemetry": [
             "llm-telemetry",
             "data-access"
@@ -520,6 +555,7 @@
         {
           "id": "label-anomaly",
           "signal": "Anomalous labels or distribution shift",
+          "signal_cs": "Anomální značky nebo posun distribuce",
           "telemetry": [
             "app-log",
             "data-access"
@@ -527,12 +563,12 @@
           "weight": 2
         }
       ],
-      "name_cs": "Data poisoning",
+      "name_cs": "Otrava dat",
       "name_en": "Data poisoning",
       "references": [
         "https://owasp.org/www-project-top-10-for-large-language-model-applications/"
       ],
-      "summary_cs": "Naruseni integrity dat pouzivanych systemem AI.",
+      "summary_cs": "Narušení integrity dat používaných systémem AI.",
       "summary_en": "Corrupting the integrity of data used by an AI system."
     },
     {
@@ -541,6 +577,7 @@
       "controls": [
         {
           "control": "File and record integrity monitoring",
+          "control_cs": "Monitoring integrity souborů a záznamů",
           "covers": [
             "unexpected-write",
             "integrity-mismatch"
@@ -550,6 +587,7 @@
         },
         {
           "control": "Sign and verify critical records",
+          "control_cs": "Podepisovat a ověřovat kritické záznamy",
           "covers": [
             "integrity-mismatch"
           ],
@@ -569,6 +607,7 @@
         {
           "id": "unexpected-write",
           "signal": "Unexpected writes to records or stored data",
+          "signal_cs": "Neočekávané zápisy do záznamů nebo uložených dat",
           "telemetry": [
             "data-access",
             "os-audit"
@@ -578,18 +617,19 @@
         {
           "id": "integrity-mismatch",
           "signal": "Checksums or signatures no longer match",
+          "signal_cs": "Kontrolní součty nebo podpisy již nesedí",
           "telemetry": [
             "data-access"
           ],
           "weight": 3
         }
       ],
-      "name_cs": "Data tampering",
+      "name_cs": "Manipulace s daty",
       "name_en": "Data tampering",
       "references": [
         "https://attack.mitre.org/techniques/T1565/"
       ],
-      "summary_cs": "Neopravnena manipulace s obsahem dat.",
+      "summary_cs": "Neoprávněná manipulace s obsahem dat.",
       "summary_en": "Unauthorised manipulation of data content."
     },
     {
@@ -598,6 +638,7 @@
       "controls": [
         {
           "control": "Liveness checks and callback verification",
+          "control_cs": "Kontrola živosti a ověření zpětným voláním",
           "covers": [
             "urgent-voice-request"
           ],
@@ -606,6 +647,7 @@
         },
         {
           "control": "Media provenance and detection tooling",
+          "control_cs": "Původ médií a detekční nástroje",
           "covers": [
             "synthetic-media"
           ],
@@ -625,6 +667,7 @@
         {
           "id": "synthetic-media",
           "signal": "Audio or video that appears synthetic",
+          "signal_cs": "Audio nebo video, které se jeví jako syntetické",
           "telemetry": [
             "osint-monitor"
           ],
@@ -633,18 +676,19 @@
         {
           "id": "urgent-voice-request",
           "signal": "Urgent request by cloned voice or video",
+          "signal_cs": "Naléhavý požadavek klonovaným hlasem nebo videem",
           "telemetry": [
             "osint-monitor"
           ],
           "weight": 3
         }
       ],
-      "name_cs": "Deepfake abuse",
+      "name_cs": "Zneužití deepfake",
       "name_en": "Deepfake abuse",
       "references": [
         "https://www.cisa.gov/"
       ],
-      "summary_cs": "Zneuziti syntetickeho obrazu, videa ci hlasu.",
+      "summary_cs": "Zneužití syntetického obrazu, videa či hlasu.",
       "summary_en": "Misuse of synthetic image, video or voice."
     },
     {
@@ -653,6 +697,7 @@
       "controls": [
         {
           "control": "Upstream DDoS scrubbing and rate limits",
+          "control_cs": "Upstream čištění DDoS a limity frekvence",
           "covers": [
             "traffic-flood"
           ],
@@ -661,6 +706,7 @@
         },
         {
           "control": "Autoscaling and load shedding",
+          "control_cs": "Automatické škálování a odlehčování zátěže",
           "covers": [
             "resource-exhaustion",
             "traffic-flood"
@@ -686,6 +732,7 @@
         {
           "id": "traffic-flood",
           "signal": "Sudden flood of traffic or requests",
+          "signal_cs": "Náhlá záplava provozu nebo požadavků",
           "telemetry": [
             "netflow",
             "ids"
@@ -695,6 +742,7 @@
         {
           "id": "resource-exhaustion",
           "signal": "Resource exhaustion on a service",
+          "signal_cs": "Vyčerpání zdrojů služby",
           "telemetry": [
             "app-log",
             "netflow"
@@ -702,12 +750,12 @@
           "weight": 2
         }
       ],
-      "name_cs": "Denial of service",
+      "name_cs": "Odepření služby",
       "name_en": "Denial of service",
       "references": [
         "https://attack.mitre.org/techniques/T1498/"
       ],
-      "summary_cs": "Naruseni dostupnosti digitalnich sluzeb.",
+      "summary_cs": "Narušení dostupnosti digitálních služeb.",
       "summary_en": "Disrupting the availability of digital services."
     },
     {
@@ -716,6 +764,7 @@
       "controls": [
         {
           "control": "Extortion incident and legal playbook",
+          "control_cs": "Playbook pro vydírání a právní postup",
           "covers": [
             "extortion-demand"
           ],
@@ -724,6 +773,7 @@
         },
         {
           "control": "Reduce leakable exposure and segment data",
+          "control_cs": "Snížit únikové vystavení a segmentovat data",
           "covers": [
             "proof-of-access"
           ],
@@ -743,6 +793,7 @@
         {
           "id": "extortion-demand",
           "signal": "A demand backed by threat of leak or damage",
+          "signal_cs": "Požadavek podložený hrozbou úniku nebo škody",
           "telemetry": [
             "email-gateway",
             "osint-monitor"
@@ -752,6 +803,7 @@
         {
           "id": "proof-of-access",
           "signal": "Attacker shows proof of access or data",
+          "signal_cs": "Útočník předvádí důkaz o přístupu nebo datech",
           "telemetry": [
             "osint-monitor",
             "data-access"
@@ -759,12 +811,12 @@
           "weight": 2
         }
       ],
-      "name_cs": "Digital extortion",
+      "name_cs": "Digitální vydírání",
       "name_en": "Digital extortion",
       "references": [
         "https://attack.mitre.org/techniques/T1657/"
       ],
-      "summary_cs": "Vydirani prostrednictvim digitalnich prostredku.",
+      "summary_cs": "Vydírání prostřednictvím digitálních prostředků.",
       "summary_en": "Extortion carried out by digital means."
     },
     {
@@ -773,6 +825,7 @@
       "controls": [
         {
           "control": "Monitor narratives and coordinated behaviour",
+          "control_cs": "Monitorovat narativy a koordinované chování",
           "covers": [
             "coordinated-amplification",
             "false-narrative"
@@ -782,6 +835,7 @@
         },
         {
           "control": "Prepared facts and rapid rebuttal process",
+          "control_cs": "Připravená fakta a rychlý proces vyvrácení",
           "covers": [
             "false-narrative"
           ],
@@ -801,6 +855,7 @@
         {
           "id": "coordinated-amplification",
           "signal": "Coordinated inauthentic amplification",
+          "signal_cs": "Koordinované neautentické šíření",
           "telemetry": [
             "osint-monitor"
           ],
@@ -809,18 +864,19 @@
         {
           "id": "false-narrative",
           "signal": "A false narrative targeting the org",
+          "signal_cs": "Falešná narativní kampaň cílící na organizaci",
           "telemetry": [
             "osint-monitor"
           ],
           "weight": 2
         }
       ],
-      "name_cs": "Disinformation",
+      "name_cs": "Dezinformace",
       "name_en": "Disinformation",
       "references": [
         "https://www.disarm.foundation/"
       ],
-      "summary_cs": "Sireni umyslne nepravdivych informaci.",
+      "summary_cs": "Šíření úmyslně nepravdivých informací.",
       "summary_en": "Spreading deliberately false information."
     },
     {
@@ -829,6 +885,7 @@
       "controls": [
         {
           "control": "Minimise exposed personal data",
+          "control_cs": "Minimalizovat vystavená osobní data",
           "covers": [
             "aggregated-pii"
           ],
@@ -837,6 +894,7 @@
         },
         {
           "control": "Monitoring and rapid takedown process",
+          "control_cs": "Monitoring a rychlý proces stažení obsahu",
           "covers": [
             "public-release",
             "aggregated-pii"
@@ -857,6 +915,7 @@
         {
           "id": "aggregated-pii",
           "signal": "Private identifying data compiled from sources",
+          "signal_cs": "Soukromé identifikační údaje složené ze zdrojů",
           "telemetry": [
             "osint-monitor"
           ],
@@ -865,6 +924,7 @@
         {
           "id": "public-release",
           "signal": "Private data posted publicly",
+          "signal_cs": "Soukromá data zveřejněná na veřejnosti",
           "telemetry": [
             "osint-monitor"
           ],
@@ -876,7 +936,7 @@
       "references": [
         "https://www.cisa.gov/"
       ],
-      "summary_cs": "Zverejnovani soukromych identifikacnich udaju bez souhlasu.",
+      "summary_cs": "Zveřejňování soukromých identifikačních údajů bez souhlasu.",
       "summary_en": "Publishing private identifying data without consent."
     },
     {
@@ -885,6 +945,7 @@
       "controls": [
         {
           "control": "Out-of-band verification of payment changes",
+          "control_cs": "Ověření platebních změn mimo pásmo",
           "covers": [
             "payment-redirect"
           ],
@@ -893,6 +954,7 @@
         },
         {
           "control": "Transaction anomaly analytics",
+          "control_cs": "Analytika anomálií transakcí",
           "covers": [
             "anomalous-transaction",
             "payment-redirect"
@@ -913,6 +975,7 @@
         {
           "id": "payment-redirect",
           "signal": "Payment or invoice details changed",
+          "signal_cs": "Změněné platební nebo fakturační údaje",
           "telemetry": [
             "email-gateway",
             "app-log"
@@ -922,6 +985,7 @@
         {
           "id": "anomalous-transaction",
           "signal": "Transactions outside normal pattern",
+          "signal_cs": "Transakce mimo obvyklý vzorec",
           "telemetry": [
             "app-log",
             "data-access"
@@ -929,12 +993,12 @@
           "weight": 2
         }
       ],
-      "name_cs": "Financial fraud",
+      "name_cs": "Finanční podvod",
       "name_en": "Financial fraud",
       "references": [
         "https://attack.mitre.org/techniques/T1657/"
       ],
-      "summary_cs": "Podvodne jednani zpusobujici financni skodu.",
+      "summary_cs": "Podvodné jednání způsobující finanční škodu.",
       "summary_en": "Fraudulent conduct causing financial loss."
     },
     {
@@ -943,6 +1007,7 @@
       "controls": [
         {
           "control": "Monitor for new accounts and breach exposure",
+          "control_cs": "Monitorovat nové účty a výskyt v únicích",
           "covers": [
             "new-account-anomaly"
           ],
@@ -951,6 +1016,7 @@
         },
         {
           "control": "Strong identity proofing at onboarding",
+          "control_cs": "Silné ověření totožnosti při onboardingu",
           "covers": [
             "identity-doc-reuse"
           ],
@@ -975,6 +1041,7 @@
         {
           "id": "new-account-anomaly",
           "signal": "Accounts or credit opened in the subjects name",
+          "signal_cs": "Účty nebo úvěry založené na jméno oběti",
           "telemetry": [
             "osint-monitor",
             "auth"
@@ -984,18 +1051,19 @@
         {
           "id": "identity-doc-reuse",
           "signal": "Leaked identity documents reused elsewhere",
+          "signal_cs": "Uniklé doklady totožnosti použité jinde",
           "telemetry": [
             "osint-monitor"
           ],
           "weight": 2
         }
       ],
-      "name_cs": "Identity theft",
+      "name_cs": "Krádež identity",
       "name_en": "Identity theft",
       "references": [
         "https://attack.mitre.org/techniques/T1589/"
       ],
-      "summary_cs": "Neopravnene vyuziti cizi identity.",
+      "summary_cs": "Neoprávněné využití cizí identity.",
       "summary_en": "Unauthorised use of another persons identity."
     },
     {
@@ -1004,6 +1072,7 @@
       "controls": [
         {
           "control": "Publish and use verified official channels",
+          "control_cs": "Zveřejnit a používat ověřené oficiální kanály",
           "covers": [
             "spoofed-identity"
           ],
@@ -1012,6 +1081,7 @@
         },
         {
           "control": "Monitor for brand and executive abuse",
+          "control_cs": "Monitorovat zneužití značky a vedení",
           "covers": [
             "brand-abuse",
             "spoofed-identity"
@@ -1032,6 +1102,7 @@
         {
           "id": "spoofed-identity",
           "signal": "Messages or profiles that spoof a trusted party",
+          "signal_cs": "Zprávy nebo profily předstírající důvěryhodnou stranu",
           "telemetry": [
             "email-gateway",
             "osint-monitor"
@@ -1041,18 +1112,19 @@
         {
           "id": "brand-abuse",
           "signal": "Brand or executive name abused",
+          "signal_cs": "Zneužití značky nebo jména vedení",
           "telemetry": [
             "osint-monitor"
           ],
           "weight": 2
         }
       ],
-      "name_cs": "Impersonation",
+      "name_cs": "Vydávání se za jiného",
       "name_en": "Impersonation",
       "references": [
         "https://attack.mitre.org/techniques/T1656/"
       ],
-      "summary_cs": "Vydavani se za jinou osobu nebo organizaci.",
+      "summary_cs": "Vydávání se za jinou osobu nebo organizaci.",
       "summary_en": "Posing as another person or organisation."
     },
     {
@@ -1061,6 +1133,7 @@
       "controls": [
         {
           "control": "Least privilege and joiner-mover-leaver process",
+          "control_cs": "Nejmenší oprávnění a proces příchod-přesun-odchod",
           "covers": [
             "abnormal-access"
           ],
@@ -1069,6 +1142,7 @@
         },
         {
           "control": "User-behaviour analytics on sensitive data",
+          "control_cs": "Analytika chování uživatelů u citlivých dat",
           "covers": [
             "mass-download",
             "abnormal-access"
@@ -1089,6 +1163,7 @@
         {
           "id": "abnormal-access",
           "signal": "Access outside role, hours or need",
+          "signal_cs": "Přístup mimo roli, pracovní dobu nebo potřebu",
           "telemetry": [
             "auth",
             "data-access"
@@ -1098,6 +1173,7 @@
         {
           "id": "mass-download",
           "signal": "Mass download before departure",
+          "signal_cs": "Hromadné stahování před odchodem",
           "telemetry": [
             "data-access",
             "proxy-web"
@@ -1105,12 +1181,12 @@
           "weight": 2
         }
       ],
-      "name_cs": "Insider threat",
+      "name_cs": "Vnitřní hrozba",
       "name_en": "Insider threat",
       "references": [
         "https://attack.mitre.org/techniques/T1078/"
       ],
-      "summary_cs": "Zneuziti legitimniho pristupu opravnenou osobou.",
+      "summary_cs": "Zneužití legitimního přístupu oprávněnou osobou.",
       "summary_en": "Misuse of legitimate access by an authorised person."
     },
     {
@@ -1119,6 +1195,7 @@
       "controls": [
         {
           "control": "Application control and signed code only",
+          "control_cs": "Řízení aplikací a pouze podepsaný kód",
           "covers": [
             "unsigned-execution"
           ],
@@ -1127,6 +1204,7 @@
         },
         {
           "control": "EDR process and network telemetry",
+          "control_cs": "EDR telemetrie procesů a sítě",
           "covers": [
             "unsigned-execution",
             "c2-beacon"
@@ -1152,6 +1230,7 @@
         {
           "id": "unsigned-execution",
           "signal": "Unsigned or unusual process execution",
+          "signal_cs": "Spuštění nepodepsaného nebo neobvyklého procesu",
           "telemetry": [
             "edr-process",
             "os-audit"
@@ -1161,6 +1240,7 @@
         {
           "id": "c2-beacon",
           "signal": "Beaconing to an unknown external host",
+          "signal_cs": "Pravidelná komunikace s neznámým externím hostem",
           "telemetry": [
             "netflow",
             "dns"
@@ -1173,7 +1253,7 @@
       "references": [
         "https://attack.mitre.org/techniques/T1204/"
       ],
-      "summary_cs": "Software vykonavajici nezadouci nebo skodlive operace.",
+      "summary_cs": "Software vykonávající nežádoucí nebo škodlivé operace.",
       "summary_en": "Software that performs unwanted or harmful operations."
     },
     {
@@ -1182,6 +1262,7 @@
       "controls": [
         {
           "control": "Minimise and review the public footprint",
+          "control_cs": "Minimalizovat a revidovat veřejnou stopu",
           "covers": [
             "exposed-staff-data"
           ],
@@ -1190,6 +1271,7 @@
         },
         {
           "control": "Monitor your own public surface",
+          "control_cs": "Monitorovat vlastní veřejný povrch",
           "covers": [
             "exposed-tech-footprint",
             "exposed-staff-data"
@@ -1215,6 +1297,7 @@
         {
           "id": "exposed-staff-data",
           "signal": "Staff names, roles and emails on public sites",
+          "signal_cs": "Jména, role a e-maily zaměstnanců na veřejných webech",
           "telemetry": [
             "osint-monitor"
           ],
@@ -1223,6 +1306,7 @@
         {
           "id": "exposed-tech-footprint",
           "signal": "Subdomains, certificates and tech stack public",
+          "signal_cs": "Veřejné subdomény, certifikáty a technologický stack",
           "telemetry": [
             "osint-monitor",
             "dns"
@@ -1235,7 +1319,7 @@
       "references": [
         "https://attack.mitre.org/tactics/TA0043/"
       ],
-      "summary_cs": "Shromazdovani verejne dostupnych informaci.",
+      "summary_cs": "Shromažďování veřejně dostupných informací.",
       "summary_en": "Collecting publicly available information about a target."
     },
     {
@@ -1244,6 +1328,7 @@
       "controls": [
         {
           "control": "Enforce DMARC, DKIM and SPF",
+          "control_cs": "Vynutit DMARC, DKIM a SPF",
           "covers": [
             "lookalike-domain"
           ],
@@ -1252,6 +1337,7 @@
         },
         {
           "control": "Phishing-resistant MFA FIDO2",
+          "control_cs": "MFA odolné proti phishingu FIDO2",
           "covers": [
             "credential-form"
           ],
@@ -1260,6 +1346,7 @@
         },
         {
           "control": "Detonate links and attachments in a sandbox",
+          "control_cs": "Detonovat odkazy a přílohy v sandboxu",
           "covers": [
             "lookalike-domain",
             "credential-form"
@@ -1285,6 +1372,7 @@
         {
           "id": "lookalike-domain",
           "signal": "Sender or link uses a lookalike domain",
+          "signal_cs": "Odesílatel nebo odkaz používá napodobeninu domény",
           "telemetry": [
             "email-gateway",
             "dns"
@@ -1294,6 +1382,7 @@
         {
           "id": "credential-form",
           "signal": "Message drives the user to a credential form",
+          "signal_cs": "Zpráva vede uživatele k přihlašovacímu formuláři",
           "telemetry": [
             "email-gateway",
             "proxy-web"
@@ -1306,7 +1395,7 @@
       "references": [
         "https://attack.mitre.org/techniques/T1566/"
       ],
-      "summary_cs": "Podvodna komunikace smerujici k ziskani citlivych udaju.",
+      "summary_cs": "Podvodná komunikace směřující k získání citlivých údajů.",
       "summary_en": "Deceptive messages aimed at obtaining sensitive data."
     },
     {
@@ -1315,6 +1404,7 @@
       "controls": [
         {
           "control": "Patch and harden elevation paths",
+          "control_cs": "Záplatovat a zpevnit cesty ke zvýšení oprávnění",
           "covers": [
             "local-exploit"
           ],
@@ -1323,6 +1413,7 @@
         },
         {
           "control": "Monitor and alert on elevation events",
+          "control_cs": "Monitorovat a upozorňovat na zvýšení oprávnění",
           "covers": [
             "elevation-anomaly",
             "local-exploit"
@@ -1348,6 +1439,7 @@
         {
           "id": "elevation-anomaly",
           "signal": "Unexpected elevation or token manipulation",
+          "signal_cs": "Neočekávané zvýšení oprávnění nebo manipulace s tokenem",
           "telemetry": [
             "os-audit",
             "edr-process"
@@ -1357,6 +1449,7 @@
         {
           "id": "local-exploit",
           "signal": "Local exploit against a vulnerable component",
+          "signal_cs": "Lokální exploit proti zranitelné komponentě",
           "telemetry": [
             "edr-process",
             "os-audit"
@@ -1364,12 +1457,12 @@
           "weight": 2
         }
       ],
-      "name_cs": "Privilege escalation",
+      "name_cs": "Eskalace oprávnění",
       "name_en": "Privilege escalation",
       "references": [
         "https://attack.mitre.org/techniques/T1068/"
       ],
-      "summary_cs": "Neopravnene ziskani vyssich systemovych opravneni.",
+      "summary_cs": "Neoprávněné získání vyšších systémových oprávnění.",
       "summary_en": "Unauthorised gain of higher system privileges."
     },
     {
@@ -1378,6 +1471,7 @@
       "controls": [
         {
           "control": "Train staff on personal public-data hygiene",
+          "control_cs": "Školit zaměstnance o hygieně osobních veřejných dat",
           "covers": [
             "aggregated-identity"
           ],
@@ -1386,6 +1480,7 @@
         },
         {
           "control": "Review executives public exposure",
+          "control_cs": "Revidovat veřejné vystavení vedení",
           "covers": [
             "aggregated-identity",
             "behaviour-pattern"
@@ -1411,6 +1506,7 @@
         {
           "id": "aggregated-identity",
           "signal": "Identity aggregated across many sources",
+          "signal_cs": "Identita složená z mnoha zdrojů",
           "telemetry": [
             "osint-monitor"
           ],
@@ -1419,18 +1515,19 @@
         {
           "id": "behaviour-pattern",
           "signal": "Routines and relationships inferred from public data",
+          "signal_cs": "Zvyklosti a vztahy odvozené z veřejných dat",
           "telemetry": [
             "osint-monitor"
           ],
           "weight": 1
         }
       ],
-      "name_cs": "Profiling",
+      "name_cs": "Profilování",
       "name_en": "Profiling",
       "references": [
         "https://attack.mitre.org/techniques/T1589/"
       ],
-      "summary_cs": "Vytvareni informacniho profilu subjektu.",
+      "summary_cs": "Vytváření informačního profilu subjektu.",
       "summary_en": "Building an information profile of a subject."
     },
     {
@@ -1439,6 +1536,7 @@
       "controls": [
         {
           "control": "Treat retrieved content as data, not instructions",
+          "control_cs": "Brát vyhledaný obsah jako data, ne instrukce",
           "covers": [
             "instruction-in-content"
           ],
@@ -1447,6 +1545,7 @@
         },
         {
           "control": "Output filtering and policy guardrails",
+          "control_cs": "Filtrování výstupu a zábrany dané politikou",
           "covers": [
             "guardrail-bypass",
             "instruction-in-content"
@@ -1472,6 +1571,7 @@
         {
           "id": "instruction-in-content",
           "signal": "Instructions embedded in data or web content",
+          "signal_cs": "Instrukce vložené do dat nebo webového obsahu",
           "telemetry": [
             "llm-telemetry"
           ],
@@ -1480,6 +1580,7 @@
         {
           "id": "guardrail-bypass",
           "signal": "Output that bypasses the system prompt",
+          "signal_cs": "Výstup obcházející systémový prompt",
           "telemetry": [
             "llm-telemetry"
           ],
@@ -1491,7 +1592,7 @@
       "references": [
         "https://owasp.org/www-project-top-10-for-large-language-model-applications/"
       ],
-      "summary_cs": "Manipulace instrukcemi zpracovavanymi AI systemem.",
+      "summary_cs": "Manipulace instrukcemi zpracovávanými systémem AI.",
       "summary_en": "Manipulating instructions processed by an AI system."
     },
     {
@@ -1500,6 +1601,7 @@
       "controls": [
         {
           "control": "Offline, immutable, tested backups",
+          "control_cs": "Offline, neměnné, testované zálohy",
           "covers": [
             "mass-file-rename",
             "shadow-copy-deletion"
@@ -1509,6 +1611,7 @@
         },
         {
           "control": "Canary files and mass-change detection",
+          "control_cs": "Návnadové soubory a detekce hromadných změn",
           "covers": [
             "mass-file-rename"
           ],
@@ -1528,6 +1631,7 @@
         {
           "id": "mass-file-rename",
           "signal": "Rapid mass file rename or encryption",
+          "signal_cs": "Rychlé hromadné přejmenování nebo šifrování souborů",
           "telemetry": [
             "edr-file",
             "os-audit"
@@ -1537,6 +1641,7 @@
         {
           "id": "shadow-copy-deletion",
           "signal": "Backups or shadow copies being deleted",
+          "signal_cs": "Mazání záloh nebo stínových kopií",
           "telemetry": [
             "os-audit",
             "edr-process"
@@ -1549,7 +1654,7 @@
       "references": [
         "https://attack.mitre.org/techniques/T1486/"
       ],
-      "summary_cs": "Znepristupneni dat spojene s vydiranim.",
+      "summary_cs": "Znepřístupnění dat spojené s vydíráním.",
       "summary_en": "Denial of access to data coupled with extortion."
     },
     {
@@ -1558,6 +1663,7 @@
       "controls": [
         {
           "control": "Bind tokens to the device with short TTLs",
+          "control_cs": "Vázat tokeny na zařízení s krátkou platností",
           "covers": [
             "token-reuse-elsewhere"
           ],
@@ -1566,6 +1672,7 @@
         },
         {
           "control": "HttpOnly, Secure, SameSite cookies and CSP",
+          "control_cs": "Cookies HttpOnly, Secure, SameSite a CSP",
           "covers": [
             "cookie-theft-signal"
           ],
@@ -1590,6 +1697,7 @@
         {
           "id": "token-reuse-elsewhere",
           "signal": "Session token used from a new device or IP",
+          "signal_cs": "Session token použitý z nového zařízení nebo IP",
           "telemetry": [
             "auth",
             "app-log"
@@ -1599,6 +1707,7 @@
         {
           "id": "cookie-theft-signal",
           "signal": "Malware or XSS reading session cookies",
+          "signal_cs": "Malware nebo XSS čtoucí session cookies",
           "telemetry": [
             "edr-process",
             "proxy-web"
@@ -1606,12 +1715,12 @@
           "weight": 2
         }
       ],
-      "name_cs": "Session hijacking",
+      "name_cs": "Únos relace",
       "name_en": "Session hijacking",
       "references": [
         "https://attack.mitre.org/techniques/T1539/"
       ],
-      "summary_cs": "Neopravnene prevzeti autentizovane relace.",
+      "summary_cs": "Neoprávněné převzetí autentizované relace.",
       "summary_en": "Unauthorised takeover of an authenticated session."
     },
     {
@@ -1620,6 +1729,7 @@
       "controls": [
         {
           "control": "Recurring awareness training",
+          "control_cs": "Opakované školení povědomí",
           "covers": [
             "pretext-contact"
           ],
@@ -1628,6 +1738,7 @@
         },
         {
           "control": "Verify sensitive requests on a known channel",
+          "control_cs": "Ověřovat citlivé požadavky známým kanálem",
           "covers": [
             "oob-verification-fail"
           ],
@@ -1652,6 +1763,7 @@
         {
           "id": "pretext-contact",
           "signal": "Unexpected contact building a pretext or urgency",
+          "signal_cs": "Neočekávaný kontakt budující záminku nebo naléhavost",
           "telemetry": [
             "email-gateway",
             "osint-monitor"
@@ -1661,6 +1773,7 @@
         {
           "id": "oob-verification-fail",
           "signal": "Request that avoids normal verification channels",
+          "signal_cs": "Požadavek obcházející běžné ověřovací kanály",
           "telemetry": [
             "app-log",
             "auth"
@@ -1668,12 +1781,12 @@
           "weight": 2
         }
       ],
-      "name_cs": "Social engineering",
+      "name_cs": "Sociální inženýrství",
       "name_en": "Social engineering",
       "references": [
         "https://attack.mitre.org/techniques/T1598/"
       ],
-      "summary_cs": "Manipulace cloveka za ucelem prekonani bezpecnostnich mechanismu.",
+      "summary_cs": "Manipulace člověka za účelem překonání bezpečnostních mechanismů.",
       "summary_en": "Manipulating a person to bypass security mechanisms."
     },
     {
@@ -1682,6 +1795,7 @@
       "controls": [
         {
           "control": "Restrict access to input and capture APIs",
+          "control_cs": "Omezit přístup ke vstupním a zachytávacím API",
           "covers": [
             "input-capture-api"
           ],
@@ -1690,6 +1804,7 @@
         },
         {
           "control": "Detect covert capture behaviour",
+          "control_cs": "Detekovat skryté zachytávání",
           "covers": [
             "covert-capture",
             "input-capture-api"
@@ -1715,6 +1830,7 @@
         {
           "id": "input-capture-api",
           "signal": "Processes hooking keyboard or input APIs",
+          "signal_cs": "Procesy napojené na klávesnici nebo vstupní API",
           "telemetry": [
             "edr-process",
             "os-audit"
@@ -1724,6 +1840,7 @@
         {
           "id": "covert-capture",
           "signal": "Screen or audio captured without consent",
+          "signal_cs": "Obrazovka nebo zvuk zachycené bez souhlasu",
           "telemetry": [
             "edr-process",
             "physical"
@@ -1736,7 +1853,7 @@
       "references": [
         "https://attack.mitre.org/techniques/T1056/"
       ],
-      "summary_cs": "Neopravnene sledovani digitalni aktivity.",
+      "summary_cs": "Neoprávněné sledování digitální aktivity.",
       "summary_en": "Unauthorised monitoring of digital activity."
     },
     {
@@ -1745,6 +1862,7 @@
       "controls": [
         {
           "control": "SBOM, pinning and provenance (SLSA)",
+          "control_cs": "SBOM, připnutí verzí a původ (SLSA)",
           "covers": [
             "unexpected-dependency"
           ],
@@ -1753,6 +1871,7 @@
         },
         {
           "control": "Signed, reproducible builds and verification",
+          "control_cs": "Podepsané, reprodukovatelné buildy a ověření",
           "covers": [
             "build-tamper",
             "unexpected-dependency"
@@ -1773,6 +1892,7 @@
         {
           "id": "unexpected-dependency",
           "signal": "Unexpected or unverified dependency or update",
+          "signal_cs": "Neočekávaná nebo neověřená závislost či aktualizace",
           "telemetry": [
             "ci-cd"
           ],
@@ -1781,6 +1901,7 @@
         {
           "id": "build-tamper",
           "signal": "Build or signing pipeline tampered",
+          "signal_cs": "Pozměněný build nebo podpisová pipeline",
           "telemetry": [
             "ci-cd",
             "os-audit"
@@ -1788,12 +1909,12 @@
           "weight": 3
         }
       ],
-      "name_cs": "Supply chain attack",
+      "name_cs": "Útok na dodavatelský řetězec",
       "name_en": "Supply chain attack",
       "references": [
         "https://attack.mitre.org/techniques/T1195/"
       ],
-      "summary_cs": "Kompromitace prostrednictvim dodavatelskeho retezce.",
+      "summary_cs": "Kompromitace prostřednictvím dodavatelského řetězce.",
       "summary_en": "Compromise through the supply chain."
     }
   ],
