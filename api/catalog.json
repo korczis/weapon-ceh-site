@@ -38,11 +38,17 @@
         {
           "id": "impossible-travel",
           "signal": "Sign-in from an impossible or unusual location",
+          "telemetry": [
+            "auth"
+          ],
           "weight": 3
         },
         {
           "id": "mfa-reset-anomaly",
           "signal": "Unexpected MFA or recovery-method change",
+          "telemetry": [
+            "auth"
+          ],
           "weight": 2
         }
       ],
@@ -88,11 +94,18 @@
         {
           "id": "untrusted-tool-input",
           "signal": "Agent acts on untrusted tool or web content",
+          "telemetry": [
+            "llm-telemetry"
+          ],
           "weight": 3
         },
         {
           "id": "out-of-scope-action",
           "signal": "Agent takes an action outside its scope",
+          "telemetry": [
+            "llm-telemetry",
+            "app-log"
+          ],
           "weight": 3
         }
       ],
@@ -138,11 +151,19 @@
         {
           "id": "excessive-agency",
           "signal": "Agent granted more autonomy than needed",
+          "telemetry": [
+            "llm-telemetry",
+            "app-log"
+          ],
           "weight": 3
         },
         {
           "id": "unbounded-loop",
           "signal": "Agent loops or fans out without bounds",
+          "telemetry": [
+            "llm-telemetry",
+            "app-log"
+          ],
           "weight": 2
         }
       ],
@@ -192,11 +213,19 @@
         {
           "id": "lsass-access",
           "signal": "Suspicious access to credential stores",
+          "telemetry": [
+            "edr-process",
+            "os-audit"
+          ],
           "weight": 3
         },
         {
           "id": "cred-in-code",
           "signal": "Secrets found in code, logs or config",
+          "telemetry": [
+            "ci-cd",
+            "app-log"
+          ],
           "weight": 2
         }
       ],
@@ -242,11 +271,18 @@
         {
           "id": "abusive-messages",
           "signal": "Sustained abusive or threatening messages",
+          "telemetry": [
+            "app-log",
+            "osint-monitor"
+          ],
           "weight": 3
         },
         {
           "id": "brigading",
           "signal": "Coordinated group harassment",
+          "telemetry": [
+            "osint-monitor"
+          ],
           "weight": 2
         }
       ],
@@ -292,11 +328,19 @@
         {
           "id": "persistent-tracking",
           "signal": "Persistent tracking of a persons activity",
+          "telemetry": [
+            "osint-monitor",
+            "physical"
+          ],
           "weight": 3
         },
         {
           "id": "multi-channel-contact",
           "signal": "Unwanted contact across many channels",
+          "telemetry": [
+            "app-log",
+            "osint-monitor"
+          ],
           "weight": 2
         }
       ],
@@ -342,11 +386,18 @@
         {
           "id": "bulk-deletion",
           "signal": "Bulk deletion or wiping of data",
+          "telemetry": [
+            "data-access",
+            "os-audit"
+          ],
           "weight": 3
         },
         {
           "id": "log-tampering",
           "signal": "Logs cleared to hide destruction",
+          "telemetry": [
+            "os-audit"
+          ],
           "weight": 2
         }
       ],
@@ -397,11 +448,19 @@
         {
           "id": "large-egress",
           "signal": "Unusual large outbound transfer",
+          "telemetry": [
+            "netflow",
+            "proxy-web"
+          ],
           "weight": 3
         },
         {
           "id": "staging-archive",
           "signal": "Data staged and archived before egress",
+          "telemetry": [
+            "edr-file",
+            "os-audit"
+          ],
           "weight": 2
         }
       ],
@@ -452,11 +511,19 @@
         {
           "id": "tainted-source",
           "signal": "Training or retrieval data from an untrusted source",
+          "telemetry": [
+            "llm-telemetry",
+            "data-access"
+          ],
           "weight": 3
         },
         {
           "id": "label-anomaly",
           "signal": "Anomalous labels or distribution shift",
+          "telemetry": [
+            "app-log",
+            "data-access"
+          ],
           "weight": 2
         }
       ],
@@ -502,11 +569,18 @@
         {
           "id": "unexpected-write",
           "signal": "Unexpected writes to records or stored data",
+          "telemetry": [
+            "data-access",
+            "os-audit"
+          ],
           "weight": 3
         },
         {
           "id": "integrity-mismatch",
           "signal": "Checksums or signatures no longer match",
+          "telemetry": [
+            "data-access"
+          ],
           "weight": 3
         }
       ],
@@ -551,11 +625,17 @@
         {
           "id": "synthetic-media",
           "signal": "Audio or video that appears synthetic",
+          "telemetry": [
+            "osint-monitor"
+          ],
           "weight": 3
         },
         {
           "id": "urgent-voice-request",
           "signal": "Urgent request by cloned voice or video",
+          "telemetry": [
+            "osint-monitor"
+          ],
           "weight": 3
         }
       ],
@@ -606,11 +686,19 @@
         {
           "id": "traffic-flood",
           "signal": "Sudden flood of traffic or requests",
+          "telemetry": [
+            "netflow",
+            "ids"
+          ],
           "weight": 3
         },
         {
           "id": "resource-exhaustion",
           "signal": "Resource exhaustion on a service",
+          "telemetry": [
+            "app-log",
+            "netflow"
+          ],
           "weight": 2
         }
       ],
@@ -655,11 +743,19 @@
         {
           "id": "extortion-demand",
           "signal": "A demand backed by threat of leak or damage",
+          "telemetry": [
+            "email-gateway",
+            "osint-monitor"
+          ],
           "weight": 3
         },
         {
           "id": "proof-of-access",
           "signal": "Attacker shows proof of access or data",
+          "telemetry": [
+            "osint-monitor",
+            "data-access"
+          ],
           "weight": 2
         }
       ],
@@ -705,11 +801,17 @@
         {
           "id": "coordinated-amplification",
           "signal": "Coordinated inauthentic amplification",
+          "telemetry": [
+            "osint-monitor"
+          ],
           "weight": 3
         },
         {
           "id": "false-narrative",
           "signal": "A false narrative targeting the org",
+          "telemetry": [
+            "osint-monitor"
+          ],
           "weight": 2
         }
       ],
@@ -755,11 +857,17 @@
         {
           "id": "aggregated-pii",
           "signal": "Private identifying data compiled from sources",
+          "telemetry": [
+            "osint-monitor"
+          ],
           "weight": 3
         },
         {
           "id": "public-release",
           "signal": "Private data posted publicly",
+          "telemetry": [
+            "osint-monitor"
+          ],
           "weight": 3
         }
       ],
@@ -805,11 +913,19 @@
         {
           "id": "payment-redirect",
           "signal": "Payment or invoice details changed",
+          "telemetry": [
+            "email-gateway",
+            "app-log"
+          ],
           "weight": 3
         },
         {
           "id": "anomalous-transaction",
           "signal": "Transactions outside normal pattern",
+          "telemetry": [
+            "app-log",
+            "data-access"
+          ],
           "weight": 2
         }
       ],
@@ -859,11 +975,18 @@
         {
           "id": "new-account-anomaly",
           "signal": "Accounts or credit opened in the subjects name",
+          "telemetry": [
+            "osint-monitor",
+            "auth"
+          ],
           "weight": 3
         },
         {
           "id": "identity-doc-reuse",
           "signal": "Leaked identity documents reused elsewhere",
+          "telemetry": [
+            "osint-monitor"
+          ],
           "weight": 2
         }
       ],
@@ -909,11 +1032,18 @@
         {
           "id": "spoofed-identity",
           "signal": "Messages or profiles that spoof a trusted party",
+          "telemetry": [
+            "email-gateway",
+            "osint-monitor"
+          ],
           "weight": 3
         },
         {
           "id": "brand-abuse",
           "signal": "Brand or executive name abused",
+          "telemetry": [
+            "osint-monitor"
+          ],
           "weight": 2
         }
       ],
@@ -959,11 +1089,19 @@
         {
           "id": "abnormal-access",
           "signal": "Access outside role, hours or need",
+          "telemetry": [
+            "auth",
+            "data-access"
+          ],
           "weight": 3
         },
         {
           "id": "mass-download",
           "signal": "Mass download before departure",
+          "telemetry": [
+            "data-access",
+            "proxy-web"
+          ],
           "weight": 2
         }
       ],
@@ -1014,11 +1152,19 @@
         {
           "id": "unsigned-execution",
           "signal": "Unsigned or unusual process execution",
+          "telemetry": [
+            "edr-process",
+            "os-audit"
+          ],
           "weight": 3
         },
         {
           "id": "c2-beacon",
           "signal": "Beaconing to an unknown external host",
+          "telemetry": [
+            "netflow",
+            "dns"
+          ],
           "weight": 2
         }
       ],
@@ -1069,11 +1215,18 @@
         {
           "id": "exposed-staff-data",
           "signal": "Staff names, roles and emails on public sites",
+          "telemetry": [
+            "osint-monitor"
+          ],
           "weight": 2
         },
         {
           "id": "exposed-tech-footprint",
           "signal": "Subdomains, certificates and tech stack public",
+          "telemetry": [
+            "osint-monitor",
+            "dns"
+          ],
           "weight": 1
         }
       ],
@@ -1132,11 +1285,19 @@
         {
           "id": "lookalike-domain",
           "signal": "Sender or link uses a lookalike domain",
+          "telemetry": [
+            "email-gateway",
+            "dns"
+          ],
           "weight": 3
         },
         {
           "id": "credential-form",
           "signal": "Message drives the user to a credential form",
+          "telemetry": [
+            "email-gateway",
+            "proxy-web"
+          ],
           "weight": 2
         }
       ],
@@ -1187,11 +1348,19 @@
         {
           "id": "elevation-anomaly",
           "signal": "Unexpected elevation or token manipulation",
+          "telemetry": [
+            "os-audit",
+            "edr-process"
+          ],
           "weight": 3
         },
         {
           "id": "local-exploit",
           "signal": "Local exploit against a vulnerable component",
+          "telemetry": [
+            "edr-process",
+            "os-audit"
+          ],
           "weight": 2
         }
       ],
@@ -1242,11 +1411,17 @@
         {
           "id": "aggregated-identity",
           "signal": "Identity aggregated across many sources",
+          "telemetry": [
+            "osint-monitor"
+          ],
           "weight": 2
         },
         {
           "id": "behaviour-pattern",
           "signal": "Routines and relationships inferred from public data",
+          "telemetry": [
+            "osint-monitor"
+          ],
           "weight": 1
         }
       ],
@@ -1297,11 +1472,17 @@
         {
           "id": "instruction-in-content",
           "signal": "Instructions embedded in data or web content",
+          "telemetry": [
+            "llm-telemetry"
+          ],
           "weight": 3
         },
         {
           "id": "guardrail-bypass",
           "signal": "Output that bypasses the system prompt",
+          "telemetry": [
+            "llm-telemetry"
+          ],
           "weight": 2
         }
       ],
@@ -1347,11 +1528,19 @@
         {
           "id": "mass-file-rename",
           "signal": "Rapid mass file rename or encryption",
+          "telemetry": [
+            "edr-file",
+            "os-audit"
+          ],
           "weight": 3
         },
         {
           "id": "shadow-copy-deletion",
           "signal": "Backups or shadow copies being deleted",
+          "telemetry": [
+            "os-audit",
+            "edr-process"
+          ],
           "weight": 3
         }
       ],
@@ -1401,11 +1590,19 @@
         {
           "id": "token-reuse-elsewhere",
           "signal": "Session token used from a new device or IP",
+          "telemetry": [
+            "auth",
+            "app-log"
+          ],
           "weight": 3
         },
         {
           "id": "cookie-theft-signal",
           "signal": "Malware or XSS reading session cookies",
+          "telemetry": [
+            "edr-process",
+            "proxy-web"
+          ],
           "weight": 2
         }
       ],
@@ -1455,11 +1652,19 @@
         {
           "id": "pretext-contact",
           "signal": "Unexpected contact building a pretext or urgency",
+          "telemetry": [
+            "email-gateway",
+            "osint-monitor"
+          ],
           "weight": 2
         },
         {
           "id": "oob-verification-fail",
           "signal": "Request that avoids normal verification channels",
+          "telemetry": [
+            "app-log",
+            "auth"
+          ],
           "weight": 2
         }
       ],
@@ -1510,11 +1715,19 @@
         {
           "id": "input-capture-api",
           "signal": "Processes hooking keyboard or input APIs",
+          "telemetry": [
+            "edr-process",
+            "os-audit"
+          ],
           "weight": 3
         },
         {
           "id": "covert-capture",
           "signal": "Screen or audio captured without consent",
+          "telemetry": [
+            "edr-process",
+            "physical"
+          ],
           "weight": 2
         }
       ],
@@ -1560,11 +1773,18 @@
         {
           "id": "unexpected-dependency",
           "signal": "Unexpected or unverified dependency or update",
+          "telemetry": [
+            "ci-cd"
+          ],
           "weight": 3
         },
         {
           "id": "build-tamper",
           "signal": "Build or signing pipeline tampered",
+          "telemetry": [
+            "ci-cd",
+            "os-audit"
+          ],
           "weight": 3
         }
       ],
