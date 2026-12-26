@@ -1,0 +1,142 @@
+{
+  "api_url": "https://korczis.github.io/weapon-ceh-site/api/techniques/spyware.json",
+  "attack": [
+    "T1056",
+    "T1113"
+  ],
+  "category": "surveillance",
+  "controls": [
+    {
+      "control": "Restrict access to input and capture APIs",
+      "control_cs": "Omezit přístup ke vstupním a zachytávacím API",
+      "covers": [
+        "input-capture-api"
+      ],
+      "id": "least-privilege-apis",
+      "kind": "prevent"
+    },
+    {
+      "control": "Detect covert capture behaviour",
+      "control_cs": "Detekovat skryté zachytávání",
+      "covers": [
+        "covert-capture",
+        "input-capture-api"
+      ],
+      "id": "behaviour-detection",
+      "kind": "detect"
+    }
+  ],
+  "csf_functions": [
+    {
+      "id": "PR",
+      "kind": "prevent",
+      "name": "Protect"
+    },
+    {
+      "id": "DE",
+      "kind": "detect",
+      "name": "Detect"
+    }
+  ],
+  "d3fend": [
+    {
+      "id": "d3f:AccessMediation",
+      "label": "Access Mediation",
+      "url": "https://d3fend.mitre.org/technique/d3f:AccessMediation/"
+    },
+    {
+      "id": "d3f:ApplicationHardening",
+      "label": "Application Hardening",
+      "url": "https://d3fend.mitre.org/technique/d3f:ApplicationHardening/"
+    },
+    {
+      "id": "d3f:AssetInventory",
+      "label": "Asset Inventory",
+      "url": "https://d3fend.mitre.org/technique/d3f:AssetInventory/"
+    },
+    {
+      "id": "d3f:PlatformHardening",
+      "label": "Platform Hardening",
+      "url": "https://d3fend.mitre.org/technique/d3f:PlatformHardening/"
+    },
+    {
+      "id": "d3f:ProcessAnalysis",
+      "label": "Process Analysis",
+      "url": "https://d3fend.mitre.org/technique/d3f:ProcessAnalysis/"
+    },
+    {
+      "id": "d3f:RestoreObject",
+      "label": "Restore Object",
+      "url": "https://d3fend.mitre.org/technique/d3f:RestoreObject/"
+    }
+  ],
+  "frameworks": [
+    {
+      "framework": "attack",
+      "id": "T1056",
+      "name": "Input Capture"
+    },
+    {
+      "framework": "attack",
+      "id": "T1113",
+      "name": "Screen Capture"
+    }
+  ],
+  "id": "spyware",
+  "indicators": [
+    {
+      "id": "input-capture-api",
+      "signal": "Processes hooking keyboard or input APIs",
+      "signal_cs": "Procesy napojené na klávesnici nebo vstupní API",
+      "telemetry": [
+        "edr-process",
+        "os-audit"
+      ],
+      "weight": 3
+    },
+    {
+      "id": "covert-capture",
+      "signal": "Screen or audio captured without consent",
+      "signal_cs": "Obrazovka nebo zvuk zachycené bez souhlasu",
+      "telemetry": [
+        "edr-process",
+        "physical"
+      ],
+      "weight": 2
+    }
+  ],
+  "mitigating_controls": {
+    "cis": [],
+    "nist": []
+  },
+  "name": {
+    "cs": "Spyware",
+    "en": "Spyware"
+  },
+  "references": [
+    "https://attack.mitre.org/techniques/T1056/"
+  ],
+  "score": {
+    "covered": 5,
+    "exposure": 0,
+    "percent": 100,
+    "total": 5
+  },
+  "sigma": [
+    {
+      "attack_id": "T1056",
+      "tag": "attack.t1056",
+      "url": "https://github.com/search?q=repo%3ASigmaHQ%2Fsigma+attack.t1056&type=code"
+    },
+    {
+      "attack_id": "T1113",
+      "tag": "attack.t1113",
+      "url": "https://github.com/search?q=repo%3ASigmaHQ%2Fsigma+attack.t1113&type=code"
+    }
+  ],
+  "summary": {
+    "cs": "Neoprávněné sledování digitální aktivity.",
+    "en": "Unauthorised monitoring of digital activity."
+  },
+  "url": "https://korczis.github.io/weapon-ceh-site/techniques/spyware/"
+}

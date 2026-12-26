@@ -1,0 +1,288 @@
+{
+  "api_url": "https://korczis.github.io/weapon-ceh-site/api/techniques/account-takeover.json",
+  "attack": [
+    "T1078",
+    "T1586"
+  ],
+  "category": "credentials",
+  "controls": [
+    {
+      "control": "Risk-based and step-up authentication",
+      "control_cs": "Autentizace podle rizika a dodatečné ověření",
+      "covers": [
+        "impossible-travel"
+      ],
+      "id": "risk-based-auth",
+      "kind": "prevent"
+    },
+    {
+      "control": "Lock down recovery and notify on changes",
+      "control_cs": "Zabezpečit obnovu a upozorňovat na změny",
+      "covers": [
+        "mfa-reset-anomaly"
+      ],
+      "id": "recovery-hardening",
+      "kind": "detect"
+    }
+  ],
+  "csf_functions": [
+    {
+      "id": "PR",
+      "kind": "prevent",
+      "name": "Protect"
+    },
+    {
+      "id": "DE",
+      "kind": "detect",
+      "name": "Detect"
+    }
+  ],
+  "d3fend": [
+    {
+      "id": "d3f:AccessPolicyAdministration",
+      "label": "Access Policy Administration",
+      "url": "https://d3fend.mitre.org/technique/d3f:AccessPolicyAdministration/"
+    },
+    {
+      "id": "d3f:CredentialEviction",
+      "label": "Credential Eviction",
+      "url": "https://d3fend.mitre.org/technique/d3f:CredentialEviction/"
+    },
+    {
+      "id": "d3f:OperationalActivityMapping",
+      "label": "Operational Activity Mapping",
+      "url": "https://d3fend.mitre.org/technique/d3f:OperationalActivityMapping/"
+    },
+    {
+      "id": "d3f:RestoreAccess",
+      "label": "Restore Access",
+      "url": "https://d3fend.mitre.org/technique/d3f:RestoreAccess/"
+    },
+    {
+      "id": "d3f:UserBehaviorAnalysis",
+      "label": "User Behavior Analysis",
+      "url": "https://d3fend.mitre.org/technique/d3f:UserBehaviorAnalysis/"
+    }
+  ],
+  "frameworks": [
+    {
+      "framework": "attack",
+      "id": "T1078",
+      "name": "Valid Accounts"
+    },
+    {
+      "framework": "attack",
+      "id": "T1586",
+      "name": "Compromise Accounts"
+    }
+  ],
+  "id": "account-takeover",
+  "indicators": [
+    {
+      "id": "impossible-travel",
+      "signal": "Sign-in from an impossible or unusual location",
+      "signal_cs": "Přihlášení z nemožného nebo neobvyklého místa",
+      "telemetry": [
+        "auth"
+      ],
+      "weight": 3
+    },
+    {
+      "id": "mfa-reset-anomaly",
+      "signal": "Unexpected MFA or recovery-method change",
+      "signal_cs": "Neočekávaná změna MFA nebo způsobu obnovy",
+      "telemetry": [
+        "auth"
+      ],
+      "weight": 2
+    }
+  ],
+  "mitigating_controls": {
+    "cis": [
+      {
+        "id": "CIS-3.3",
+        "url": "https://cas.docs.cisecurity.org/en/latest/source/Controls3/"
+      },
+      {
+        "id": "CIS-4.3",
+        "url": "https://cas.docs.cisecurity.org/en/latest/source/Controls4/"
+      },
+      {
+        "id": "CIS-4.7",
+        "url": "https://cas.docs.cisecurity.org/en/latest/source/Controls4/"
+      },
+      {
+        "id": "CIS-5.2",
+        "url": "https://cas.docs.cisecurity.org/en/latest/source/Controls5/"
+      },
+      {
+        "id": "CIS-5.3",
+        "url": "https://cas.docs.cisecurity.org/en/latest/source/Controls5/"
+      },
+      {
+        "id": "CIS-5.4",
+        "url": "https://cas.docs.cisecurity.org/en/latest/source/Controls5/"
+      },
+      {
+        "id": "CIS-6.2",
+        "url": "https://cas.docs.cisecurity.org/en/latest/source/Controls6/"
+      },
+      {
+        "id": "CIS-6.5",
+        "url": "https://cas.docs.cisecurity.org/en/latest/source/Controls6/"
+      },
+      {
+        "id": "CIS-13.5",
+        "url": "https://cas.docs.cisecurity.org/en/latest/source/Controls13/"
+      },
+      {
+        "id": "CIS-15.7",
+        "url": "https://cas.docs.cisecurity.org/en/latest/source/Controls15/"
+      },
+      {
+        "id": "CIS-16.3",
+        "url": "https://cas.docs.cisecurity.org/en/latest/source/Controls16/"
+      },
+      {
+        "id": "CIS-16.10",
+        "url": "https://cas.docs.cisecurity.org/en/latest/source/Controls16/"
+      },
+      {
+        "id": "CIS-16.12",
+        "url": "https://cas.docs.cisecurity.org/en/latest/source/Controls16/"
+      }
+    ],
+    "nist": [
+      {
+        "id": "AC-02",
+        "name": "Account Management"
+      },
+      {
+        "id": "AC-03",
+        "name": "Access Enforcement"
+      },
+      {
+        "id": "AC-05",
+        "name": "Separation of Duties"
+      },
+      {
+        "id": "AC-06",
+        "name": "Least Privilege"
+      },
+      {
+        "id": "CA-03",
+        "name": "Information Exchange"
+      },
+      {
+        "id": "CA-07",
+        "name": "Continuous Monitoring"
+      },
+      {
+        "id": "CM-05",
+        "name": "Access Restrictions for Change"
+      },
+      {
+        "id": "CM-06",
+        "name": "Configuration Settings"
+      },
+      {
+        "id": "CM-07",
+        "name": "Least Functionality"
+      },
+      {
+        "id": "IA-02",
+        "name": "Identification and Authentication (Organizational Users)"
+      },
+      {
+        "id": "IA-05",
+        "name": "Authenticator Management"
+      },
+      {
+        "id": "IA-12",
+        "name": "Identity Proofing"
+      },
+      {
+        "id": "IA-13",
+        "name": "Identity Providers and Authorization Servers"
+      },
+      {
+        "id": "RA-05",
+        "name": "Vulnerability Monitoring and Scanning"
+      },
+      {
+        "id": "SA-03",
+        "name": "System Development Life Cycle"
+      },
+      {
+        "id": "SA-04",
+        "name": "Acquisition Process"
+      },
+      {
+        "id": "SA-08",
+        "name": "Security and Privacy Engineering Principles"
+      },
+      {
+        "id": "SA-10",
+        "name": "Developer Configuration Management"
+      },
+      {
+        "id": "SA-11",
+        "name": "Developer Testing and Evaluation"
+      },
+      {
+        "id": "SA-15",
+        "name": "Development Process, Standards, and Tools"
+      },
+      {
+        "id": "SA-17",
+        "name": "Developer Security and Privacy Architecture and Design"
+      },
+      {
+        "id": "SC-07",
+        "name": "Boundary Protection"
+      },
+      {
+        "id": "SC-28",
+        "name": "Protection of Information at Rest"
+      },
+      {
+        "id": "SC-43",
+        "name": "Usage Restrictions"
+      },
+      {
+        "id": "SI-04",
+        "name": "System Monitoring"
+      }
+    ]
+  },
+  "name": {
+    "cs": "Převzetí účtu",
+    "en": "Account takeover"
+  },
+  "references": [
+    "https://attack.mitre.org/techniques/T1078/"
+  ],
+  "score": {
+    "covered": 5,
+    "exposure": 0,
+    "percent": 100,
+    "total": 5
+  },
+  "sigma": [
+    {
+      "attack_id": "T1078",
+      "tag": "attack.t1078",
+      "url": "https://github.com/search?q=repo%3ASigmaHQ%2Fsigma+attack.t1078&type=code"
+    },
+    {
+      "attack_id": "T1586",
+      "tag": "attack.t1586",
+      "url": "https://github.com/search?q=repo%3ASigmaHQ%2Fsigma+attack.t1586&type=code"
+    }
+  ],
+  "summary": {
+    "cs": "Převzetí kontroly nad cizím účtem.",
+    "en": "Taking control of another persons account."
+  },
+  "url": "https://korczis.github.io/weapon-ceh-site/techniques/account-takeover/"
+}

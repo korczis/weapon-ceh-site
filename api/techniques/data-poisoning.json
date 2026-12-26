@@ -1,0 +1,97 @@
+{
+  "api_url": "https://korczis.github.io/weapon-ceh-site/api/techniques/data-poisoning.json",
+  "attack": [],
+  "category": "ai",
+  "controls": [
+    {
+      "control": "Vet and track data provenance",
+      "control_cs": "Prověřovat a sledovat původ dat",
+      "covers": [
+        "tainted-source"
+      ],
+      "id": "data-provenance",
+      "kind": "prevent"
+    },
+    {
+      "control": "Validate datasets and detect drift",
+      "control_cs": "Validovat datové sady a detekovat drift",
+      "covers": [
+        "label-anomaly",
+        "tainted-source"
+      ],
+      "id": "dataset-validation",
+      "kind": "detect"
+    }
+  ],
+  "csf_functions": [
+    {
+      "id": "PR",
+      "kind": "prevent",
+      "name": "Protect"
+    },
+    {
+      "id": "DE",
+      "kind": "detect",
+      "name": "Detect"
+    }
+  ],
+  "d3fend": [],
+  "frameworks": [
+    {
+      "framework": "owasp-llm",
+      "id": "LLM03",
+      "name": "Training Data Poisoning"
+    },
+    {
+      "framework": "atlas",
+      "id": "AML.T0020",
+      "name": "Poison Training Data"
+    }
+  ],
+  "id": "data-poisoning",
+  "indicators": [
+    {
+      "id": "tainted-source",
+      "signal": "Training or retrieval data from an untrusted source",
+      "signal_cs": "Trénovací nebo vyhledávaná data z nedůvěryhodného zdroje",
+      "telemetry": [
+        "llm-telemetry",
+        "data-access"
+      ],
+      "weight": 3
+    },
+    {
+      "id": "label-anomaly",
+      "signal": "Anomalous labels or distribution shift",
+      "signal_cs": "Anomální značky nebo posun distribuce",
+      "telemetry": [
+        "app-log",
+        "data-access"
+      ],
+      "weight": 2
+    }
+  ],
+  "mitigating_controls": {
+    "cis": [],
+    "nist": []
+  },
+  "name": {
+    "cs": "Otrava dat",
+    "en": "Data poisoning"
+  },
+  "references": [
+    "https://owasp.org/www-project-top-10-for-large-language-model-applications/"
+  ],
+  "score": {
+    "covered": 5,
+    "exposure": 0,
+    "percent": 100,
+    "total": 5
+  },
+  "sigma": [],
+  "summary": {
+    "cs": "Narušení integrity dat používaných systémem AI.",
+    "en": "Corrupting the integrity of data used by an AI system."
+  },
+  "url": "https://korczis.github.io/weapon-ceh-site/techniques/data-poisoning/"
+}

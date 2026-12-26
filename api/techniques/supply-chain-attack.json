@@ -1,0 +1,229 @@
+{
+  "api_url": "https://korczis.github.io/weapon-ceh-site/api/techniques/supply-chain-attack.json",
+  "attack": [
+    "T1195"
+  ],
+  "category": "supply-chain",
+  "controls": [
+    {
+      "control": "SBOM, pinning and provenance (SLSA)",
+      "control_cs": "SBOM, připnutí verzí a původ (SLSA)",
+      "covers": [
+        "unexpected-dependency"
+      ],
+      "id": "sbom-and-pinning",
+      "kind": "prevent"
+    },
+    {
+      "control": "Signed, reproducible builds and verification",
+      "control_cs": "Podepsané, reprodukovatelné buildy a ověření",
+      "covers": [
+        "build-tamper",
+        "unexpected-dependency"
+      ],
+      "id": "signed-builds",
+      "kind": "detect"
+    }
+  ],
+  "csf_functions": [
+    {
+      "id": "PR",
+      "kind": "prevent",
+      "name": "Protect"
+    },
+    {
+      "id": "DE",
+      "kind": "detect",
+      "name": "Detect"
+    }
+  ],
+  "d3fend": [
+    {
+      "id": "d3f:AssetInventory",
+      "label": "Asset Inventory",
+      "url": "https://d3fend.mitre.org/technique/d3f:AssetInventory/"
+    },
+    {
+      "id": "d3f:PlatformHardening",
+      "label": "Platform Hardening",
+      "url": "https://d3fend.mitre.org/technique/d3f:PlatformHardening/"
+    },
+    {
+      "id": "d3f:RestoreObject",
+      "label": "Restore Object",
+      "url": "https://d3fend.mitre.org/technique/d3f:RestoreObject/"
+    }
+  ],
+  "frameworks": [
+    {
+      "framework": "attack",
+      "id": "T1195",
+      "name": "Supply Chain Compromise"
+    }
+  ],
+  "id": "supply-chain-attack",
+  "indicators": [
+    {
+      "id": "unexpected-dependency",
+      "signal": "Unexpected or unverified dependency or update",
+      "signal_cs": "Neočekávaná nebo neověřená závislost či aktualizace",
+      "telemetry": [
+        "ci-cd"
+      ],
+      "weight": 3
+    },
+    {
+      "id": "build-tamper",
+      "signal": "Build or signing pipeline tampered",
+      "signal_cs": "Pozměněný build nebo podpisová pipeline",
+      "telemetry": [
+        "ci-cd",
+        "os-audit"
+      ],
+      "weight": 3
+    }
+  ],
+  "mitigating_controls": {
+    "cis": [
+      {
+        "id": "CIS-6.8",
+        "url": "https://cas.docs.cisecurity.org/en/latest/source/Controls6/"
+      },
+      {
+        "id": "CIS-7.3",
+        "url": "https://cas.docs.cisecurity.org/en/latest/source/Controls7/"
+      },
+      {
+        "id": "CIS-16.3",
+        "url": "https://cas.docs.cisecurity.org/en/latest/source/Controls16/"
+      },
+      {
+        "id": "CIS-16.5",
+        "url": "https://cas.docs.cisecurity.org/en/latest/source/Controls16/"
+      },
+      {
+        "id": "CIS-16.11",
+        "url": "https://cas.docs.cisecurity.org/en/latest/source/Controls16/"
+      },
+      {
+        "id": "CIS-16.12",
+        "url": "https://cas.docs.cisecurity.org/en/latest/source/Controls16/"
+      }
+    ],
+    "nist": [
+      {
+        "id": "AC-02",
+        "name": "Account Management"
+      },
+      {
+        "id": "AC-03",
+        "name": "Access Enforcement"
+      },
+      {
+        "id": "AC-06",
+        "name": "Least Privilege"
+      },
+      {
+        "id": "CA-02",
+        "name": "Control Assessments"
+      },
+      {
+        "id": "CA-07",
+        "name": "Continuous Monitoring"
+      },
+      {
+        "id": "CM-02",
+        "name": "Baseline Configuration"
+      },
+      {
+        "id": "CM-03",
+        "name": "Configuration Change Control"
+      },
+      {
+        "id": "CM-05",
+        "name": "Access Restrictions for Change"
+      },
+      {
+        "id": "CM-06",
+        "name": "Configuration Settings"
+      },
+      {
+        "id": "CM-07",
+        "name": "Least Functionality"
+      },
+      {
+        "id": "CM-08",
+        "name": "System Component Inventory"
+      },
+      {
+        "id": "CM-11",
+        "name": "User-installed Software"
+      },
+      {
+        "id": "RA-05",
+        "name": "Vulnerability Monitoring and Scanning"
+      },
+      {
+        "id": "RA-10",
+        "name": "Threat Hunting"
+      },
+      {
+        "id": "SA-22",
+        "name": "Unsupported System Components"
+      },
+      {
+        "id": "SI-02",
+        "name": "Flaw Remediation"
+      },
+      {
+        "id": "SI-03",
+        "name": "Malicious Code Protection"
+      },
+      {
+        "id": "SI-04",
+        "name": "System Monitoring"
+      },
+      {
+        "id": "SI-07",
+        "name": "Software, Firmware, and Information Integrity"
+      },
+      {
+        "id": "SR-04",
+        "name": "Provenance"
+      },
+      {
+        "id": "SR-05",
+        "name": "Acquisition Strategies, Tools, and Methods"
+      },
+      {
+        "id": "SR-11",
+        "name": "Component Authenticity"
+      }
+    ]
+  },
+  "name": {
+    "cs": "Útok na dodavatelský řetězec",
+    "en": "Supply chain attack"
+  },
+  "references": [
+    "https://attack.mitre.org/techniques/T1195/"
+  ],
+  "score": {
+    "covered": 6,
+    "exposure": 0,
+    "percent": 100,
+    "total": 6
+  },
+  "sigma": [
+    {
+      "attack_id": "T1195",
+      "tag": "attack.t1195",
+      "url": "https://github.com/search?q=repo%3ASigmaHQ%2Fsigma+attack.t1195&type=code"
+    }
+  ],
+  "summary": {
+    "cs": "Kompromitace prostřednictvím dodavatelského řetězce.",
+    "en": "Compromise through the supply chain."
+  },
+  "url": "https://korczis.github.io/weapon-ceh-site/techniques/supply-chain-attack/"
+}

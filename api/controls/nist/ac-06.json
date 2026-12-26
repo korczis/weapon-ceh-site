@@ -1,0 +1,20 @@
+{
+  "framework": "NIST SP 800-53 Rev 5",
+  "id": "AC-06",
+  "mitigates": [
+    "account-takeover",
+    "credential-theft",
+    "data-destruction",
+    "data-exfiltration",
+    "digital-extortion",
+    "financial-fraud",
+    "insider-threat",
+    "malware",
+    "privilege-escalation",
+    "ransomware",
+    "session-hijacking",
+    "supply-chain-attack"
+  ],
+  "name": "Least Privilege",
+  "url": "https://korczis.github.io/weapon-ceh-site/controls/nist/ac-06/"
+}

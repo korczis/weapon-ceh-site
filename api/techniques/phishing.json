@@ -1,0 +1,267 @@
+{
+  "api_url": "https://korczis.github.io/weapon-ceh-site/api/techniques/phishing.json",
+  "attack": [
+    "T1566"
+  ],
+  "category": "access",
+  "controls": [
+    {
+      "control": "Enforce DMARC, DKIM and SPF",
+      "control_cs": "Vynutit DMARC, DKIM a SPF",
+      "covers": [
+        "lookalike-domain"
+      ],
+      "id": "dmarc-dkim-spf",
+      "kind": "prevent"
+    },
+    {
+      "control": "Phishing-resistant MFA FIDO2",
+      "control_cs": "MFA odolné proti phishingu FIDO2",
+      "covers": [
+        "credential-form"
+      ],
+      "id": "phishing-resistant-mfa",
+      "kind": "prevent"
+    },
+    {
+      "control": "Detonate links and attachments in a sandbox",
+      "control_cs": "Detonovat odkazy a přílohy v sandboxu",
+      "covers": [
+        "lookalike-domain",
+        "credential-form"
+      ],
+      "id": "mail-detonation",
+      "kind": "detect"
+    }
+  ],
+  "csf_functions": [
+    {
+      "id": "PR",
+      "kind": "prevent",
+      "name": "Protect"
+    },
+    {
+      "id": "DE",
+      "kind": "detect",
+      "name": "Detect"
+    }
+  ],
+  "d3fend": [
+    {
+      "id": "d3f:AccessPolicyAdministration",
+      "label": "Access Policy Administration",
+      "url": "https://d3fend.mitre.org/technique/d3f:AccessPolicyAdministration/"
+    },
+    {
+      "id": "d3f:AssetInventory",
+      "label": "Asset Inventory",
+      "url": "https://d3fend.mitre.org/technique/d3f:AssetInventory/"
+    },
+    {
+      "id": "d3f:ContentFiltering",
+      "label": "Content Filtering",
+      "url": "https://d3fend.mitre.org/technique/d3f:ContentFiltering/"
+    },
+    {
+      "id": "d3f:DecoyObject",
+      "label": "Decoy Object",
+      "url": "https://d3fend.mitre.org/technique/d3f:DecoyObject/"
+    },
+    {
+      "id": "d3f:FileAnalysis",
+      "label": "File Analysis",
+      "url": "https://d3fend.mitre.org/technique/d3f:FileAnalysis/"
+    },
+    {
+      "id": "d3f:IdentifierAnalysis",
+      "label": "Identifier Analysis",
+      "url": "https://d3fend.mitre.org/technique/d3f:IdentifierAnalysis/"
+    },
+    {
+      "id": "d3f:MessageAnalysis",
+      "label": "Message Analysis",
+      "url": "https://d3fend.mitre.org/technique/d3f:MessageAnalysis/"
+    },
+    {
+      "id": "d3f:NetworkIsolation",
+      "label": "Network Isolation",
+      "url": "https://d3fend.mitre.org/technique/d3f:NetworkIsolation/"
+    },
+    {
+      "id": "d3f:NetworkTrafficAnalysis",
+      "label": "Network Traffic Analysis",
+      "url": "https://d3fend.mitre.org/technique/d3f:NetworkTrafficAnalysis/"
+    },
+    {
+      "id": "d3f:ObjectEviction",
+      "label": "Object Eviction",
+      "url": "https://d3fend.mitre.org/technique/d3f:ObjectEviction/"
+    },
+    {
+      "id": "d3f:PlatformHardening",
+      "label": "Platform Hardening",
+      "url": "https://d3fend.mitre.org/technique/d3f:PlatformHardening/"
+    },
+    {
+      "id": "d3f:PlatformMonitoring",
+      "label": "Platform Monitoring",
+      "url": "https://d3fend.mitre.org/technique/d3f:PlatformMonitoring/"
+    },
+    {
+      "id": "d3f:RestoreObject",
+      "label": "Restore Object",
+      "url": "https://d3fend.mitre.org/technique/d3f:RestoreObject/"
+    },
+    {
+      "id": "d3f:UserBehaviorAnalysis",
+      "label": "User Behavior Analysis",
+      "url": "https://d3fend.mitre.org/technique/d3f:UserBehaviorAnalysis/"
+    }
+  ],
+  "frameworks": [
+    {
+      "framework": "attack",
+      "id": "T1566",
+      "name": "Phishing"
+    },
+    {
+      "framework": "capec",
+      "id": "CAPEC-98",
+      "name": "Phishing"
+    }
+  ],
+  "id": "phishing",
+  "indicators": [
+    {
+      "id": "lookalike-domain",
+      "signal": "Sender or link uses a lookalike domain",
+      "signal_cs": "Odesílatel nebo odkaz používá napodobeninu domény",
+      "telemetry": [
+        "email-gateway",
+        "dns"
+      ],
+      "weight": 3
+    },
+    {
+      "id": "credential-form",
+      "signal": "Message drives the user to a credential form",
+      "signal_cs": "Zpráva vede uživatele k přihlašovacímu formuláři",
+      "telemetry": [
+        "email-gateway",
+        "proxy-web"
+      ],
+      "weight": 2
+    }
+  ],
+  "mitigating_controls": {
+    "cis": [
+      {
+        "id": "CIS-9.2",
+        "url": "https://cas.docs.cisecurity.org/en/latest/source/Controls9/"
+      },
+      {
+        "id": "CIS-9.3",
+        "url": "https://cas.docs.cisecurity.org/en/latest/source/Controls9/"
+      },
+      {
+        "id": "CIS-9.5",
+        "url": "https://cas.docs.cisecurity.org/en/latest/source/Controls9/"
+      },
+      {
+        "id": "CIS-9.6",
+        "url": "https://cas.docs.cisecurity.org/en/latest/source/Controls9/"
+      },
+      {
+        "id": "CIS-9.7",
+        "url": "https://cas.docs.cisecurity.org/en/latest/source/Controls9/"
+      },
+      {
+        "id": "CIS-13.8",
+        "url": "https://cas.docs.cisecurity.org/en/latest/source/Controls13/"
+      },
+      {
+        "id": "CIS-13.10",
+        "url": "https://cas.docs.cisecurity.org/en/latest/source/Controls13/"
+      }
+    ],
+    "nist": [
+      {
+        "id": "AC-04",
+        "name": "Information Flow Enforcement"
+      },
+      {
+        "id": "CA-07",
+        "name": "Continuous Monitoring"
+      },
+      {
+        "id": "CM-02",
+        "name": "Baseline Configuration"
+      },
+      {
+        "id": "CM-06",
+        "name": "Configuration Settings"
+      },
+      {
+        "id": "IA-09",
+        "name": "Service Identification and Authentication"
+      },
+      {
+        "id": "RA-05",
+        "name": "Vulnerability Monitoring and Scanning"
+      },
+      {
+        "id": "SC-07",
+        "name": "Boundary Protection"
+      },
+      {
+        "id": "SC-20",
+        "name": "Secure Name/Address Resolution Service (Authoritative Source)"
+      },
+      {
+        "id": "SC-44",
+        "name": "Detonation Chambers"
+      },
+      {
+        "id": "SI-02",
+        "name": "Flaw Remediation"
+      },
+      {
+        "id": "SI-03",
+        "name": "Malicious Code Protection"
+      },
+      {
+        "id": "SI-04",
+        "name": "System Monitoring"
+      },
+      {
+        "id": "SI-08",
+        "name": "Spam Protection"
+      }
+    ]
+  },
+  "name": {
+    "cs": "Phishing",
+    "en": "Phishing"
+  },
+  "references": [
+    "https://attack.mitre.org/techniques/T1566/"
+  ],
+  "score": {
+    "covered": 5,
+    "exposure": 0,
+    "percent": 100,
+    "total": 5
+  },
+  "sigma": [
+    {
+      "attack_id": "T1566",
+      "tag": "attack.t1566",
+      "url": "https://github.com/search?q=repo%3ASigmaHQ%2Fsigma+attack.t1566&type=code"
+    }
+  ],
+  "summary": {
+    "cs": "Podvodná komunikace směřující k získání citlivých údajů.",
+    "en": "Deceptive messages aimed at obtaining sensitive data."
+  },
+  "url": "https://korczis.github.io/weapon-ceh-site/techniques/phishing/"
+}

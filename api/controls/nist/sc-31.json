@@ -1,0 +1,9 @@
+{
+  "framework": "NIST SP 800-53 Rev 5",
+  "id": "SC-31",
+  "mitigates": [
+    "data-exfiltration"
+  ],
+  "name": "Covert Channel Analysis",
+  "url": "https://korczis.github.io/weapon-ceh-site/controls/nist/sc-31/"
+}

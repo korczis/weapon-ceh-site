@@ -1,0 +1,9 @@
+{
+  "framework": "NIST SP 800-53 Rev 5",
+  "id": "IA-06",
+  "mitigates": [
+    "session-hijacking"
+  ],
+  "name": "Authentication Feedback",
+  "url": "https://korczis.github.io/weapon-ceh-site/controls/nist/ia-06/"
+}

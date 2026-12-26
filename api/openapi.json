@@ -1,0 +1,601 @@
+{
+  "components": {
+    "schemas": {
+      "Catalog": {
+        "properties": {
+          "cases": {
+            "items": {
+              "$ref": "#/components/schemas/Technique"
+            },
+            "type": "array"
+          },
+          "count": {
+            "type": "integer"
+          },
+          "origin": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "origin",
+          "count",
+          "cases"
+        ],
+        "type": "object"
+      },
+      "CisSafeguard": {
+        "description": "Id and official CIS link only; CIS descriptive text (CC BY-NC-ND) is not reproduced.",
+        "properties": {
+          "api_url": {
+            "type": "string"
+          },
+          "cis_url": {
+            "type": "string"
+          },
+          "framework": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "mitigates": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "url": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "cis_url",
+          "mitigates"
+        ],
+        "type": "object"
+      },
+      "ControlIndex": {
+        "properties": {
+          "cis": {
+            "items": {
+              "$ref": "#/components/schemas/CisSafeguard"
+            },
+            "type": "array"
+          },
+          "nist": {
+            "items": {
+              "$ref": "#/components/schemas/NistControl"
+            },
+            "type": "array"
+          },
+          "origin": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "origin",
+          "nist",
+          "cis"
+        ],
+        "type": "object"
+      },
+      "NistControl": {
+        "properties": {
+          "api_url": {
+            "type": "string"
+          },
+          "framework": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "mitigates": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "name": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "mitigates"
+        ],
+        "type": "object"
+      },
+      "Technique": {
+        "properties": {
+          "api_url": {
+            "type": "string"
+          },
+          "attack": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "category": {
+            "type": "string"
+          },
+          "controls": {
+            "items": {
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "csf_functions": {
+            "items": {
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "d3fend": {
+            "items": {
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "frameworks": {
+            "items": {
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "id": {
+            "type": "string"
+          },
+          "indicators": {
+            "items": {
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "mitigating_controls": {
+            "properties": {
+              "cis": {
+                "type": "array"
+              },
+              "nist": {
+                "type": "array"
+              }
+            },
+            "type": "object"
+          },
+          "name": {
+            "properties": {
+              "cs": {
+                "type": "string"
+              },
+              "en": {
+                "type": "string"
+              }
+            },
+            "type": "object"
+          },
+          "references": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "score": {
+            "properties": {
+              "covered": {
+                "type": "integer"
+              },
+              "exposure": {
+                "type": "integer"
+              },
+              "percent": {
+                "type": "integer"
+              },
+              "total": {
+                "type": "integer"
+              }
+            },
+            "type": "object"
+          },
+          "sigma": {
+            "items": {
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "summary": {
+            "properties": {
+              "cs": {
+                "type": "string"
+              },
+              "en": {
+                "type": "string"
+              }
+            },
+            "type": "object"
+          },
+          "url": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "category",
+          "score",
+          "mitigating_controls"
+        ],
+        "type": "object"
+      },
+      "TechniqueIndex": {
+        "properties": {
+          "count": {
+            "type": "integer"
+          },
+          "origin": {
+            "type": "string"
+          },
+          "techniques": {
+            "items": {
+              "properties": {
+                "api_url": {
+                  "type": "string"
+                },
+                "attack": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                "category": {
+                  "type": "string"
+                },
+                "id": {
+                  "type": "string"
+                },
+                "score": {
+                  "type": "integer"
+                },
+                "url": {
+                  "type": "string"
+                }
+              },
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "origin",
+          "count",
+          "techniques"
+        ],
+        "type": "object"
+      }
+    }
+  },
+  "info": {
+    "description": "Generated from the case modules; the same data the stdio MCP server exposes. NIST control names are public domain; CIS safeguards carry id + link only (CIS text is CC BY-NC-ND and not reproduced). Mapping data derived from the MITRE CTID Mappings Explorer (Apache-2.0).",
+    "license": {
+      "name": "Catalog: repository licence; CIS descriptive text excluded (CC BY-NC-ND)"
+    },
+    "summary": "A static, read-only JSON API derived from the defensive CEH catalog.",
+    "title": "CEH defensive catalog API",
+    "version": "0.1.0"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/catalog.json": {
+      "get": {
+        "operationId": "getCatalog",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Catalog"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "The whole catalog."
+      }
+    },
+    "/controls.json": {
+      "get": {
+        "operationId": "listControls",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ControlIndex"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "Controls index (reverse mapping)."
+      }
+    },
+    "/controls/cis/{id}.json": {
+      "get": {
+        "operationId": "getCisSafeguard",
+        "parameters": [
+          {
+            "description": "Safeguard slug, e.g. cis-9-2",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "enum": [
+                "cis-2-5",
+                "cis-3-3",
+                "cis-3-4",
+                "cis-3-5",
+                "cis-3-11",
+                "cis-3-13",
+                "cis-4-3",
+                "cis-4-4",
+                "cis-4-5",
+                "cis-4-6",
+                "cis-4-7",
+                "cis-4-8",
+                "cis-4-11",
+                "cis-5-2",
+                "cis-5-3",
+                "cis-5-4",
+                "cis-6-2",
+                "cis-6-5",
+                "cis-6-8",
+                "cis-7-3",
+                "cis-7-4",
+                "cis-7-7",
+                "cis-9-1",
+                "cis-9-2",
+                "cis-9-3",
+                "cis-9-4",
+                "cis-9-5",
+                "cis-9-6",
+                "cis-9-7",
+                "cis-10-5",
+                "cis-10-7",
+                "cis-11-2",
+                "cis-11-3",
+                "cis-11-4",
+                "cis-12-8",
+                "cis-13-5",
+                "cis-13-7",
+                "cis-13-8",
+                "cis-13-10",
+                "cis-15-7",
+                "cis-16-3",
+                "cis-16-5",
+                "cis-16-8",
+                "cis-16-10",
+                "cis-16-11",
+                "cis-16-12",
+                "cis-18-3"
+              ],
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CisSafeguard"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "One CIS Controls v8 safeguard (id + link only)."
+      }
+    },
+    "/controls/nist/{id}.json": {
+      "get": {
+        "operationId": "getNistControl",
+        "parameters": [
+          {
+            "description": "Control slug, e.g. si-08",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "enum": [
+                "ac-02",
+                "ac-03",
+                "ac-04",
+                "ac-05",
+                "ac-06",
+                "ac-12",
+                "ac-16",
+                "ac-17",
+                "ac-18",
+                "ac-19",
+                "ac-20",
+                "ac-23",
+                "ca-02",
+                "ca-03",
+                "ca-07",
+                "cm-02",
+                "cm-03",
+                "cm-05",
+                "cm-06",
+                "cm-07",
+                "cm-08",
+                "cm-11",
+                "cp-02",
+                "cp-06",
+                "cp-07",
+                "cp-09",
+                "cp-10",
+                "ia-02",
+                "ia-04",
+                "ia-05",
+                "ia-06",
+                "ia-08",
+                "ia-09",
+                "ia-12",
+                "ia-13",
+                "ra-05",
+                "ra-10",
+                "sa-03",
+                "sa-04",
+                "sa-08",
+                "sa-09",
+                "sa-10",
+                "sa-11",
+                "sa-15",
+                "sa-17",
+                "sa-22",
+                "sc-02",
+                "sc-03",
+                "sc-04",
+                "sc-07",
+                "sc-13",
+                "sc-18",
+                "sc-20",
+                "sc-28",
+                "sc-30",
+                "sc-31",
+                "sc-34",
+                "sc-36",
+                "sc-39",
+                "sc-43",
+                "sc-44",
+                "sc-46",
+                "si-02",
+                "si-03",
+                "si-04",
+                "si-05",
+                "si-07",
+                "si-08",
+                "si-10",
+                "si-12",
+                "si-15",
+                "si-16",
+                "si-23",
+                "sr-04",
+                "sr-05",
+                "sr-11"
+              ],
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NistControl"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "One NIST 800-53 Rev 5 control."
+      }
+    },
+    "/techniques.json": {
+      "get": {
+        "operationId": "listTechniques",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TechniqueIndex"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "Technique index."
+      }
+    },
+    "/techniques/{id}.json": {
+      "get": {
+        "operationId": "getTechnique",
+        "parameters": [
+          {
+            "description": "Technique id, e.g. phishing",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "enum": [
+                "account-takeover",
+                "ai-agent-hijacking",
+                "autonomous-agent-abuse",
+                "credential-theft",
+                "cyberharassment",
+                "cyberstalking",
+                "data-destruction",
+                "data-exfiltration",
+                "data-poisoning",
+                "data-tampering",
+                "deepfake-abuse",
+                "denial-of-service",
+                "digital-extortion",
+                "disinformation",
+                "doxxing",
+                "financial-fraud",
+                "identity-theft",
+                "impersonation",
+                "insider-threat",
+                "malware",
+                "osint",
+                "phishing",
+                "privilege-escalation",
+                "profiling",
+                "prompt-injection",
+                "ransomware",
+                "session-hijacking",
+                "social-engineering",
+                "spyware",
+                "supply-chain-attack"
+              ],
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Technique"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "One technique, with every derived mapping."
+      }
+    }
+  },
+  "servers": [
+    {
+      "description": "GitHub Pages",
+      "url": "https://korczis.github.io/weapon-ceh-site/api"
+    }
+  ]
+}

@@ -1,0 +1,302 @@
+{
+  "api_url": "https://korczis.github.io/weapon-ceh-site/api/techniques/session-hijacking.json",
+  "attack": [
+    "T1539",
+    "T1563"
+  ],
+  "category": "credentials",
+  "controls": [
+    {
+      "control": "Bind tokens to the device with short TTLs",
+      "control_cs": "Vázat tokeny na zařízení s krátkou platností",
+      "covers": [
+        "token-reuse-elsewhere"
+      ],
+      "id": "token-binding",
+      "kind": "prevent"
+    },
+    {
+      "control": "HttpOnly, Secure, SameSite cookies and CSP",
+      "control_cs": "Cookies HttpOnly, Secure, SameSite a CSP",
+      "covers": [
+        "cookie-theft-signal"
+      ],
+      "id": "secure-cookies",
+      "kind": "prevent"
+    }
+  ],
+  "csf_functions": [
+    {
+      "id": "PR",
+      "kind": "prevent",
+      "name": "Protect"
+    }
+  ],
+  "d3fend": [
+    {
+      "id": "d3f:AccessMediation",
+      "label": "Access Mediation",
+      "url": "https://d3fend.mitre.org/technique/d3f:AccessMediation/"
+    },
+    {
+      "id": "d3f:AgentAuthentication",
+      "label": "Agent Authentication",
+      "url": "https://d3fend.mitre.org/technique/d3f:AgentAuthentication/"
+    },
+    {
+      "id": "d3f:CredentialEviction",
+      "label": "Credential Eviction",
+      "url": "https://d3fend.mitre.org/technique/d3f:CredentialEviction/"
+    },
+    {
+      "id": "d3f:CredentialHardening",
+      "label": "Credential Hardening",
+      "url": "https://d3fend.mitre.org/technique/d3f:CredentialHardening/"
+    },
+    {
+      "id": "d3f:DecoyObject",
+      "label": "Decoy Object",
+      "url": "https://d3fend.mitre.org/technique/d3f:DecoyObject/"
+    },
+    {
+      "id": "d3f:NetworkIsolation",
+      "label": "Network Isolation",
+      "url": "https://d3fend.mitre.org/technique/d3f:NetworkIsolation/"
+    },
+    {
+      "id": "d3f:NetworkTrafficAnalysis",
+      "label": "Network Traffic Analysis",
+      "url": "https://d3fend.mitre.org/technique/d3f:NetworkTrafficAnalysis/"
+    },
+    {
+      "id": "d3f:ProcessEviction",
+      "label": "Process Eviction",
+      "url": "https://d3fend.mitre.org/technique/d3f:ProcessEviction/"
+    },
+    {
+      "id": "d3f:RestoreAccess",
+      "label": "Restore Access",
+      "url": "https://d3fend.mitre.org/technique/d3f:RestoreAccess/"
+    },
+    {
+      "id": "d3f:UserBehaviorAnalysis",
+      "label": "User Behavior Analysis",
+      "url": "https://d3fend.mitre.org/technique/d3f:UserBehaviorAnalysis/"
+    }
+  ],
+  "frameworks": [
+    {
+      "framework": "attack",
+      "id": "T1539",
+      "name": "Steal Web Session Cookie"
+    },
+    {
+      "framework": "attack",
+      "id": "T1563",
+      "name": "Remote Service Session Hijacking"
+    }
+  ],
+  "id": "session-hijacking",
+  "indicators": [
+    {
+      "id": "token-reuse-elsewhere",
+      "signal": "Session token used from a new device or IP",
+      "signal_cs": "Session token použitý z nového zařízení nebo IP",
+      "telemetry": [
+        "auth",
+        "app-log"
+      ],
+      "weight": 3
+    },
+    {
+      "id": "cookie-theft-signal",
+      "signal": "Malware or XSS reading session cookies",
+      "signal_cs": "Malware nebo XSS čtoucí session cookies",
+      "telemetry": [
+        "edr-process",
+        "proxy-web"
+      ],
+      "weight": 2
+    }
+  ],
+  "mitigating_controls": {
+    "cis": [
+      {
+        "id": "CIS-4.5",
+        "url": "https://cas.docs.cisecurity.org/en/latest/source/Controls4/"
+      },
+      {
+        "id": "CIS-4.6",
+        "url": "https://cas.docs.cisecurity.org/en/latest/source/Controls4/"
+      },
+      {
+        "id": "CIS-4.8",
+        "url": "https://cas.docs.cisecurity.org/en/latest/source/Controls4/"
+      },
+      {
+        "id": "CIS-4.11",
+        "url": "https://cas.docs.cisecurity.org/en/latest/source/Controls4/"
+      },
+      {
+        "id": "CIS-6.8",
+        "url": "https://cas.docs.cisecurity.org/en/latest/source/Controls6/"
+      },
+      {
+        "id": "CIS-7.4",
+        "url": "https://cas.docs.cisecurity.org/en/latest/source/Controls7/"
+      },
+      {
+        "id": "CIS-7.7",
+        "url": "https://cas.docs.cisecurity.org/en/latest/source/Controls7/"
+      },
+      {
+        "id": "CIS-9.1",
+        "url": "https://cas.docs.cisecurity.org/en/latest/source/Controls9/"
+      },
+      {
+        "id": "CIS-9.4",
+        "url": "https://cas.docs.cisecurity.org/en/latest/source/Controls9/"
+      },
+      {
+        "id": "CIS-12.8",
+        "url": "https://cas.docs.cisecurity.org/en/latest/source/Controls12/"
+      },
+      {
+        "id": "CIS-13.10",
+        "url": "https://cas.docs.cisecurity.org/en/latest/source/Controls13/"
+      },
+      {
+        "id": "CIS-16.8",
+        "url": "https://cas.docs.cisecurity.org/en/latest/source/Controls16/"
+      },
+      {
+        "id": "CIS-18.3",
+        "url": "https://cas.docs.cisecurity.org/en/latest/source/Controls18/"
+      }
+    ],
+    "nist": [
+      {
+        "id": "AC-02",
+        "name": "Account Management"
+      },
+      {
+        "id": "AC-03",
+        "name": "Access Enforcement"
+      },
+      {
+        "id": "AC-04",
+        "name": "Information Flow Enforcement"
+      },
+      {
+        "id": "AC-05",
+        "name": "Separation of Duties"
+      },
+      {
+        "id": "AC-06",
+        "name": "Least Privilege"
+      },
+      {
+        "id": "AC-12",
+        "name": "Session Termination"
+      },
+      {
+        "id": "AC-17",
+        "name": "Remote Access"
+      },
+      {
+        "id": "AC-20",
+        "name": "Use of External Systems"
+      },
+      {
+        "id": "CA-07",
+        "name": "Continuous Monitoring"
+      },
+      {
+        "id": "CM-02",
+        "name": "Baseline Configuration"
+      },
+      {
+        "id": "CM-05",
+        "name": "Access Restrictions for Change"
+      },
+      {
+        "id": "CM-06",
+        "name": "Configuration Settings"
+      },
+      {
+        "id": "CM-07",
+        "name": "Least Functionality"
+      },
+      {
+        "id": "CM-08",
+        "name": "System Component Inventory"
+      },
+      {
+        "id": "IA-02",
+        "name": "Identification and Authentication (Organizational Users)"
+      },
+      {
+        "id": "IA-04",
+        "name": "Identifier Management"
+      },
+      {
+        "id": "IA-05",
+        "name": "Authenticator Management"
+      },
+      {
+        "id": "IA-06",
+        "name": "Authentication Feedback"
+      },
+      {
+        "id": "RA-05",
+        "name": "Vulnerability Monitoring and Scanning"
+      },
+      {
+        "id": "SC-07",
+        "name": "Boundary Protection"
+      },
+      {
+        "id": "SC-46",
+        "name": "Cross Domain Policy Enforcement"
+      },
+      {
+        "id": "SI-03",
+        "name": "Malicious Code Protection"
+      },
+      {
+        "id": "SI-04",
+        "name": "System Monitoring"
+      }
+    ]
+  },
+  "name": {
+    "cs": "Únos relace",
+    "en": "Session hijacking"
+  },
+  "references": [
+    "https://attack.mitre.org/techniques/T1539/"
+  ],
+  "score": {
+    "covered": 5,
+    "exposure": 0,
+    "percent": 100,
+    "total": 5
+  },
+  "sigma": [
+    {
+      "attack_id": "T1539",
+      "tag": "attack.t1539",
+      "url": "https://github.com/search?q=repo%3ASigmaHQ%2Fsigma+attack.t1539&type=code"
+    },
+    {
+      "attack_id": "T1563",
+      "tag": "attack.t1563",
+      "url": "https://github.com/search?q=repo%3ASigmaHQ%2Fsigma+attack.t1563&type=code"
+    }
+  ],
+  "summary": {
+    "cs": "Neoprávněné převzetí autentizované relace.",
+    "en": "Unauthorised takeover of an authenticated session."
+  },
+  "url": "https://korczis.github.io/weapon-ceh-site/techniques/session-hijacking/"
+}

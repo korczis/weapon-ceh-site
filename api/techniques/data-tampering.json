@@ -1,0 +1,290 @@
+{
+  "api_url": "https://korczis.github.io/weapon-ceh-site/api/techniques/data-tampering.json",
+  "attack": [
+    "T1565"
+  ],
+  "category": "impact",
+  "controls": [
+    {
+      "control": "File and record integrity monitoring",
+      "control_cs": "Monitoring integrity souborů a záznamů",
+      "covers": [
+        "unexpected-write",
+        "integrity-mismatch"
+      ],
+      "id": "integrity-monitoring",
+      "kind": "detect"
+    },
+    {
+      "control": "Sign and verify critical records",
+      "control_cs": "Podepisovat a ověřovat kritické záznamy",
+      "covers": [
+        "integrity-mismatch"
+      ],
+      "id": "signed-records",
+      "kind": "prevent"
+    }
+  ],
+  "csf_functions": [
+    {
+      "id": "PR",
+      "kind": "prevent",
+      "name": "Protect"
+    },
+    {
+      "id": "DE",
+      "kind": "detect",
+      "name": "Detect"
+    }
+  ],
+  "d3fend": [
+    {
+      "id": "d3f:AccessPolicyAdministration",
+      "label": "Access Policy Administration",
+      "url": "https://d3fend.mitre.org/technique/d3f:AccessPolicyAdministration/"
+    },
+    {
+      "id": "d3f:ContentFiltering",
+      "label": "Content Filtering",
+      "url": "https://d3fend.mitre.org/technique/d3f:ContentFiltering/"
+    },
+    {
+      "id": "d3f:DecoyObject",
+      "label": "Decoy Object",
+      "url": "https://d3fend.mitre.org/technique/d3f:DecoyObject/"
+    },
+    {
+      "id": "d3f:ExecutionIsolation",
+      "label": "Execution Isolation",
+      "url": "https://d3fend.mitre.org/technique/d3f:ExecutionIsolation/"
+    },
+    {
+      "id": "d3f:FileAnalysis",
+      "label": "File Analysis",
+      "url": "https://d3fend.mitre.org/technique/d3f:FileAnalysis/"
+    },
+    {
+      "id": "d3f:NetworkIsolation",
+      "label": "Network Isolation",
+      "url": "https://d3fend.mitre.org/technique/d3f:NetworkIsolation/"
+    },
+    {
+      "id": "d3f:NetworkTrafficAnalysis",
+      "label": "Network Traffic Analysis",
+      "url": "https://d3fend.mitre.org/technique/d3f:NetworkTrafficAnalysis/"
+    },
+    {
+      "id": "d3f:ObjectEviction",
+      "label": "Object Eviction",
+      "url": "https://d3fend.mitre.org/technique/d3f:ObjectEviction/"
+    },
+    {
+      "id": "d3f:PlatformHardening",
+      "label": "Platform Hardening",
+      "url": "https://d3fend.mitre.org/technique/d3f:PlatformHardening/"
+    },
+    {
+      "id": "d3f:PlatformMonitoring",
+      "label": "Platform Monitoring",
+      "url": "https://d3fend.mitre.org/technique/d3f:PlatformMonitoring/"
+    },
+    {
+      "id": "d3f:RestoreObject",
+      "label": "Restore Object",
+      "url": "https://d3fend.mitre.org/technique/d3f:RestoreObject/"
+    },
+    {
+      "id": "d3f:UserBehaviorAnalysis",
+      "label": "User Behavior Analysis",
+      "url": "https://d3fend.mitre.org/technique/d3f:UserBehaviorAnalysis/"
+    }
+  ],
+  "frameworks": [
+    {
+      "framework": "attack",
+      "id": "T1565",
+      "name": "Data Manipulation"
+    }
+  ],
+  "id": "data-tampering",
+  "indicators": [
+    {
+      "id": "unexpected-write",
+      "signal": "Unexpected writes to records or stored data",
+      "signal_cs": "Neočekávané zápisy do záznamů nebo uložených dat",
+      "telemetry": [
+        "data-access",
+        "os-audit"
+      ],
+      "weight": 3
+    },
+    {
+      "id": "integrity-mismatch",
+      "signal": "Checksums or signatures no longer match",
+      "signal_cs": "Kontrolní součty nebo podpisy již nesedí",
+      "telemetry": [
+        "data-access"
+      ],
+      "weight": 3
+    }
+  ],
+  "mitigating_controls": {
+    "cis": [
+      {
+        "id": "CIS-3.11",
+        "url": "https://cas.docs.cisecurity.org/en/latest/source/Controls3/"
+      },
+      {
+        "id": "CIS-4.6",
+        "url": "https://cas.docs.cisecurity.org/en/latest/source/Controls4/"
+      },
+      {
+        "id": "CIS-11.2",
+        "url": "https://cas.docs.cisecurity.org/en/latest/source/Controls11/"
+      },
+      {
+        "id": "CIS-11.3",
+        "url": "https://cas.docs.cisecurity.org/en/latest/source/Controls11/"
+      },
+      {
+        "id": "CIS-11.4",
+        "url": "https://cas.docs.cisecurity.org/en/latest/source/Controls11/"
+      },
+      {
+        "id": "CIS-16.8",
+        "url": "https://cas.docs.cisecurity.org/en/latest/source/Controls16/"
+      }
+    ],
+    "nist": [
+      {
+        "id": "AC-03",
+        "name": "Access Enforcement"
+      },
+      {
+        "id": "AC-04",
+        "name": "Information Flow Enforcement"
+      },
+      {
+        "id": "AC-16",
+        "name": "Security and Privacy Attributes"
+      },
+      {
+        "id": "AC-17",
+        "name": "Remote Access"
+      },
+      {
+        "id": "AC-18",
+        "name": "Wireless Access"
+      },
+      {
+        "id": "AC-19",
+        "name": "Access Control for Mobile Devices"
+      },
+      {
+        "id": "AC-20",
+        "name": "Use of External Systems"
+      },
+      {
+        "id": "CA-07",
+        "name": "Continuous Monitoring"
+      },
+      {
+        "id": "CM-02",
+        "name": "Baseline Configuration"
+      },
+      {
+        "id": "CM-06",
+        "name": "Configuration Settings"
+      },
+      {
+        "id": "CM-07",
+        "name": "Least Functionality"
+      },
+      {
+        "id": "CM-08",
+        "name": "System Component Inventory"
+      },
+      {
+        "id": "CP-06",
+        "name": "Alternate Storage Site"
+      },
+      {
+        "id": "CP-07",
+        "name": "Alternate Processing Site"
+      },
+      {
+        "id": "CP-09",
+        "name": "System Backup"
+      },
+      {
+        "id": "CP-10",
+        "name": "System Recovery and Reconstitution"
+      },
+      {
+        "id": "SC-04",
+        "name": "Information in Shared System Resources"
+      },
+      {
+        "id": "SC-07",
+        "name": "Boundary Protection"
+      },
+      {
+        "id": "SC-28",
+        "name": "Protection of Information at Rest"
+      },
+      {
+        "id": "SC-36",
+        "name": "Distributed Processing and Storage"
+      },
+      {
+        "id": "SC-46",
+        "name": "Cross Domain Policy Enforcement"
+      },
+      {
+        "id": "SI-04",
+        "name": "System Monitoring"
+      },
+      {
+        "id": "SI-07",
+        "name": "Software, Firmware, and Information Integrity"
+      },
+      {
+        "id": "SI-12",
+        "name": "Information Management and Retention"
+      },
+      {
+        "id": "SI-16",
+        "name": "Memory Protection"
+      },
+      {
+        "id": "SI-23",
+        "name": "Information Fragmentation"
+      }
+    ]
+  },
+  "name": {
+    "cs": "Manipulace s daty",
+    "en": "Data tampering"
+  },
+  "references": [
+    "https://attack.mitre.org/techniques/T1565/"
+  ],
+  "score": {
+    "covered": 6,
+    "exposure": 0,
+    "percent": 100,
+    "total": 6
+  },
+  "sigma": [
+    {
+      "attack_id": "T1565",
+      "tag": "attack.t1565",
+      "url": "https://github.com/search?q=repo%3ASigmaHQ%2Fsigma+attack.t1565&type=code"
+    }
+  ],
+  "summary": {
+    "cs": "Neoprávněná manipulace s obsahem dat.",
+    "en": "Unauthorised manipulation of data content."
+  },
+  "url": "https://korczis.github.io/weapon-ceh-site/techniques/data-tampering/"
+}

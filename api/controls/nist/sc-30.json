@@ -1,0 +1,9 @@
+{
+  "framework": "NIST SP 800-53 Rev 5",
+  "id": "SC-30",
+  "mitigates": [
+    "privilege-escalation"
+  ],
+  "name": "Concealment and Misdirection",
+  "url": "https://korczis.github.io/weapon-ceh-site/controls/nist/sc-30/"
+}

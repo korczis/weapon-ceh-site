@@ -1,0 +1,115 @@
+{
+  "api_url": "https://korczis.github.io/weapon-ceh-site/api/techniques/osint.json",
+  "attack": [
+    "T1591",
+    "T1593"
+  ],
+  "category": "reconnaissance",
+  "controls": [
+    {
+      "control": "Minimise and review the public footprint",
+      "control_cs": "Minimalizovat a revidovat veřejnou stopu",
+      "covers": [
+        "exposed-staff-data"
+      ],
+      "id": "data-minimisation",
+      "kind": "prevent"
+    },
+    {
+      "control": "Monitor your own public surface",
+      "control_cs": "Monitorovat vlastní veřejný povrch",
+      "covers": [
+        "exposed-tech-footprint",
+        "exposed-staff-data"
+      ],
+      "id": "surface-monitoring",
+      "kind": "detect"
+    }
+  ],
+  "csf_functions": [
+    {
+      "id": "PR",
+      "kind": "prevent",
+      "name": "Protect"
+    },
+    {
+      "id": "DE",
+      "kind": "detect",
+      "name": "Detect"
+    }
+  ],
+  "d3fend": [],
+  "frameworks": [
+    {
+      "framework": "attack",
+      "id": "T1591",
+      "name": "Gather Victim Org Information"
+    },
+    {
+      "framework": "attack",
+      "id": "T1593",
+      "name": "Search Open Websites and Domains"
+    }
+  ],
+  "id": "osint",
+  "indicators": [
+    {
+      "id": "exposed-staff-data",
+      "signal": "Staff names, roles and emails on public sites",
+      "signal_cs": "Jména, role a e-maily zaměstnanců na veřejných webech",
+      "telemetry": [
+        "osint-monitor"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "exposed-tech-footprint",
+      "signal": "Subdomains, certificates and tech stack public",
+      "signal_cs": "Veřejné subdomény, certifikáty a technologický stack",
+      "telemetry": [
+        "osint-monitor",
+        "dns"
+      ],
+      "weight": 1
+    }
+  ],
+  "mitigating_controls": {
+    "cis": [
+      {
+        "id": "CIS-16.10",
+        "url": "https://cas.docs.cisecurity.org/en/latest/source/Controls16/"
+      }
+    ],
+    "nist": []
+  },
+  "name": {
+    "cs": "OSINT",
+    "en": "OSINT"
+  },
+  "references": [
+    "https://attack.mitre.org/tactics/TA0043/"
+  ],
+  "score": {
+    "covered": 3,
+    "exposure": 0,
+    "percent": 100,
+    "total": 3
+  },
+  "sigma": [
+    {
+      "attack_id": "T1591",
+      "tag": "attack.t1591",
+      "url": "https://github.com/search?q=repo%3ASigmaHQ%2Fsigma+attack.t1591&type=code"
+    },
+    {
+      "attack_id": "T1593",
+      "tag": "attack.t1593",
+      "url": "https://github.com/search?q=repo%3ASigmaHQ%2Fsigma+attack.t1593&type=code"
+    }
+  ],
+  "summary": {
+    "cs": "Shromažďování veřejně dostupných informací.",
+    "en": "Collecting publicly available information about a target."
+  },
+  "url": "https://korczis.github.io/weapon-ceh-site/techniques/osint/"
+}

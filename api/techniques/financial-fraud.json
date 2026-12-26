@@ -1,0 +1,114 @@
+{
+  "api_url": "https://korczis.github.io/weapon-ceh-site/api/techniques/financial-fraud.json",
+  "attack": [
+    "T1657"
+  ],
+  "category": "fraud",
+  "controls": [
+    {
+      "control": "Out-of-band verification of payment changes",
+      "control_cs": "Ověření platebních změn mimo pásmo",
+      "covers": [
+        "payment-redirect"
+      ],
+      "id": "payment-verification",
+      "kind": "prevent"
+    },
+    {
+      "control": "Transaction anomaly analytics",
+      "control_cs": "Analytika anomálií transakcí",
+      "covers": [
+        "anomalous-transaction",
+        "payment-redirect"
+      ],
+      "id": "fraud-analytics",
+      "kind": "detect"
+    }
+  ],
+  "csf_functions": [
+    {
+      "id": "PR",
+      "kind": "prevent",
+      "name": "Protect"
+    },
+    {
+      "id": "DE",
+      "kind": "detect",
+      "name": "Detect"
+    }
+  ],
+  "d3fend": [],
+  "frameworks": [
+    {
+      "framework": "attack",
+      "id": "T1657",
+      "name": "Financial Theft"
+    }
+  ],
+  "id": "financial-fraud",
+  "indicators": [
+    {
+      "id": "payment-redirect",
+      "signal": "Payment or invoice details changed",
+      "signal_cs": "Změněné platební nebo fakturační údaje",
+      "telemetry": [
+        "email-gateway",
+        "app-log"
+      ],
+      "weight": 3
+    },
+    {
+      "id": "anomalous-transaction",
+      "signal": "Transactions outside normal pattern",
+      "signal_cs": "Transakce mimo obvyklý vzorec",
+      "telemetry": [
+        "app-log",
+        "data-access"
+      ],
+      "weight": 2
+    }
+  ],
+  "mitigating_controls": {
+    "cis": [
+      {
+        "id": "CIS-6.8",
+        "url": "https://cas.docs.cisecurity.org/en/latest/source/Controls6/"
+      }
+    ],
+    "nist": [
+      {
+        "id": "AC-05",
+        "name": "Separation of Duties"
+      },
+      {
+        "id": "AC-06",
+        "name": "Least Privilege"
+      }
+    ]
+  },
+  "name": {
+    "cs": "Finanční podvod",
+    "en": "Financial fraud"
+  },
+  "references": [
+    "https://attack.mitre.org/techniques/T1657/"
+  ],
+  "score": {
+    "covered": 5,
+    "exposure": 0,
+    "percent": 100,
+    "total": 5
+  },
+  "sigma": [
+    {
+      "attack_id": "T1657",
+      "tag": "attack.t1657",
+      "url": "https://github.com/search?q=repo%3ASigmaHQ%2Fsigma+attack.t1657&type=code"
+    }
+  ],
+  "summary": {
+    "cs": "Podvodné jednání způsobující finanční škodu.",
+    "en": "Fraudulent conduct causing financial loss."
+  },
+  "url": "https://korczis.github.io/weapon-ceh-site/techniques/financial-fraud/"
+}

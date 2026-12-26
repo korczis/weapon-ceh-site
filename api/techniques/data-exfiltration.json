@@ -1,0 +1,256 @@
+{
+  "api_url": "https://korczis.github.io/weapon-ceh-site/api/techniques/data-exfiltration.json",
+  "attack": [
+    "T1041",
+    "T1567"
+  ],
+  "category": "exfiltration",
+  "controls": [
+    {
+      "control": "Data-loss prevention on egress paths",
+      "control_cs": "Prevence úniku dat na odchozích cestách",
+      "covers": [
+        "large-egress"
+      ],
+      "id": "dlp-egress",
+      "kind": "prevent"
+    },
+    {
+      "control": "Baseline and alert on egress anomalies",
+      "control_cs": "Základní profil a výstrahy na anomálie odchozího provozu",
+      "covers": [
+        "large-egress",
+        "staging-archive"
+      ],
+      "id": "egress-baselining",
+      "kind": "detect"
+    }
+  ],
+  "csf_functions": [
+    {
+      "id": "PR",
+      "kind": "prevent",
+      "name": "Protect"
+    },
+    {
+      "id": "DE",
+      "kind": "detect",
+      "name": "Detect"
+    }
+  ],
+  "d3fend": [
+    {
+      "id": "d3f:AccessPolicyAdministration",
+      "label": "Access Policy Administration",
+      "url": "https://d3fend.mitre.org/technique/d3f:AccessPolicyAdministration/"
+    },
+    {
+      "id": "d3f:ContentFiltering",
+      "label": "Content Filtering",
+      "url": "https://d3fend.mitre.org/technique/d3f:ContentFiltering/"
+    },
+    {
+      "id": "d3f:DecoyObject",
+      "label": "Decoy Object",
+      "url": "https://d3fend.mitre.org/technique/d3f:DecoyObject/"
+    },
+    {
+      "id": "d3f:NetworkIsolation",
+      "label": "Network Isolation",
+      "url": "https://d3fend.mitre.org/technique/d3f:NetworkIsolation/"
+    },
+    {
+      "id": "d3f:NetworkTrafficAnalysis",
+      "label": "Network Traffic Analysis",
+      "url": "https://d3fend.mitre.org/technique/d3f:NetworkTrafficAnalysis/"
+    },
+    {
+      "id": "d3f:ObjectEviction",
+      "label": "Object Eviction",
+      "url": "https://d3fend.mitre.org/technique/d3f:ObjectEviction/"
+    },
+    {
+      "id": "d3f:PlatformHardening",
+      "label": "Platform Hardening",
+      "url": "https://d3fend.mitre.org/technique/d3f:PlatformHardening/"
+    },
+    {
+      "id": "d3f:PlatformMonitoring",
+      "label": "Platform Monitoring",
+      "url": "https://d3fend.mitre.org/technique/d3f:PlatformMonitoring/"
+    },
+    {
+      "id": "d3f:RestoreObject",
+      "label": "Restore Object",
+      "url": "https://d3fend.mitre.org/technique/d3f:RestoreObject/"
+    },
+    {
+      "id": "d3f:UserBehaviorAnalysis",
+      "label": "User Behavior Analysis",
+      "url": "https://d3fend.mitre.org/technique/d3f:UserBehaviorAnalysis/"
+    }
+  ],
+  "frameworks": [
+    {
+      "framework": "attack",
+      "id": "T1041",
+      "name": "Exfiltration Over C2 Channel"
+    },
+    {
+      "framework": "attack",
+      "id": "T1567",
+      "name": "Exfiltration Over Web Service"
+    }
+  ],
+  "id": "data-exfiltration",
+  "indicators": [
+    {
+      "id": "large-egress",
+      "signal": "Unusual large outbound transfer",
+      "signal_cs": "Neobvykle velký odchozí přenos",
+      "telemetry": [
+        "netflow",
+        "proxy-web"
+      ],
+      "weight": 3
+    },
+    {
+      "id": "staging-archive",
+      "signal": "Data staged and archived before egress",
+      "signal_cs": "Data připravená a zabalená před odesláním",
+      "telemetry": [
+        "edr-file",
+        "os-audit"
+      ],
+      "weight": 2
+    }
+  ],
+  "mitigating_controls": {
+    "cis": [
+      {
+        "id": "CIS-3.13",
+        "url": "https://cas.docs.cisecurity.org/en/latest/source/Controls3/"
+      },
+      {
+        "id": "CIS-4.4",
+        "url": "https://cas.docs.cisecurity.org/en/latest/source/Controls4/"
+      },
+      {
+        "id": "CIS-12.8",
+        "url": "https://cas.docs.cisecurity.org/en/latest/source/Controls12/"
+      },
+      {
+        "id": "CIS-13.8",
+        "url": "https://cas.docs.cisecurity.org/en/latest/source/Controls13/"
+      },
+      {
+        "id": "CIS-13.10",
+        "url": "https://cas.docs.cisecurity.org/en/latest/source/Controls13/"
+      }
+    ],
+    "nist": [
+      {
+        "id": "AC-02",
+        "name": "Account Management"
+      },
+      {
+        "id": "AC-03",
+        "name": "Access Enforcement"
+      },
+      {
+        "id": "AC-04",
+        "name": "Information Flow Enforcement"
+      },
+      {
+        "id": "AC-06",
+        "name": "Least Privilege"
+      },
+      {
+        "id": "AC-16",
+        "name": "Security and Privacy Attributes"
+      },
+      {
+        "id": "AC-20",
+        "name": "Use of External Systems"
+      },
+      {
+        "id": "AC-23",
+        "name": "Data Mining Protection"
+      },
+      {
+        "id": "CA-03",
+        "name": "Information Exchange"
+      },
+      {
+        "id": "CA-07",
+        "name": "Continuous Monitoring"
+      },
+      {
+        "id": "SA-08",
+        "name": "Security and Privacy Engineering Principles"
+      },
+      {
+        "id": "SA-09",
+        "name": "External System Services"
+      },
+      {
+        "id": "SC-07",
+        "name": "Boundary Protection"
+      },
+      {
+        "id": "SC-13",
+        "name": "Cryptographic Protection"
+      },
+      {
+        "id": "SC-28",
+        "name": "Protection of Information at Rest"
+      },
+      {
+        "id": "SC-31",
+        "name": "Covert Channel Analysis"
+      },
+      {
+        "id": "SI-03",
+        "name": "Malicious Code Protection"
+      },
+      {
+        "id": "SI-04",
+        "name": "System Monitoring"
+      },
+      {
+        "id": "SR-04",
+        "name": "Provenance"
+      }
+    ]
+  },
+  "name": {
+    "cs": "Exfiltrace dat",
+    "en": "Data exfiltration"
+  },
+  "references": [
+    "https://attack.mitre.org/techniques/T1041/"
+  ],
+  "score": {
+    "covered": 5,
+    "exposure": 0,
+    "percent": 100,
+    "total": 5
+  },
+  "sigma": [
+    {
+      "attack_id": "T1041",
+      "tag": "attack.t1041",
+      "url": "https://github.com/search?q=repo%3ASigmaHQ%2Fsigma+attack.t1041&type=code"
+    },
+    {
+      "attack_id": "T1567",
+      "tag": "attack.t1567",
+      "url": "https://github.com/search?q=repo%3ASigmaHQ%2Fsigma+attack.t1567&type=code"
+    }
+  ],
+  "summary": {
+    "cs": "Neoprávněný přenos důvěrných dat.",
+    "en": "Unauthorised transfer of confidential data."
+  },
+  "url": "https://korczis.github.io/weapon-ceh-site/techniques/data-exfiltration/"
+}

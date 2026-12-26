@@ -1,0 +1,15 @@
+{
+  "framework": "NIST SP 800-53 Rev 5",
+  "id": "SI-07",
+  "mitigates": [
+    "credential-theft",
+    "data-destruction",
+    "data-tampering",
+    "malware",
+    "privilege-escalation",
+    "ransomware",
+    "supply-chain-attack"
+  ],
+  "name": "Software, Firmware, and Information Integrity",
+  "url": "https://korczis.github.io/weapon-ceh-site/controls/nist/si-07/"
+}

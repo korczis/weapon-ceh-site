@@ -1,0 +1,428 @@
+{
+  "count": 30,
+  "origin": "https://korczis.github.io/weapon-ceh-site",
+  "techniques": [
+    {
+      "api_url": "https://korczis.github.io/weapon-ceh-site/api/techniques/account-takeover.json",
+      "attack": [
+        "T1078",
+        "T1586"
+      ],
+      "category": "credentials",
+      "id": "account-takeover",
+      "name": {
+        "cs": "Převzetí účtu",
+        "en": "Account takeover"
+      },
+      "score": 100,
+      "url": "https://korczis.github.io/weapon-ceh-site/techniques/account-takeover/"
+    },
+    {
+      "api_url": "https://korczis.github.io/weapon-ceh-site/api/techniques/ai-agent-hijacking.json",
+      "attack": [],
+      "category": "ai",
+      "id": "ai-agent-hijacking",
+      "name": {
+        "cs": "Únos AI agenta",
+        "en": "AI agent hijacking"
+      },
+      "score": 100,
+      "url": "https://korczis.github.io/weapon-ceh-site/techniques/ai-agent-hijacking/"
+    },
+    {
+      "api_url": "https://korczis.github.io/weapon-ceh-site/api/techniques/autonomous-agent-abuse.json",
+      "attack": [],
+      "category": "ai",
+      "id": "autonomous-agent-abuse",
+      "name": {
+        "cs": "Zneužití autonomního agenta",
+        "en": "Autonomous agent abuse"
+      },
+      "score": 100,
+      "url": "https://korczis.github.io/weapon-ceh-site/techniques/autonomous-agent-abuse/"
+    },
+    {
+      "api_url": "https://korczis.github.io/weapon-ceh-site/api/techniques/credential-theft.json",
+      "attack": [
+        "T1003",
+        "T1555"
+      ],
+      "category": "credentials",
+      "id": "credential-theft",
+      "name": {
+        "cs": "Krádež přihlašovacích údajů",
+        "en": "Credential theft"
+      },
+      "score": 100,
+      "url": "https://korczis.github.io/weapon-ceh-site/techniques/credential-theft/"
+    },
+    {
+      "api_url": "https://korczis.github.io/weapon-ceh-site/api/techniques/cyberharassment.json",
+      "attack": [
+        "T1656"
+      ],
+      "category": "harm",
+      "id": "cyberharassment",
+      "name": {
+        "cs": "Kyberobtěžování",
+        "en": "Cyberharassment"
+      },
+      "score": 100,
+      "url": "https://korczis.github.io/weapon-ceh-site/techniques/cyberharassment/"
+    },
+    {
+      "api_url": "https://korczis.github.io/weapon-ceh-site/api/techniques/cyberstalking.json",
+      "attack": [
+        "T1591"
+      ],
+      "category": "harm",
+      "id": "cyberstalking",
+      "name": {
+        "cs": "Kyberstalking",
+        "en": "Cyberstalking"
+      },
+      "score": 100,
+      "url": "https://korczis.github.io/weapon-ceh-site/techniques/cyberstalking/"
+    },
+    {
+      "api_url": "https://korczis.github.io/weapon-ceh-site/api/techniques/data-destruction.json",
+      "attack": [
+        "T1485"
+      ],
+      "category": "impact",
+      "id": "data-destruction",
+      "name": {
+        "cs": "Ničení dat",
+        "en": "Data destruction"
+      },
+      "score": 100,
+      "url": "https://korczis.github.io/weapon-ceh-site/techniques/data-destruction/"
+    },
+    {
+      "api_url": "https://korczis.github.io/weapon-ceh-site/api/techniques/data-exfiltration.json",
+      "attack": [
+        "T1041",
+        "T1567"
+      ],
+      "category": "exfiltration",
+      "id": "data-exfiltration",
+      "name": {
+        "cs": "Exfiltrace dat",
+        "en": "Data exfiltration"
+      },
+      "score": 100,
+      "url": "https://korczis.github.io/weapon-ceh-site/techniques/data-exfiltration/"
+    },
+    {
+      "api_url": "https://korczis.github.io/weapon-ceh-site/api/techniques/data-poisoning.json",
+      "attack": [],
+      "category": "ai",
+      "id": "data-poisoning",
+      "name": {
+        "cs": "Otrava dat",
+        "en": "Data poisoning"
+      },
+      "score": 100,
+      "url": "https://korczis.github.io/weapon-ceh-site/techniques/data-poisoning/"
+    },
+    {
+      "api_url": "https://korczis.github.io/weapon-ceh-site/api/techniques/data-tampering.json",
+      "attack": [
+        "T1565"
+      ],
+      "category": "impact",
+      "id": "data-tampering",
+      "name": {
+        "cs": "Manipulace s daty",
+        "en": "Data tampering"
+      },
+      "score": 100,
+      "url": "https://korczis.github.io/weapon-ceh-site/techniques/data-tampering/"
+    },
+    {
+      "api_url": "https://korczis.github.io/weapon-ceh-site/api/techniques/deepfake-abuse.json",
+      "attack": [
+        "T1656"
+      ],
+      "category": "social",
+      "id": "deepfake-abuse",
+      "name": {
+        "cs": "Zneužití deepfake",
+        "en": "Deepfake abuse"
+      },
+      "score": 100,
+      "url": "https://korczis.github.io/weapon-ceh-site/techniques/deepfake-abuse/"
+    },
+    {
+      "api_url": "https://korczis.github.io/weapon-ceh-site/api/techniques/denial-of-service.json",
+      "attack": [
+        "T1498",
+        "T1499"
+      ],
+      "category": "availability",
+      "id": "denial-of-service",
+      "name": {
+        "cs": "Odepření služby",
+        "en": "Denial of service"
+      },
+      "score": 100,
+      "url": "https://korczis.github.io/weapon-ceh-site/techniques/denial-of-service/"
+    },
+    {
+      "api_url": "https://korczis.github.io/weapon-ceh-site/api/techniques/digital-extortion.json",
+      "attack": [
+        "T1657"
+      ],
+      "category": "impact",
+      "id": "digital-extortion",
+      "name": {
+        "cs": "Digitální vydírání",
+        "en": "Digital extortion"
+      },
+      "score": 100,
+      "url": "https://korczis.github.io/weapon-ceh-site/techniques/digital-extortion/"
+    },
+    {
+      "api_url": "https://korczis.github.io/weapon-ceh-site/api/techniques/disinformation.json",
+      "attack": [],
+      "category": "influence",
+      "id": "disinformation",
+      "name": {
+        "cs": "Dezinformace",
+        "en": "Disinformation"
+      },
+      "score": 100,
+      "url": "https://korczis.github.io/weapon-ceh-site/techniques/disinformation/"
+    },
+    {
+      "api_url": "https://korczis.github.io/weapon-ceh-site/api/techniques/doxxing.json",
+      "attack": [
+        "T1591"
+      ],
+      "category": "harm",
+      "id": "doxxing",
+      "name": {
+        "cs": "Doxxing",
+        "en": "Doxxing"
+      },
+      "score": 100,
+      "url": "https://korczis.github.io/weapon-ceh-site/techniques/doxxing/"
+    },
+    {
+      "api_url": "https://korczis.github.io/weapon-ceh-site/api/techniques/financial-fraud.json",
+      "attack": [
+        "T1657"
+      ],
+      "category": "fraud",
+      "id": "financial-fraud",
+      "name": {
+        "cs": "Finanční podvod",
+        "en": "Financial fraud"
+      },
+      "score": 100,
+      "url": "https://korczis.github.io/weapon-ceh-site/techniques/financial-fraud/"
+    },
+    {
+      "api_url": "https://korczis.github.io/weapon-ceh-site/api/techniques/identity-theft.json",
+      "attack": [
+        "T1589",
+        "T1586"
+      ],
+      "category": "fraud",
+      "id": "identity-theft",
+      "name": {
+        "cs": "Krádež identity",
+        "en": "Identity theft"
+      },
+      "score": 100,
+      "url": "https://korczis.github.io/weapon-ceh-site/techniques/identity-theft/"
+    },
+    {
+      "api_url": "https://korczis.github.io/weapon-ceh-site/api/techniques/impersonation.json",
+      "attack": [
+        "T1656"
+      ],
+      "category": "social",
+      "id": "impersonation",
+      "name": {
+        "cs": "Vydávání se za jiného",
+        "en": "Impersonation"
+      },
+      "score": 100,
+      "url": "https://korczis.github.io/weapon-ceh-site/techniques/impersonation/"
+    },
+    {
+      "api_url": "https://korczis.github.io/weapon-ceh-site/api/techniques/insider-threat.json",
+      "attack": [
+        "T1078"
+      ],
+      "category": "insider",
+      "id": "insider-threat",
+      "name": {
+        "cs": "Vnitřní hrozba",
+        "en": "Insider threat"
+      },
+      "score": 100,
+      "url": "https://korczis.github.io/weapon-ceh-site/techniques/insider-threat/"
+    },
+    {
+      "api_url": "https://korczis.github.io/weapon-ceh-site/api/techniques/malware.json",
+      "attack": [
+        "T1204",
+        "T1059"
+      ],
+      "category": "malware",
+      "id": "malware",
+      "name": {
+        "cs": "Malware",
+        "en": "Malware"
+      },
+      "score": 100,
+      "url": "https://korczis.github.io/weapon-ceh-site/techniques/malware/"
+    },
+    {
+      "api_url": "https://korczis.github.io/weapon-ceh-site/api/techniques/osint.json",
+      "attack": [
+        "T1591",
+        "T1593"
+      ],
+      "category": "reconnaissance",
+      "id": "osint",
+      "name": {
+        "cs": "OSINT",
+        "en": "OSINT"
+      },
+      "score": 100,
+      "url": "https://korczis.github.io/weapon-ceh-site/techniques/osint/"
+    },
+    {
+      "api_url": "https://korczis.github.io/weapon-ceh-site/api/techniques/phishing.json",
+      "attack": [
+        "T1566"
+      ],
+      "category": "access",
+      "id": "phishing",
+      "name": {
+        "cs": "Phishing",
+        "en": "Phishing"
+      },
+      "score": 100,
+      "url": "https://korczis.github.io/weapon-ceh-site/techniques/phishing/"
+    },
+    {
+      "api_url": "https://korczis.github.io/weapon-ceh-site/api/techniques/privilege-escalation.json",
+      "attack": [
+        "T1068",
+        "T1548"
+      ],
+      "category": "privilege",
+      "id": "privilege-escalation",
+      "name": {
+        "cs": "Eskalace oprávnění",
+        "en": "Privilege escalation"
+      },
+      "score": 100,
+      "url": "https://korczis.github.io/weapon-ceh-site/techniques/privilege-escalation/"
+    },
+    {
+      "api_url": "https://korczis.github.io/weapon-ceh-site/api/techniques/profiling.json",
+      "attack": [
+        "T1589",
+        "T1591"
+      ],
+      "category": "reconnaissance",
+      "id": "profiling",
+      "name": {
+        "cs": "Profilování",
+        "en": "Profiling"
+      },
+      "score": 100,
+      "url": "https://korczis.github.io/weapon-ceh-site/techniques/profiling/"
+    },
+    {
+      "api_url": "https://korczis.github.io/weapon-ceh-site/api/techniques/prompt-injection.json",
+      "attack": [],
+      "category": "ai",
+      "id": "prompt-injection",
+      "name": {
+        "cs": "Prompt injection",
+        "en": "Prompt injection"
+      },
+      "score": 100,
+      "url": "https://korczis.github.io/weapon-ceh-site/techniques/prompt-injection/"
+    },
+    {
+      "api_url": "https://korczis.github.io/weapon-ceh-site/api/techniques/ransomware.json",
+      "attack": [
+        "T1486"
+      ],
+      "category": "impact",
+      "id": "ransomware",
+      "name": {
+        "cs": "Ransomware",
+        "en": "Ransomware"
+      },
+      "score": 100,
+      "url": "https://korczis.github.io/weapon-ceh-site/techniques/ransomware/"
+    },
+    {
+      "api_url": "https://korczis.github.io/weapon-ceh-site/api/techniques/session-hijacking.json",
+      "attack": [
+        "T1539",
+        "T1563"
+      ],
+      "category": "credentials",
+      "id": "session-hijacking",
+      "name": {
+        "cs": "Únos relace",
+        "en": "Session hijacking"
+      },
+      "score": 100,
+      "url": "https://korczis.github.io/weapon-ceh-site/techniques/session-hijacking/"
+    },
+    {
+      "api_url": "https://korczis.github.io/weapon-ceh-site/api/techniques/social-engineering.json",
+      "attack": [
+        "T1598",
+        "T1656"
+      ],
+      "category": "social",
+      "id": "social-engineering",
+      "name": {
+        "cs": "Sociální inženýrství",
+        "en": "Social engineering"
+      },
+      "score": 100,
+      "url": "https://korczis.github.io/weapon-ceh-site/techniques/social-engineering/"
+    },
+    {
+      "api_url": "https://korczis.github.io/weapon-ceh-site/api/techniques/spyware.json",
+      "attack": [
+        "T1056",
+        "T1113"
+      ],
+      "category": "surveillance",
+      "id": "spyware",
+      "name": {
+        "cs": "Spyware",
+        "en": "Spyware"
+      },
+      "score": 100,
+      "url": "https://korczis.github.io/weapon-ceh-site/techniques/spyware/"
+    },
+    {
+      "api_url": "https://korczis.github.io/weapon-ceh-site/api/techniques/supply-chain-attack.json",
+      "attack": [
+        "T1195"
+      ],
+      "category": "supply-chain",
+      "id": "supply-chain-attack",
+      "name": {
+        "cs": "Útok na dodavatelský řetězec",
+        "en": "Supply chain attack"
+      },
+      "score": 100,
+      "url": "https://korczis.github.io/weapon-ceh-site/techniques/supply-chain-attack/"
+    }
+  ]
+}

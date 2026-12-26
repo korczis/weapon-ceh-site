@@ -1,0 +1,11 @@
+{
+  "cis_url": "https://cas.docs.cisecurity.org/en/latest/source/Controls7/",
+  "framework": "CIS Controls v8",
+  "id": "CIS-7.7",
+  "mitigates": [
+    "credential-theft",
+    "privilege-escalation",
+    "session-hijacking"
+  ],
+  "url": "https://korczis.github.io/weapon-ceh-site/controls/cis/cis-7-7/"
+}

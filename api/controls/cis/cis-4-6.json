@@ -1,0 +1,10 @@
+{
+  "cis_url": "https://cas.docs.cisecurity.org/en/latest/source/Controls4/",
+  "framework": "CIS Controls v8",
+  "id": "CIS-4.6",
+  "mitigates": [
+    "data-tampering",
+    "session-hijacking"
+  ],
+  "url": "https://korczis.github.io/weapon-ceh-site/controls/cis/cis-4-6/"
+}

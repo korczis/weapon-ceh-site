@@ -1,0 +1,97 @@
+{
+  "api_url": "https://korczis.github.io/weapon-ceh-site/api/techniques/deepfake-abuse.json",
+  "attack": [
+    "T1656"
+  ],
+  "category": "social",
+  "controls": [
+    {
+      "control": "Liveness checks and callback verification",
+      "control_cs": "Kontrola živosti a ověření zpětným voláním",
+      "covers": [
+        "urgent-voice-request"
+      ],
+      "id": "liveness-and-callback",
+      "kind": "prevent"
+    },
+    {
+      "control": "Media provenance and detection tooling",
+      "control_cs": "Původ médií a detekční nástroje",
+      "covers": [
+        "synthetic-media"
+      ],
+      "id": "provenance-checks",
+      "kind": "detect"
+    }
+  ],
+  "csf_functions": [
+    {
+      "id": "PR",
+      "kind": "prevent",
+      "name": "Protect"
+    },
+    {
+      "id": "DE",
+      "kind": "detect",
+      "name": "Detect"
+    }
+  ],
+  "d3fend": [],
+  "frameworks": [
+    {
+      "framework": "attack",
+      "id": "T1656",
+      "name": "Impersonation"
+    }
+  ],
+  "id": "deepfake-abuse",
+  "indicators": [
+    {
+      "id": "synthetic-media",
+      "signal": "Audio or video that appears synthetic",
+      "signal_cs": "Audio nebo video, které se jeví jako syntetické",
+      "telemetry": [
+        "osint-monitor"
+      ],
+      "weight": 3
+    },
+    {
+      "id": "urgent-voice-request",
+      "signal": "Urgent request by cloned voice or video",
+      "signal_cs": "Naléhavý požadavek klonovaným hlasem nebo videem",
+      "telemetry": [
+        "osint-monitor"
+      ],
+      "weight": 3
+    }
+  ],
+  "mitigating_controls": {
+    "cis": [],
+    "nist": []
+  },
+  "name": {
+    "cs": "Zneužití deepfake",
+    "en": "Deepfake abuse"
+  },
+  "references": [
+    "https://www.cisa.gov/"
+  ],
+  "score": {
+    "covered": 6,
+    "exposure": 0,
+    "percent": 100,
+    "total": 6
+  },
+  "sigma": [
+    {
+      "attack_id": "T1656",
+      "tag": "attack.t1656",
+      "url": "https://github.com/search?q=repo%3ASigmaHQ%2Fsigma+attack.t1656&type=code"
+    }
+  ],
+  "summary": {
+    "cs": "Zneužití syntetického obrazu, videa či hlasu.",
+    "en": "Misuse of synthetic image, video or voice."
+  },
+  "url": "https://korczis.github.io/weapon-ceh-site/techniques/deepfake-abuse/"
+}

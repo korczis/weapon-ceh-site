@@ -1,0 +1,198 @@
+{
+  "api_url": "https://korczis.github.io/weapon-ceh-site/api/techniques/ransomware.json",
+  "attack": [
+    "T1486"
+  ],
+  "category": "impact",
+  "controls": [
+    {
+      "control": "Offline, immutable, tested backups",
+      "control_cs": "Offline, neměnné, testované zálohy",
+      "covers": [
+        "mass-file-rename",
+        "shadow-copy-deletion"
+      ],
+      "id": "immutable-backups",
+      "kind": "respond"
+    },
+    {
+      "control": "Canary files and mass-change detection",
+      "control_cs": "Návnadové soubory a detekce hromadných změn",
+      "covers": [
+        "mass-file-rename"
+      ],
+      "id": "ransomware-canaries",
+      "kind": "detect"
+    }
+  ],
+  "csf_functions": [
+    {
+      "id": "DE",
+      "kind": "detect",
+      "name": "Detect"
+    },
+    {
+      "id": "RS",
+      "kind": "respond",
+      "name": "Respond"
+    }
+  ],
+  "d3fend": [
+    {
+      "id": "d3f:AccessPolicyAdministration",
+      "label": "Access Policy Administration",
+      "url": "https://d3fend.mitre.org/technique/d3f:AccessPolicyAdministration/"
+    },
+    {
+      "id": "d3f:ContentFiltering",
+      "label": "Content Filtering",
+      "url": "https://d3fend.mitre.org/technique/d3f:ContentFiltering/"
+    },
+    {
+      "id": "d3f:DecoyObject",
+      "label": "Decoy Object",
+      "url": "https://d3fend.mitre.org/technique/d3f:DecoyObject/"
+    },
+    {
+      "id": "d3f:ObjectEviction",
+      "label": "Object Eviction",
+      "url": "https://d3fend.mitre.org/technique/d3f:ObjectEviction/"
+    },
+    {
+      "id": "d3f:PlatformHardening",
+      "label": "Platform Hardening",
+      "url": "https://d3fend.mitre.org/technique/d3f:PlatformHardening/"
+    },
+    {
+      "id": "d3f:PlatformMonitoring",
+      "label": "Platform Monitoring",
+      "url": "https://d3fend.mitre.org/technique/d3f:PlatformMonitoring/"
+    },
+    {
+      "id": "d3f:RestoreObject",
+      "label": "Restore Object",
+      "url": "https://d3fend.mitre.org/technique/d3f:RestoreObject/"
+    }
+  ],
+  "frameworks": [
+    {
+      "framework": "attack",
+      "id": "T1486",
+      "name": "Data Encrypted for Impact"
+    }
+  ],
+  "id": "ransomware",
+  "indicators": [
+    {
+      "id": "mass-file-rename",
+      "signal": "Rapid mass file rename or encryption",
+      "signal_cs": "Rychlé hromadné přejmenování nebo šifrování souborů",
+      "telemetry": [
+        "edr-file",
+        "os-audit"
+      ],
+      "weight": 3
+    },
+    {
+      "id": "shadow-copy-deletion",
+      "signal": "Backups or shadow copies being deleted",
+      "signal_cs": "Mazání záloh nebo stínových kopií",
+      "telemetry": [
+        "os-audit",
+        "edr-process"
+      ],
+      "weight": 3
+    }
+  ],
+  "mitigating_controls": {
+    "cis": [
+      {
+        "id": "CIS-11.2",
+        "url": "https://cas.docs.cisecurity.org/en/latest/source/Controls11/"
+      },
+      {
+        "id": "CIS-11.3",
+        "url": "https://cas.docs.cisecurity.org/en/latest/source/Controls11/"
+      },
+      {
+        "id": "CIS-11.4",
+        "url": "https://cas.docs.cisecurity.org/en/latest/source/Controls11/"
+      },
+      {
+        "id": "CIS-13.7",
+        "url": "https://cas.docs.cisecurity.org/en/latest/source/Controls13/"
+      }
+    ],
+    "nist": [
+      {
+        "id": "AC-03",
+        "name": "Access Enforcement"
+      },
+      {
+        "id": "AC-06",
+        "name": "Least Privilege"
+      },
+      {
+        "id": "CM-02",
+        "name": "Baseline Configuration"
+      },
+      {
+        "id": "CP-02",
+        "name": "Contingency Plan"
+      },
+      {
+        "id": "CP-06",
+        "name": "Alternate Storage Site"
+      },
+      {
+        "id": "CP-07",
+        "name": "Alternate Processing Site"
+      },
+      {
+        "id": "CP-09",
+        "name": "System Backup"
+      },
+      {
+        "id": "CP-10",
+        "name": "System Recovery and Reconstitution"
+      },
+      {
+        "id": "SI-03",
+        "name": "Malicious Code Protection"
+      },
+      {
+        "id": "SI-04",
+        "name": "System Monitoring"
+      },
+      {
+        "id": "SI-07",
+        "name": "Software, Firmware, and Information Integrity"
+      }
+    ]
+  },
+  "name": {
+    "cs": "Ransomware",
+    "en": "Ransomware"
+  },
+  "references": [
+    "https://attack.mitre.org/techniques/T1486/"
+  ],
+  "score": {
+    "covered": 6,
+    "exposure": 0,
+    "percent": 100,
+    "total": 6
+  },
+  "sigma": [
+    {
+      "attack_id": "T1486",
+      "tag": "attack.t1486",
+      "url": "https://github.com/search?q=repo%3ASigmaHQ%2Fsigma+attack.t1486&type=code"
+    }
+  ],
+  "summary": {
+    "cs": "Znepřístupnění dat spojené s vydíráním.",
+    "en": "Denial of access to data coupled with extortion."
+  },
+  "url": "https://korczis.github.io/weapon-ceh-site/techniques/ransomware/"
+}

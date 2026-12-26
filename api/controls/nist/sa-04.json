@@ -1,0 +1,10 @@
+{
+  "framework": "NIST SP 800-53 Rev 5",
+  "id": "SA-04",
+  "mitigates": [
+    "account-takeover",
+    "insider-threat"
+  ],
+  "name": "Acquisition Process",
+  "url": "https://korczis.github.io/weapon-ceh-site/controls/nist/sa-04/"
+}

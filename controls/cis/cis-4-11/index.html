@@ -11,41 +11,55 @@
 <meta property="og:description" content="CIS Controls v8 safeguard CIS-4.11 and the catalog techniques it mitigates.">
 <meta property="og:url" content="https://korczis.github.io/weapon-ceh-site/controls/cis/cis-4-11/">
 <meta property="og:site_name" content="CEH defensive catalog">
+<meta property="og:image" content="https://korczis.github.io/weapon-ceh-site/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="CIS-4.11 — CIS Controls v8 — CEH defensive catalog">
 <meta name="twitter:description" content="CIS Controls v8 safeguard CIS-4.11 and the catalog techniques it mitigates.">
+<meta name="twitter:image" content="https://korczis.github.io/weapon-ceh-site/assets/og.png">
 <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../../assets/site.css">
 <script>try{var t=localStorage.getItem('color-theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme:dark)').matches))document.documentElement.classList.add('dark');}catch(e){}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"DefinedTerm","inDefinedTermSet":{"@type":"DefinedTermSet","name":"CIS Controls v8"},"name":"CIS-4.11","termCode":"CIS-4.11","url":"https://korczis.github.io/weapon-ceh-site/controls/cis/cis-4-11/"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://korczis.github.io/weapon-ceh-site/","name":"Home","position":1},{"@type":"ListItem","item":"https://korczis.github.io/weapon-ceh-site/controls/","name":"Controls","position":2},{"@type":"ListItem","item":"https://korczis.github.io/weapon-ceh-site/controls/cis/","name":"CIS","position":3},{"@type":"ListItem","item":"https://korczis.github.io/weapon-ceh-site/controls/cis/cis-4-11/","name":"CIS-4-11","position":4}]}</script>
 </head>
 <body class="bg-neutral-primary-soft text-body antialiased">
 <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:m-3 focus:rounded-base focus:bg-brand focus:px-4 focus:py-2 focus:text-white">Skip to content</a>
-<nav class="sticky top-0 z-40 border-b border-default bg-neutral-primary/90 backdrop-blur">
-  <div class="mx-auto flex h-16 max-w-5xl items-center justify-between px-4 sm:px-6">
-    <a href="../../../" class="flex min-h-11 items-center gap-2 font-semibold text-heading">
-      <span aria-hidden="true" class="inline-flex h-8 w-8 items-center justify-center rounded-base bg-brand text-white">C</span>
+<nav x-data="{ open: false }" class="sticky top-0 z-40 border-b border-default bg-neutral-primary/90 backdrop-blur">
+  <div class="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-2 px-4 py-2 sm:px-6">
+    <a href="../../../" class="flex min-h-11 items-center gap-2 text-base font-semibold text-heading">
+      <span aria-hidden="true" class="inline-flex h-9 w-9 items-center justify-center rounded-base bg-brand text-white">C</span>
       <span>CEH catalog</span>
     </a>
-    <div class="flex items-center gap-1">
-      <a href="../../../#techniques" class="inline-flex min-h-11 items-center rounded-base px-3 text-sm font-medium text-body hover:bg-neutral-primary-medium">Techniques</a>
-      <a href="../../../#frameworks" class="inline-flex min-h-11 items-center rounded-base px-3 text-sm font-medium text-body hover:bg-neutral-primary-medium">Frameworks</a>
-      <a href="../../../controls/" class="inline-flex min-h-11 items-center rounded-base px-3 text-sm font-medium text-body hover:bg-neutral-primary-medium">Controls</a>
-      <a href="https://github.com/korczis/weapon-ceh-site" class="inline-flex min-h-11 items-center rounded-base px-3 text-sm font-medium text-body hover:bg-neutral-primary-medium">Source</a>
+    <div class="flex items-center gap-1 md:order-2">
       <button type="button" aria-label="Toggle dark mode"
         onclick="var d=document.documentElement.classList.toggle('dark');try{localStorage.setItem('color-theme',d?'dark':'light');}catch(e){}"
         class="inline-flex h-11 w-11 items-center justify-center rounded-base text-body hover:bg-neutral-primary-medium">
         <svg class="h-5 w-5 dark:hidden" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm0 12a4 4 0 100-8 4 4 0 000 8zm7-4a1 1 0 01-1 1h-1a1 1 0 110-2h1a1 1 0 011 1zM5 10a1 1 0 01-1 1H3a1 1 0 110-2h1a1 1 0 011 1z"/></svg>
         <svg class="hidden h-5 w-5 dark:block" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"/></svg>
       </button>
+      <button type="button" @click="open = !open" :aria-expanded="open.toString()" aria-controls="nav-menu" aria-label="Open main menu"
+        class="inline-flex h-11 w-11 items-center justify-center rounded-base text-body hover:bg-neutral-primary-medium md:hidden">
+        <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+    </div>
+    <div id="nav-menu" :class="{ 'hidden': !open }" class="hidden w-full md:order-1 md:block md:w-auto">
+      <ul class="mt-2 flex flex-col gap-1 md:mt-0 md:flex-row md:items-center">
+        <li><a href="../../../#techniques" class="flex min-h-11 items-center rounded-base px-3 py-2 text-base font-medium text-body hover:bg-neutral-primary-medium md:text-sm">Techniques</a></li>
+        <li><a href="../../../#frameworks" class="flex min-h-11 items-center rounded-base px-3 py-2 text-base font-medium text-body hover:bg-neutral-primary-medium md:text-sm">Frameworks</a></li>
+        <li><a href="../../../controls/" class="flex min-h-11 items-center rounded-base px-3 py-2 text-base font-medium text-body hover:bg-neutral-primary-medium md:text-sm">Controls</a></li>
+        <li><a href="../../../api/" class="flex min-h-11 items-center rounded-base px-3 py-2 text-base font-medium text-body hover:bg-neutral-primary-medium md:text-sm">API</a></li>
+        <li><a href="https://github.com/korczis/weapon-ceh-site" class="flex min-h-11 items-center rounded-base px-3 py-2 text-base font-medium text-body hover:bg-neutral-primary-medium md:text-sm">Source</a></li>
+      </ul>
     </div>
   </div>
 </nav>
 
-<main id="main" class="mx-auto w-full max-w-5xl px-4 py-8 sm:px-6 lg:py-12">
+<main id="main" class="mx-auto w-full max-w-5xl overflow-x-clip px-4 py-8 sm:px-6 lg:py-12">
 <nav aria-label="Breadcrumb" class="mb-6 text-sm"><ol class="flex flex-wrap items-center gap-2 text-body-subtle">
-<li><a class="hover:text-fg-brand" href="../../../">Home</a></li><li aria-hidden="true">/</li>
-<li><a class="hover:text-fg-brand" href="../../../controls/">Controls</a></li><li aria-hidden="true">/</li>
+<li><a class="inline-flex min-h-11 min-w-11 items-center hover:text-fg-brand" href="../../../">Home</a></li><li aria-hidden="true">/</li>
+<li><a class="inline-flex min-h-11 min-w-11 items-center hover:text-fg-brand" href="../../../controls/">Controls</a></li><li aria-hidden="true">/</li>
 <li class="text-body">CIS-4.11</li></ol></nav><header class="mb-8">
   <span class="rounded-base bg-neutral-primary-medium px-2 py-0.5 text-xs font-medium text-body">CIS Controls v8</span>
   <h1 class="mt-3 text-3xl font-bold tracking-tight text-heading"><code class="text-2xl text-body-subtle">CIS-4.11</code></h1>
@@ -56,23 +70,37 @@
 <ul class="mt-3 grid gap-2 sm:grid-cols-2"><li><a class="flex min-h-11 items-center rounded-base border border-default bg-neutral-primary-soft px-3 text-sm text-body hover:border-brand" href="../../../techniques/session-hijacking/">Session hijacking</a></li></ul></section><section class="mb-10"><p class="text-xs text-body-subtle">Derived from the <a class="text-fg-brand underline" href="https://github.com/center-for-threat-informed-defense/mappings-explorer">MITRE CTID Mappings Explorer</a> (Apache-2.0). NIST control names are public domain; CIS text is CC BY-NC-ND and not reproduced. · Odvozeno z MITRE CTID Mappings Explorer (Apache-2.0).</p></section>
 </main>
 <footer class="border-t border-default bg-neutral-primary">
-  <div class="mx-auto grid max-w-5xl gap-6 px-4 py-10 sm:grid-cols-2 sm:px-6">
-    <div>
-      <p class="font-semibold text-heading">CEH defensive catalog</p>
-      <p class="mt-2 max-w-md text-sm text-body-subtle">A data-driven, defensive catalog of attacker techniques for study and blue-team work. Knowledge and control-coverage scoring only — no code performs any technique.</p>
-      <p class="mt-2 max-w-md text-sm text-body-subtle" lang="cs">Datově řízený, defenzivní katalog útočných technik pro studium a blue-team práci. Pouze znalosti a skórování pokrytí opatřeními — žádný kód techniku neprovádí.</p>
+  <div class="mx-auto grid max-w-5xl gap-8 px-4 py-10 sm:px-6 md:grid-cols-4">
+    <div class="md:col-span-1">
+      <p class="text-base font-semibold text-heading">CEH defensive catalog</p>
+      <p class="mt-2 max-w-md text-base text-body-subtle">A data-driven, defensive catalog of attacker techniques for study and blue-team work — knowledge and control-coverage scoring only.</p>
+      <p class="mt-2 max-w-md text-base text-body-subtle" lang="cs">Datově řízený, defenzivní katalog útočných technik pro studium a blue-team práci — pouze znalosti a skórování pokrytí.</p>
     </div>
-    <nav class="text-sm" aria-label="Site map">
-      <ul class="space-y-2">
-        <li><a class="text-body hover:text-fg-brand" href="../../../">Home</a></li>
-        <li><a class="text-body hover:text-fg-brand" href="../../../#techniques">All techniques</a></li>
-        <li><a class="text-body hover:text-fg-brand" href="../../../#frameworks">Framework cross-reference</a></li>
-        <li><a class="text-body hover:text-fg-brand" href="../../../controls/">Controls</a></li>
-        <li><a class="text-body hover:text-fg-brand" href="../../../api/catalog.json">JSON API</a></li>
+    <nav aria-labelledby="foot-catalog">
+      <h2 id="foot-catalog" class="text-sm font-semibold uppercase tracking-wide text-heading">Catalog · Katalog</h2>
+      <ul class="mt-3 space-y-1 text-base">
+        <li><a class="flex min-h-11 items-center text-body hover:text-fg-brand" href="../../../">Home · Domů</a></li>
+        <li><a class="flex min-h-11 items-center text-body hover:text-fg-brand" href="../../../#techniques">All techniques</a></li>
+        <li><a class="flex min-h-11 items-center text-body hover:text-fg-brand" href="../../../#frameworks">Framework cross-reference</a></li>
+      </ul>
+    </nav>
+    <nav aria-labelledby="foot-reference">
+      <h2 id="foot-reference" class="text-sm font-semibold uppercase tracking-wide text-heading">Reference · Reference</h2>
+      <ul class="mt-3 space-y-1 text-base">
+        <li><a class="flex min-h-11 items-center text-body hover:text-fg-brand" href="../../../controls/">Controls</a></li>
+        <li><a class="flex min-h-11 items-center text-body hover:text-fg-brand" href="../../../api/">API · OpenAPI</a></li>
+        <li><a class="flex min-h-11 items-center text-body hover:text-fg-brand" href="../../../llms.txt">llms.txt</a></li>
+      </ul>
+    </nav>
+    <nav aria-labelledby="foot-project">
+      <h2 id="foot-project" class="text-sm font-semibold uppercase tracking-wide text-heading">Project · Projekt</h2>
+      <ul class="mt-3 space-y-1 text-base">
+        <li><a class="flex min-h-11 items-center text-body hover:text-fg-brand" href="https://github.com/korczis/weapon-ceh-site">Source · Zdroj</a></li>
+        <li><a class="flex min-h-11 items-center text-body hover:text-fg-brand" href="../../../sitemap.xml">Sitemap</a></li>
       </ul>
     </nav>
   </div>
-  <div class="border-t border-default py-4 text-center text-xs text-body-subtle">Derived from the case modules · Not for offensive use</div>
+  <div class="border-t border-default py-4 text-center text-sm text-body-subtle">Derived from the case modules · Not for offensive use · Odvozeno z modulů případů</div>
 </footer>
 
 <script src="../../../assets/flowbite.js"></script>

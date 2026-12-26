@@ -1,0 +1,11 @@
+{
+  "cis_url": "https://cas.docs.cisecurity.org/en/latest/source/Controls5/",
+  "framework": "CIS Controls v8",
+  "id": "CIS-5.4",
+  "mitigates": [
+    "account-takeover",
+    "insider-threat",
+    "privilege-escalation"
+  ],
+  "url": "https://korczis.github.io/weapon-ceh-site/controls/cis/cis-5-4/"
+}

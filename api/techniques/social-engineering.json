@@ -1,0 +1,150 @@
+{
+  "api_url": "https://korczis.github.io/weapon-ceh-site/api/techniques/social-engineering.json",
+  "attack": [
+    "T1598",
+    "T1656"
+  ],
+  "category": "social",
+  "controls": [
+    {
+      "control": "Recurring awareness training",
+      "control_cs": "Opakované školení povědomí",
+      "covers": [
+        "pretext-contact"
+      ],
+      "id": "awareness-training",
+      "kind": "prevent"
+    },
+    {
+      "control": "Verify sensitive requests on a known channel",
+      "control_cs": "Ověřovat citlivé požadavky známým kanálem",
+      "covers": [
+        "oob-verification-fail"
+      ],
+      "id": "callback-verification",
+      "kind": "prevent"
+    }
+  ],
+  "csf_functions": [
+    {
+      "id": "PR",
+      "kind": "prevent",
+      "name": "Protect"
+    }
+  ],
+  "d3fend": [],
+  "frameworks": [
+    {
+      "framework": "attack",
+      "id": "T1598",
+      "name": "Phishing for Information"
+    },
+    {
+      "framework": "attack",
+      "id": "T1656",
+      "name": "Impersonation"
+    }
+  ],
+  "id": "social-engineering",
+  "indicators": [
+    {
+      "id": "pretext-contact",
+      "signal": "Unexpected contact building a pretext or urgency",
+      "signal_cs": "Neočekávaný kontakt budující záminku nebo naléhavost",
+      "telemetry": [
+        "email-gateway",
+        "osint-monitor"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "oob-verification-fail",
+      "signal": "Request that avoids normal verification channels",
+      "signal_cs": "Požadavek obcházející běžné ověřovací kanály",
+      "telemetry": [
+        "app-log",
+        "auth"
+      ],
+      "weight": 2
+    }
+  ],
+  "mitigating_controls": {
+    "cis": [],
+    "nist": [
+      {
+        "id": "AC-04",
+        "name": "Information Flow Enforcement"
+      },
+      {
+        "id": "CA-07",
+        "name": "Continuous Monitoring"
+      },
+      {
+        "id": "CM-02",
+        "name": "Baseline Configuration"
+      },
+      {
+        "id": "CM-06",
+        "name": "Configuration Settings"
+      },
+      {
+        "id": "IA-09",
+        "name": "Service Identification and Authentication"
+      },
+      {
+        "id": "SC-07",
+        "name": "Boundary Protection"
+      },
+      {
+        "id": "SC-20",
+        "name": "Secure Name/Address Resolution Service (Authoritative Source)"
+      },
+      {
+        "id": "SC-44",
+        "name": "Detonation Chambers"
+      },
+      {
+        "id": "SI-03",
+        "name": "Malicious Code Protection"
+      },
+      {
+        "id": "SI-04",
+        "name": "System Monitoring"
+      },
+      {
+        "id": "SI-08",
+        "name": "Spam Protection"
+      }
+    ]
+  },
+  "name": {
+    "cs": "Sociální inženýrství",
+    "en": "Social engineering"
+  },
+  "references": [
+    "https://attack.mitre.org/techniques/T1598/"
+  ],
+  "score": {
+    "covered": 4,
+    "exposure": 0,
+    "percent": 100,
+    "total": 4
+  },
+  "sigma": [
+    {
+      "attack_id": "T1598",
+      "tag": "attack.t1598",
+      "url": "https://github.com/search?q=repo%3ASigmaHQ%2Fsigma+attack.t1598&type=code"
+    },
+    {
+      "attack_id": "T1656",
+      "tag": "attack.t1656",
+      "url": "https://github.com/search?q=repo%3ASigmaHQ%2Fsigma+attack.t1656&type=code"
+    }
+  ],
+  "summary": {
+    "cs": "Manipulace člověka za účelem překonání bezpečnostních mechanismů.",
+    "en": "Manipulating a person to bypass security mechanisms."
+  },
+  "url": "https://korczis.github.io/weapon-ceh-site/techniques/social-engineering/"
+}

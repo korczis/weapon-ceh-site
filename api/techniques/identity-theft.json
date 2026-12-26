@@ -1,0 +1,109 @@
+{
+  "api_url": "https://korczis.github.io/weapon-ceh-site/api/techniques/identity-theft.json",
+  "attack": [
+    "T1589",
+    "T1586"
+  ],
+  "category": "fraud",
+  "controls": [
+    {
+      "control": "Monitor for new accounts and breach exposure",
+      "control_cs": "Monitorovat nové účty a výskyt v únicích",
+      "covers": [
+        "new-account-anomaly"
+      ],
+      "id": "identity-monitoring",
+      "kind": "detect"
+    },
+    {
+      "control": "Strong identity proofing at onboarding",
+      "control_cs": "Silné ověření totožnosti při onboardingu",
+      "covers": [
+        "identity-doc-reuse"
+      ],
+      "id": "strong-id-proofing",
+      "kind": "prevent"
+    }
+  ],
+  "csf_functions": [
+    {
+      "id": "PR",
+      "kind": "prevent",
+      "name": "Protect"
+    },
+    {
+      "id": "DE",
+      "kind": "detect",
+      "name": "Detect"
+    }
+  ],
+  "d3fend": [],
+  "frameworks": [
+    {
+      "framework": "attack",
+      "id": "T1589",
+      "name": "Gather Victim Identity Information"
+    },
+    {
+      "framework": "attack",
+      "id": "T1586",
+      "name": "Compromise Accounts"
+    }
+  ],
+  "id": "identity-theft",
+  "indicators": [
+    {
+      "id": "new-account-anomaly",
+      "signal": "Accounts or credit opened in the subjects name",
+      "signal_cs": "Účty nebo úvěry založené na jméno oběti",
+      "telemetry": [
+        "osint-monitor",
+        "auth"
+      ],
+      "weight": 3
+    },
+    {
+      "id": "identity-doc-reuse",
+      "signal": "Leaked identity documents reused elsewhere",
+      "signal_cs": "Uniklé doklady totožnosti použité jinde",
+      "telemetry": [
+        "osint-monitor"
+      ],
+      "weight": 2
+    }
+  ],
+  "mitigating_controls": {
+    "cis": [],
+    "nist": []
+  },
+  "name": {
+    "cs": "Krádež identity",
+    "en": "Identity theft"
+  },
+  "references": [
+    "https://attack.mitre.org/techniques/T1589/"
+  ],
+  "score": {
+    "covered": 5,
+    "exposure": 0,
+    "percent": 100,
+    "total": 5
+  },
+  "sigma": [
+    {
+      "attack_id": "T1586",
+      "tag": "attack.t1586",
+      "url": "https://github.com/search?q=repo%3ASigmaHQ%2Fsigma+attack.t1586&type=code"
+    },
+    {
+      "attack_id": "T1589",
+      "tag": "attack.t1589",
+      "url": "https://github.com/search?q=repo%3ASigmaHQ%2Fsigma+attack.t1589&type=code"
+    }
+  ],
+  "summary": {
+    "cs": "Neoprávněné využití cizí identity.",
+    "en": "Unauthorised use of another persons identity."
+  },
+  "url": "https://korczis.github.io/weapon-ceh-site/techniques/identity-theft/"
+}

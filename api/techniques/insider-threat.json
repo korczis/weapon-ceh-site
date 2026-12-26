@@ -1,0 +1,280 @@
+{
+  "api_url": "https://korczis.github.io/weapon-ceh-site/api/techniques/insider-threat.json",
+  "attack": [
+    "T1078"
+  ],
+  "category": "insider",
+  "controls": [
+    {
+      "control": "Least privilege and joiner-mover-leaver process",
+      "control_cs": "Nejmenší oprávnění a proces příchod-přesun-odchod",
+      "covers": [
+        "abnormal-access"
+      ],
+      "id": "least-privilege",
+      "kind": "prevent"
+    },
+    {
+      "control": "User-behaviour analytics on sensitive data",
+      "control_cs": "Analytika chování uživatelů u citlivých dat",
+      "covers": [
+        "mass-download",
+        "abnormal-access"
+      ],
+      "id": "uba-monitoring",
+      "kind": "detect"
+    }
+  ],
+  "csf_functions": [
+    {
+      "id": "PR",
+      "kind": "prevent",
+      "name": "Protect"
+    },
+    {
+      "id": "DE",
+      "kind": "detect",
+      "name": "Detect"
+    }
+  ],
+  "d3fend": [
+    {
+      "id": "d3f:AccessPolicyAdministration",
+      "label": "Access Policy Administration",
+      "url": "https://d3fend.mitre.org/technique/d3f:AccessPolicyAdministration/"
+    },
+    {
+      "id": "d3f:CredentialEviction",
+      "label": "Credential Eviction",
+      "url": "https://d3fend.mitre.org/technique/d3f:CredentialEviction/"
+    },
+    {
+      "id": "d3f:OperationalActivityMapping",
+      "label": "Operational Activity Mapping",
+      "url": "https://d3fend.mitre.org/technique/d3f:OperationalActivityMapping/"
+    },
+    {
+      "id": "d3f:RestoreAccess",
+      "label": "Restore Access",
+      "url": "https://d3fend.mitre.org/technique/d3f:RestoreAccess/"
+    },
+    {
+      "id": "d3f:UserBehaviorAnalysis",
+      "label": "User Behavior Analysis",
+      "url": "https://d3fend.mitre.org/technique/d3f:UserBehaviorAnalysis/"
+    }
+  ],
+  "frameworks": [
+    {
+      "framework": "attack",
+      "id": "T1078",
+      "name": "Valid Accounts"
+    }
+  ],
+  "id": "insider-threat",
+  "indicators": [
+    {
+      "id": "abnormal-access",
+      "signal": "Access outside role, hours or need",
+      "signal_cs": "Přístup mimo roli, pracovní dobu nebo potřebu",
+      "telemetry": [
+        "auth",
+        "data-access"
+      ],
+      "weight": 3
+    },
+    {
+      "id": "mass-download",
+      "signal": "Mass download before departure",
+      "signal_cs": "Hromadné stahování před odchodem",
+      "telemetry": [
+        "data-access",
+        "proxy-web"
+      ],
+      "weight": 2
+    }
+  ],
+  "mitigating_controls": {
+    "cis": [
+      {
+        "id": "CIS-3.3",
+        "url": "https://cas.docs.cisecurity.org/en/latest/source/Controls3/"
+      },
+      {
+        "id": "CIS-4.3",
+        "url": "https://cas.docs.cisecurity.org/en/latest/source/Controls4/"
+      },
+      {
+        "id": "CIS-4.7",
+        "url": "https://cas.docs.cisecurity.org/en/latest/source/Controls4/"
+      },
+      {
+        "id": "CIS-5.2",
+        "url": "https://cas.docs.cisecurity.org/en/latest/source/Controls5/"
+      },
+      {
+        "id": "CIS-5.3",
+        "url": "https://cas.docs.cisecurity.org/en/latest/source/Controls5/"
+      },
+      {
+        "id": "CIS-5.4",
+        "url": "https://cas.docs.cisecurity.org/en/latest/source/Controls5/"
+      },
+      {
+        "id": "CIS-6.2",
+        "url": "https://cas.docs.cisecurity.org/en/latest/source/Controls6/"
+      },
+      {
+        "id": "CIS-6.5",
+        "url": "https://cas.docs.cisecurity.org/en/latest/source/Controls6/"
+      },
+      {
+        "id": "CIS-13.5",
+        "url": "https://cas.docs.cisecurity.org/en/latest/source/Controls13/"
+      },
+      {
+        "id": "CIS-15.7",
+        "url": "https://cas.docs.cisecurity.org/en/latest/source/Controls15/"
+      },
+      {
+        "id": "CIS-16.3",
+        "url": "https://cas.docs.cisecurity.org/en/latest/source/Controls16/"
+      },
+      {
+        "id": "CIS-16.10",
+        "url": "https://cas.docs.cisecurity.org/en/latest/source/Controls16/"
+      },
+      {
+        "id": "CIS-16.12",
+        "url": "https://cas.docs.cisecurity.org/en/latest/source/Controls16/"
+      }
+    ],
+    "nist": [
+      {
+        "id": "AC-02",
+        "name": "Account Management"
+      },
+      {
+        "id": "AC-03",
+        "name": "Access Enforcement"
+      },
+      {
+        "id": "AC-05",
+        "name": "Separation of Duties"
+      },
+      {
+        "id": "AC-06",
+        "name": "Least Privilege"
+      },
+      {
+        "id": "CA-03",
+        "name": "Information Exchange"
+      },
+      {
+        "id": "CA-07",
+        "name": "Continuous Monitoring"
+      },
+      {
+        "id": "CM-05",
+        "name": "Access Restrictions for Change"
+      },
+      {
+        "id": "CM-06",
+        "name": "Configuration Settings"
+      },
+      {
+        "id": "CM-07",
+        "name": "Least Functionality"
+      },
+      {
+        "id": "IA-02",
+        "name": "Identification and Authentication (Organizational Users)"
+      },
+      {
+        "id": "IA-05",
+        "name": "Authenticator Management"
+      },
+      {
+        "id": "IA-12",
+        "name": "Identity Proofing"
+      },
+      {
+        "id": "IA-13",
+        "name": "Identity Providers and Authorization Servers"
+      },
+      {
+        "id": "RA-05",
+        "name": "Vulnerability Monitoring and Scanning"
+      },
+      {
+        "id": "SA-03",
+        "name": "System Development Life Cycle"
+      },
+      {
+        "id": "SA-04",
+        "name": "Acquisition Process"
+      },
+      {
+        "id": "SA-08",
+        "name": "Security and Privacy Engineering Principles"
+      },
+      {
+        "id": "SA-10",
+        "name": "Developer Configuration Management"
+      },
+      {
+        "id": "SA-11",
+        "name": "Developer Testing and Evaluation"
+      },
+      {
+        "id": "SA-15",
+        "name": "Development Process, Standards, and Tools"
+      },
+      {
+        "id": "SA-17",
+        "name": "Developer Security and Privacy Architecture and Design"
+      },
+      {
+        "id": "SC-07",
+        "name": "Boundary Protection"
+      },
+      {
+        "id": "SC-28",
+        "name": "Protection of Information at Rest"
+      },
+      {
+        "id": "SC-43",
+        "name": "Usage Restrictions"
+      },
+      {
+        "id": "SI-04",
+        "name": "System Monitoring"
+      }
+    ]
+  },
+  "name": {
+    "cs": "Vnitřní hrozba",
+    "en": "Insider threat"
+  },
+  "references": [
+    "https://attack.mitre.org/techniques/T1078/"
+  ],
+  "score": {
+    "covered": 5,
+    "exposure": 0,
+    "percent": 100,
+    "total": 5
+  },
+  "sigma": [
+    {
+      "attack_id": "T1078",
+      "tag": "attack.t1078",
+      "url": "https://github.com/search?q=repo%3ASigmaHQ%2Fsigma+attack.t1078&type=code"
+    }
+  ],
+  "summary": {
+    "cs": "Zneužití legitimního přístupu oprávněnou osobou.",
+    "en": "Misuse of legitimate access by an authorised person."
+  },
+  "url": "https://korczis.github.io/weapon-ceh-site/techniques/insider-threat/"
+}

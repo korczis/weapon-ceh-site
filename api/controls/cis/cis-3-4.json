@@ -1,0 +1,9 @@
+{
+  "cis_url": "https://cas.docs.cisecurity.org/en/latest/source/Controls3/",
+  "framework": "CIS Controls v8",
+  "id": "CIS-3.4",
+  "mitigates": [
+    "data-destruction"
+  ],
+  "url": "https://korczis.github.io/weapon-ceh-site/controls/cis/cis-3-4/"
+}

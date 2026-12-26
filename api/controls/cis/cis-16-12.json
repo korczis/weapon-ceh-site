@@ -1,0 +1,11 @@
+{
+  "cis_url": "https://cas.docs.cisecurity.org/en/latest/source/Controls16/",
+  "framework": "CIS Controls v8",
+  "id": "CIS-16.12",
+  "mitigates": [
+    "account-takeover",
+    "insider-threat",
+    "supply-chain-attack"
+  ],
+  "url": "https://korczis.github.io/weapon-ceh-site/controls/cis/cis-16-12/"
+}

@@ -1,0 +1,10 @@
+{
+  "cis_url": "https://cas.docs.cisecurity.org/en/latest/source/Controls7/",
+  "framework": "CIS Controls v8",
+  "id": "CIS-7.3",
+  "mitigates": [
+    "privilege-escalation",
+    "supply-chain-attack"
+  ],
+  "url": "https://korczis.github.io/weapon-ceh-site/controls/cis/cis-7-3/"
+}

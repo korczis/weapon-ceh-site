@@ -1,0 +1,10 @@
+{
+  "framework": "NIST SP 800-53 Rev 5",
+  "id": "RA-10",
+  "mitigates": [
+    "privilege-escalation",
+    "supply-chain-attack"
+  ],
+  "name": "Threat Hunting",
+  "url": "https://korczis.github.io/weapon-ceh-site/controls/nist/ra-10/"
+}

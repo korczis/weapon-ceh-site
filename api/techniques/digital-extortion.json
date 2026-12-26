@@ -1,0 +1,113 @@
+{
+  "api_url": "https://korczis.github.io/weapon-ceh-site/api/techniques/digital-extortion.json",
+  "attack": [
+    "T1657"
+  ],
+  "category": "impact",
+  "controls": [
+    {
+      "control": "Extortion incident and legal playbook",
+      "control_cs": "Playbook pro vydírání a právní postup",
+      "covers": [
+        "extortion-demand"
+      ],
+      "id": "incident-playbook",
+      "kind": "respond"
+    },
+    {
+      "control": "Reduce leakable exposure and segment data",
+      "control_cs": "Snížit únikové vystavení a segmentovat data",
+      "covers": [
+        "proof-of-access"
+      ],
+      "id": "exposure-reduction",
+      "kind": "prevent"
+    }
+  ],
+  "csf_functions": [
+    {
+      "id": "PR",
+      "kind": "prevent",
+      "name": "Protect"
+    },
+    {
+      "id": "RS",
+      "kind": "respond",
+      "name": "Respond"
+    }
+  ],
+  "d3fend": [],
+  "frameworks": [
+    {
+      "framework": "attack",
+      "id": "T1657",
+      "name": "Financial Theft"
+    }
+  ],
+  "id": "digital-extortion",
+  "indicators": [
+    {
+      "id": "extortion-demand",
+      "signal": "A demand backed by threat of leak or damage",
+      "signal_cs": "Požadavek podložený hrozbou úniku nebo škody",
+      "telemetry": [
+        "email-gateway",
+        "osint-monitor"
+      ],
+      "weight": 3
+    },
+    {
+      "id": "proof-of-access",
+      "signal": "Attacker shows proof of access or data",
+      "signal_cs": "Útočník předvádí důkaz o přístupu nebo datech",
+      "telemetry": [
+        "osint-monitor",
+        "data-access"
+      ],
+      "weight": 2
+    }
+  ],
+  "mitigating_controls": {
+    "cis": [
+      {
+        "id": "CIS-6.8",
+        "url": "https://cas.docs.cisecurity.org/en/latest/source/Controls6/"
+      }
+    ],
+    "nist": [
+      {
+        "id": "AC-05",
+        "name": "Separation of Duties"
+      },
+      {
+        "id": "AC-06",
+        "name": "Least Privilege"
+      }
+    ]
+  },
+  "name": {
+    "cs": "Digitální vydírání",
+    "en": "Digital extortion"
+  },
+  "references": [
+    "https://attack.mitre.org/techniques/T1657/"
+  ],
+  "score": {
+    "covered": 5,
+    "exposure": 0,
+    "percent": 100,
+    "total": 5
+  },
+  "sigma": [
+    {
+      "attack_id": "T1657",
+      "tag": "attack.t1657",
+      "url": "https://github.com/search?q=repo%3ASigmaHQ%2Fsigma+attack.t1657&type=code"
+    }
+  ],
+  "summary": {
+    "cs": "Vydírání prostřednictvím digitálních prostředků.",
+    "en": "Extortion carried out by digital means."
+  },
+  "url": "https://korczis.github.io/weapon-ceh-site/techniques/digital-extortion/"
+}

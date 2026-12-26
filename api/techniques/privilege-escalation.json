@@ -1,0 +1,347 @@
+{
+  "api_url": "https://korczis.github.io/weapon-ceh-site/api/techniques/privilege-escalation.json",
+  "attack": [
+    "T1068",
+    "T1548"
+  ],
+  "category": "privilege",
+  "controls": [
+    {
+      "control": "Patch and harden elevation paths",
+      "control_cs": "Záplatovat a zpevnit cesty ke zvýšení oprávnění",
+      "covers": [
+        "local-exploit"
+      ],
+      "id": "patch-and-harden",
+      "kind": "prevent"
+    },
+    {
+      "control": "Monitor and alert on elevation events",
+      "control_cs": "Monitorovat a upozorňovat na zvýšení oprávnění",
+      "covers": [
+        "elevation-anomaly",
+        "local-exploit"
+      ],
+      "id": "elevation-monitoring",
+      "kind": "detect"
+    }
+  ],
+  "csf_functions": [
+    {
+      "id": "PR",
+      "kind": "prevent",
+      "name": "Protect"
+    },
+    {
+      "id": "DE",
+      "kind": "detect",
+      "name": "Detect"
+    }
+  ],
+  "d3fend": [
+    {
+      "id": "d3f:AccessMediation",
+      "label": "Access Mediation",
+      "url": "https://d3fend.mitre.org/technique/d3f:AccessMediation/"
+    },
+    {
+      "id": "d3f:AccessPolicyAdministration",
+      "label": "Access Policy Administration",
+      "url": "https://d3fend.mitre.org/technique/d3f:AccessPolicyAdministration/"
+    },
+    {
+      "id": "d3f:ApplicationHardening",
+      "label": "Application Hardening",
+      "url": "https://d3fend.mitre.org/technique/d3f:ApplicationHardening/"
+    },
+    {
+      "id": "d3f:AssetInventory",
+      "label": "Asset Inventory",
+      "url": "https://d3fend.mitre.org/technique/d3f:AssetInventory/"
+    },
+    {
+      "id": "d3f:ContentFiltering",
+      "label": "Content Filtering",
+      "url": "https://d3fend.mitre.org/technique/d3f:ContentFiltering/"
+    },
+    {
+      "id": "d3f:CredentialEviction",
+      "label": "Credential Eviction",
+      "url": "https://d3fend.mitre.org/technique/d3f:CredentialEviction/"
+    },
+    {
+      "id": "d3f:DecoyObject",
+      "label": "Decoy Object",
+      "url": "https://d3fend.mitre.org/technique/d3f:DecoyObject/"
+    },
+    {
+      "id": "d3f:ExecutionIsolation",
+      "label": "Execution Isolation",
+      "url": "https://d3fend.mitre.org/technique/d3f:ExecutionIsolation/"
+    },
+    {
+      "id": "d3f:FileAnalysis",
+      "label": "File Analysis",
+      "url": "https://d3fend.mitre.org/technique/d3f:FileAnalysis/"
+    },
+    {
+      "id": "d3f:NetworkMapping",
+      "label": "Network Mapping",
+      "url": "https://d3fend.mitre.org/technique/d3f:NetworkMapping/"
+    },
+    {
+      "id": "d3f:ObjectEviction",
+      "label": "Object Eviction",
+      "url": "https://d3fend.mitre.org/technique/d3f:ObjectEviction/"
+    },
+    {
+      "id": "d3f:OperationalActivityMapping",
+      "label": "Operational Activity Mapping",
+      "url": "https://d3fend.mitre.org/technique/d3f:OperationalActivityMapping/"
+    },
+    {
+      "id": "d3f:PlatformHardening",
+      "label": "Platform Hardening",
+      "url": "https://d3fend.mitre.org/technique/d3f:PlatformHardening/"
+    },
+    {
+      "id": "d3f:PlatformMonitoring",
+      "label": "Platform Monitoring",
+      "url": "https://d3fend.mitre.org/technique/d3f:PlatformMonitoring/"
+    },
+    {
+      "id": "d3f:ProcessAnalysis",
+      "label": "Process Analysis",
+      "url": "https://d3fend.mitre.org/technique/d3f:ProcessAnalysis/"
+    },
+    {
+      "id": "d3f:RestoreAccess",
+      "label": "Restore Access",
+      "url": "https://d3fend.mitre.org/technique/d3f:RestoreAccess/"
+    },
+    {
+      "id": "d3f:RestoreObject",
+      "label": "Restore Object",
+      "url": "https://d3fend.mitre.org/technique/d3f:RestoreObject/"
+    }
+  ],
+  "frameworks": [
+    {
+      "framework": "attack",
+      "id": "T1068",
+      "name": "Exploitation for Privilege Escalation"
+    },
+    {
+      "framework": "attack",
+      "id": "T1548",
+      "name": "Abuse Elevation Control Mechanism"
+    }
+  ],
+  "id": "privilege-escalation",
+  "indicators": [
+    {
+      "id": "elevation-anomaly",
+      "signal": "Unexpected elevation or token manipulation",
+      "signal_cs": "Neočekávané zvýšení oprávnění nebo manipulace s tokenem",
+      "telemetry": [
+        "os-audit",
+        "edr-process"
+      ],
+      "weight": 3
+    },
+    {
+      "id": "local-exploit",
+      "signal": "Local exploit against a vulnerable component",
+      "signal_cs": "Lokální exploit proti zranitelné komponentě",
+      "telemetry": [
+        "edr-process",
+        "os-audit"
+      ],
+      "weight": 2
+    }
+  ],
+  "mitigating_controls": {
+    "cis": [
+      {
+        "id": "CIS-5.4",
+        "url": "https://cas.docs.cisecurity.org/en/latest/source/Controls5/"
+      },
+      {
+        "id": "CIS-6.8",
+        "url": "https://cas.docs.cisecurity.org/en/latest/source/Controls6/"
+      },
+      {
+        "id": "CIS-7.3",
+        "url": "https://cas.docs.cisecurity.org/en/latest/source/Controls7/"
+      },
+      {
+        "id": "CIS-7.4",
+        "url": "https://cas.docs.cisecurity.org/en/latest/source/Controls7/"
+      },
+      {
+        "id": "CIS-7.7",
+        "url": "https://cas.docs.cisecurity.org/en/latest/source/Controls7/"
+      },
+      {
+        "id": "CIS-9.1",
+        "url": "https://cas.docs.cisecurity.org/en/latest/source/Controls9/"
+      },
+      {
+        "id": "CIS-10.5",
+        "url": "https://cas.docs.cisecurity.org/en/latest/source/Controls10/"
+      }
+    ],
+    "nist": [
+      {
+        "id": "AC-02",
+        "name": "Account Management"
+      },
+      {
+        "id": "AC-03",
+        "name": "Access Enforcement"
+      },
+      {
+        "id": "AC-04",
+        "name": "Information Flow Enforcement"
+      },
+      {
+        "id": "AC-05",
+        "name": "Separation of Duties"
+      },
+      {
+        "id": "AC-06",
+        "name": "Least Privilege"
+      },
+      {
+        "id": "AC-16",
+        "name": "Security and Privacy Attributes"
+      },
+      {
+        "id": "CA-07",
+        "name": "Continuous Monitoring"
+      },
+      {
+        "id": "CM-02",
+        "name": "Baseline Configuration"
+      },
+      {
+        "id": "CM-03",
+        "name": "Configuration Change Control"
+      },
+      {
+        "id": "CM-05",
+        "name": "Access Restrictions for Change"
+      },
+      {
+        "id": "CM-06",
+        "name": "Configuration Settings"
+      },
+      {
+        "id": "CM-07",
+        "name": "Least Functionality"
+      },
+      {
+        "id": "CM-08",
+        "name": "System Component Inventory"
+      },
+      {
+        "id": "IA-02",
+        "name": "Identification and Authentication (Organizational Users)"
+      },
+      {
+        "id": "RA-05",
+        "name": "Vulnerability Monitoring and Scanning"
+      },
+      {
+        "id": "RA-10",
+        "name": "Threat Hunting"
+      },
+      {
+        "id": "SC-02",
+        "name": "Separation of System and User Functionality"
+      },
+      {
+        "id": "SC-03",
+        "name": "Security Function Isolation"
+      },
+      {
+        "id": "SC-07",
+        "name": "Boundary Protection"
+      },
+      {
+        "id": "SC-18",
+        "name": "Mobile Code"
+      },
+      {
+        "id": "SC-30",
+        "name": "Concealment and Misdirection"
+      },
+      {
+        "id": "SC-34",
+        "name": "Non-modifiable Executable Programs"
+      },
+      {
+        "id": "SC-39",
+        "name": "Process Isolation"
+      },
+      {
+        "id": "SI-02",
+        "name": "Flaw Remediation"
+      },
+      {
+        "id": "SI-03",
+        "name": "Malicious Code Protection"
+      },
+      {
+        "id": "SI-04",
+        "name": "System Monitoring"
+      },
+      {
+        "id": "SI-05",
+        "name": "Security Alerts, Advisories, and Directives"
+      },
+      {
+        "id": "SI-07",
+        "name": "Software, Firmware, and Information Integrity"
+      },
+      {
+        "id": "SI-12",
+        "name": "Information Management and Retention"
+      },
+      {
+        "id": "SI-16",
+        "name": "Memory Protection"
+      }
+    ]
+  },
+  "name": {
+    "cs": "Eskalace oprávnění",
+    "en": "Privilege escalation"
+  },
+  "references": [
+    "https://attack.mitre.org/techniques/T1068/"
+  ],
+  "score": {
+    "covered": 5,
+    "exposure": 0,
+    "percent": 100,
+    "total": 5
+  },
+  "sigma": [
+    {
+      "attack_id": "T1068",
+      "tag": "attack.t1068",
+      "url": "https://github.com/search?q=repo%3ASigmaHQ%2Fsigma+attack.t1068&type=code"
+    },
+    {
+      "attack_id": "T1548",
+      "tag": "attack.t1548",
+      "url": "https://github.com/search?q=repo%3ASigmaHQ%2Fsigma+attack.t1548&type=code"
+    }
+  ],
+  "summary": {
+    "cs": "Neoprávněné získání vyšších systémových oprávnění.",
+    "en": "Unauthorised gain of higher system privileges."
+  },
+  "url": "https://korczis.github.io/weapon-ceh-site/techniques/privilege-escalation/"
+}

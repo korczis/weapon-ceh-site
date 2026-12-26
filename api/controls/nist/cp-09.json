@@ -1,0 +1,12 @@
+{
+  "framework": "NIST SP 800-53 Rev 5",
+  "id": "CP-09",
+  "mitigates": [
+    "credential-theft",
+    "data-destruction",
+    "data-tampering",
+    "ransomware"
+  ],
+  "name": "System Backup",
+  "url": "https://korczis.github.io/weapon-ceh-site/controls/nist/cp-09/"
+}

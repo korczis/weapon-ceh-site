@@ -1,0 +1,12 @@
+{
+  "framework": "NIST SP 800-53 Rev 5",
+  "id": "AC-16",
+  "mitigates": [
+    "credential-theft",
+    "data-exfiltration",
+    "data-tampering",
+    "privilege-escalation"
+  ],
+  "name": "Security and Privacy Attributes",
+  "url": "https://korczis.github.io/weapon-ceh-site/controls/nist/ac-16/"
+}

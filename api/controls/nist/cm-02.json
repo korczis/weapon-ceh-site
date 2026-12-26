@@ -1,0 +1,18 @@
+{
+  "framework": "NIST SP 800-53 Rev 5",
+  "id": "CM-02",
+  "mitigates": [
+    "credential-theft",
+    "data-destruction",
+    "data-tampering",
+    "malware",
+    "phishing",
+    "privilege-escalation",
+    "ransomware",
+    "session-hijacking",
+    "social-engineering",
+    "supply-chain-attack"
+  ],
+  "name": "Baseline Configuration",
+  "url": "https://korczis.github.io/weapon-ceh-site/controls/nist/cm-02/"
+}

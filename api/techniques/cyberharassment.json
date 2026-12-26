@@ -1,0 +1,99 @@
+{
+  "api_url": "https://korczis.github.io/weapon-ceh-site/api/techniques/cyberharassment.json",
+  "attack": [
+    "T1656"
+  ],
+  "category": "harm",
+  "controls": [
+    {
+      "control": "Use platform blocking, filtering and reporting",
+      "control_cs": "Využít blokování, filtrování a hlášení platformy",
+      "covers": [
+        "abusive-messages"
+      ],
+      "id": "platform-controls",
+      "kind": "prevent"
+    },
+    {
+      "control": "Support process and escalation to authorities",
+      "control_cs": "Podpůrný proces a eskalace k úřadům",
+      "covers": [
+        "brigading",
+        "abusive-messages"
+      ],
+      "id": "support-and-escalation",
+      "kind": "respond"
+    }
+  ],
+  "csf_functions": [
+    {
+      "id": "PR",
+      "kind": "prevent",
+      "name": "Protect"
+    },
+    {
+      "id": "RS",
+      "kind": "respond",
+      "name": "Respond"
+    }
+  ],
+  "d3fend": [],
+  "frameworks": [
+    {
+      "framework": "attack",
+      "id": "T1656",
+      "name": "Impersonation"
+    }
+  ],
+  "id": "cyberharassment",
+  "indicators": [
+    {
+      "id": "abusive-messages",
+      "signal": "Sustained abusive or threatening messages",
+      "signal_cs": "Trvalé urážlivé nebo výhrůžné zprávy",
+      "telemetry": [
+        "app-log",
+        "osint-monitor"
+      ],
+      "weight": 3
+    },
+    {
+      "id": "brigading",
+      "signal": "Coordinated group harassment",
+      "signal_cs": "Koordinované skupinové obtěžování",
+      "telemetry": [
+        "osint-monitor"
+      ],
+      "weight": 2
+    }
+  ],
+  "mitigating_controls": {
+    "cis": [],
+    "nist": []
+  },
+  "name": {
+    "cs": "Kyberobtěžování",
+    "en": "Cyberharassment"
+  },
+  "references": [
+    "https://www.cisa.gov/"
+  ],
+  "score": {
+    "covered": 5,
+    "exposure": 0,
+    "percent": 100,
+    "total": 5
+  },
+  "sigma": [
+    {
+      "attack_id": "T1656",
+      "tag": "attack.t1656",
+      "url": "https://github.com/search?q=repo%3ASigmaHQ%2Fsigma+attack.t1656&type=code"
+    }
+  ],
+  "summary": {
+    "cs": "Obtěžování prostřednictvím digitálních kanálů.",
+    "en": "Harassment through digital channels."
+  },
+  "url": "https://korczis.github.io/weapon-ceh-site/techniques/cyberharassment/"
+}

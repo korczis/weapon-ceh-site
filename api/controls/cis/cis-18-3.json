@@ -1,0 +1,9 @@
+{
+  "cis_url": "https://cas.docs.cisecurity.org/en/latest/source/Controls18/",
+  "framework": "CIS Controls v8",
+  "id": "CIS-18.3",
+  "mitigates": [
+    "session-hijacking"
+  ],
+  "url": "https://korczis.github.io/weapon-ceh-site/controls/cis/cis-18-3/"
+}

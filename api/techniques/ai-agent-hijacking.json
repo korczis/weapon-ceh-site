@@ -1,0 +1,91 @@
+{
+  "api_url": "https://korczis.github.io/weapon-ceh-site/api/techniques/ai-agent-hijacking.json",
+  "attack": [],
+  "category": "ai",
+  "controls": [
+    {
+      "control": "Scope agent permissions and require approval",
+      "control_cs": "Omezit oprávnění agenta a vyžadovat schválení",
+      "covers": [
+        "out-of-scope-action"
+      ],
+      "id": "scoped-permissions",
+      "kind": "prevent"
+    },
+    {
+      "control": "Audit and bound every agent action",
+      "control_cs": "Auditovat a omezit každou akci agenta",
+      "covers": [
+        "untrusted-tool-input",
+        "out-of-scope-action"
+      ],
+      "id": "action-audit",
+      "kind": "detect"
+    }
+  ],
+  "csf_functions": [
+    {
+      "id": "PR",
+      "kind": "prevent",
+      "name": "Protect"
+    },
+    {
+      "id": "DE",
+      "kind": "detect",
+      "name": "Detect"
+    }
+  ],
+  "d3fend": [],
+  "frameworks": [
+    {
+      "framework": "owasp-llm",
+      "id": "LLM08",
+      "name": "Excessive Agency"
+    }
+  ],
+  "id": "ai-agent-hijacking",
+  "indicators": [
+    {
+      "id": "untrusted-tool-input",
+      "signal": "Agent acts on untrusted tool or web content",
+      "signal_cs": "Agent jedná podle nedůvěryhodného nástroje nebo webového obsahu",
+      "telemetry": [
+        "llm-telemetry"
+      ],
+      "weight": 3
+    },
+    {
+      "id": "out-of-scope-action",
+      "signal": "Agent takes an action outside its scope",
+      "signal_cs": "Agent provede akci mimo svůj rozsah",
+      "telemetry": [
+        "llm-telemetry",
+        "app-log"
+      ],
+      "weight": 3
+    }
+  ],
+  "mitigating_controls": {
+    "cis": [],
+    "nist": []
+  },
+  "name": {
+    "cs": "Únos AI agenta",
+    "en": "AI agent hijacking"
+  },
+  "references": [
+    "https://atlas.mitre.org/"
+  ],
+  "score": {
+    "covered": 6,
+    "exposure": 0,
+    "percent": 100,
+    "total": 6
+  },
+  "sigma": [],
+  "summary": {
+    "cs": "Neoprávněné ovlivnění chování autonomního agenta.",
+    "en": "Unauthorised influence over an autonomous agents behaviour."
+  },
+  "url": "https://korczis.github.io/weapon-ceh-site/techniques/ai-agent-hijacking/"
+}

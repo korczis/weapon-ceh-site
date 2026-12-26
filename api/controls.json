@@ -1,0 +1,1365 @@
+{
+  "cis": [
+    {
+      "api_url": "https://korczis.github.io/weapon-ceh-site/api/controls/cis/cis-2-5.json",
+      "cis_url": "https://cas.docs.cisecurity.org/en/latest/source/Controls2/",
+      "id": "CIS-2.5",
+      "mitigates": [
+        "malware"
+      ],
+      "url": "https://korczis.github.io/weapon-ceh-site/controls/cis/cis-2-5/"
+    },
+    {
+      "api_url": "https://korczis.github.io/weapon-ceh-site/api/controls/cis/cis-3-3.json",
+      "cis_url": "https://cas.docs.cisecurity.org/en/latest/source/Controls3/",
+      "id": "CIS-3.3",
+      "mitigates": [
+        "account-takeover",
+        "insider-threat"
+      ],
+      "url": "https://korczis.github.io/weapon-ceh-site/controls/cis/cis-3-3/"
+    },
+    {
+      "api_url": "https://korczis.github.io/weapon-ceh-site/api/controls/cis/cis-3-4.json",
+      "cis_url": "https://cas.docs.cisecurity.org/en/latest/source/Controls3/",
+      "id": "CIS-3.4",
+      "mitigates": [
+        "data-destruction"
+      ],
+      "url": "https://korczis.github.io/weapon-ceh-site/controls/cis/cis-3-4/"
+    },
+    {
+      "api_url": "https://korczis.github.io/weapon-ceh-site/api/controls/cis/cis-3-5.json",
+      "cis_url": "https://cas.docs.cisecurity.org/en/latest/source/Controls3/",
+      "id": "CIS-3.5",
+      "mitigates": [
+        "data-destruction"
+      ],
+      "url": "https://korczis.github.io/weapon-ceh-site/controls/cis/cis-3-5/"
+    },
+    {
+      "api_url": "https://korczis.github.io/weapon-ceh-site/api/controls/cis/cis-3-11.json",
+      "cis_url": "https://cas.docs.cisecurity.org/en/latest/source/Controls3/",
+      "id": "CIS-3.11",
+      "mitigates": [
+        "credential-theft",
+        "data-tampering"
+      ],
+      "url": "https://korczis.github.io/weapon-ceh-site/controls/cis/cis-3-11/"
+    },
+    {
+      "api_url": "https://korczis.github.io/weapon-ceh-site/api/controls/cis/cis-3-13.json",
+      "cis_url": "https://cas.docs.cisecurity.org/en/latest/source/Controls3/",
+      "id": "CIS-3.13",
+      "mitigates": [
+        "data-exfiltration"
+      ],
+      "url": "https://korczis.github.io/weapon-ceh-site/controls/cis/cis-3-13/"
+    },
+    {
+      "api_url": "https://korczis.github.io/weapon-ceh-site/api/controls/cis/cis-4-3.json",
+      "cis_url": "https://cas.docs.cisecurity.org/en/latest/source/Controls4/",
+      "id": "CIS-4.3",
+      "mitigates": [
+        "account-takeover",
+        "insider-threat"
+      ],
+      "url": "https://korczis.github.io/weapon-ceh-site/controls/cis/cis-4-3/"
+    },
+    {
+      "api_url": "https://korczis.github.io/weapon-ceh-site/api/controls/cis/cis-4-4.json",
+      "cis_url": "https://cas.docs.cisecurity.org/en/latest/source/Controls4/",
+      "id": "CIS-4.4",
+      "mitigates": [
+        "data-exfiltration"
+      ],
+      "url": "https://korczis.github.io/weapon-ceh-site/controls/cis/cis-4-4/"
+    },
+    {
+      "api_url": "https://korczis.github.io/weapon-ceh-site/api/controls/cis/cis-4-5.json",
+      "cis_url": "https://cas.docs.cisecurity.org/en/latest/source/Controls4/",
+      "id": "CIS-4.5",
+      "mitigates": [
+        "denial-of-service",
+        "session-hijacking"
+      ],
+      "url": "https://korczis.github.io/weapon-ceh-site/controls/cis/cis-4-5/"
+    },
+    {
+      "api_url": "https://korczis.github.io/weapon-ceh-site/api/controls/cis/cis-4-6.json",
+      "cis_url": "https://cas.docs.cisecurity.org/en/latest/source/Controls4/",
+      "id": "CIS-4.6",
+      "mitigates": [
+        "data-tampering",
+        "session-hijacking"
+      ],
+      "url": "https://korczis.github.io/weapon-ceh-site/controls/cis/cis-4-6/"
+    },
+    {
+      "api_url": "https://korczis.github.io/weapon-ceh-site/api/controls/cis/cis-4-7.json",
+      "cis_url": "https://cas.docs.cisecurity.org/en/latest/source/Controls4/",
+      "id": "CIS-4.7",
+      "mitigates": [
+        "account-takeover",
+        "insider-threat"
+      ],
+      "url": "https://korczis.github.io/weapon-ceh-site/controls/cis/cis-4-7/"
+    },
+    {
+      "api_url": "https://korczis.github.io/weapon-ceh-site/api/controls/cis/cis-4-8.json",
+      "cis_url": "https://cas.docs.cisecurity.org/en/latest/source/Controls4/",
+      "id": "CIS-4.8",
+      "mitigates": [
+        "session-hijacking"
+      ],
+      "url": "https://korczis.github.io/weapon-ceh-site/controls/cis/cis-4-8/"
+    },
+    {
+      "api_url": "https://korczis.github.io/weapon-ceh-site/api/controls/cis/cis-4-11.json",
+      "cis_url": "https://cas.docs.cisecurity.org/en/latest/source/Controls4/",
+      "id": "CIS-4.11",
+      "mitigates": [
+        "session-hijacking"
+      ],
+      "url": "https://korczis.github.io/weapon-ceh-site/controls/cis/cis-4-11/"
+    },
+    {
+      "api_url": "https://korczis.github.io/weapon-ceh-site/api/controls/cis/cis-5-2.json",
+      "cis_url": "https://cas.docs.cisecurity.org/en/latest/source/Controls5/",
+      "id": "CIS-5.2",
+      "mitigates": [
+        "account-takeover",
+        "insider-threat"
+      ],
+      "url": "https://korczis.github.io/weapon-ceh-site/controls/cis/cis-5-2/"
+    },
+    {
+      "api_url": "https://korczis.github.io/weapon-ceh-site/api/controls/cis/cis-5-3.json",
+      "cis_url": "https://cas.docs.cisecurity.org/en/latest/source/Controls5/",
+      "id": "CIS-5.3",
+      "mitigates": [
+        "account-takeover",
+        "insider-threat"
+      ],
+      "url": "https://korczis.github.io/weapon-ceh-site/controls/cis/cis-5-3/"
+    },
+    {
+      "api_url": "https://korczis.github.io/weapon-ceh-site/api/controls/cis/cis-5-4.json",
+      "cis_url": "https://cas.docs.cisecurity.org/en/latest/source/Controls5/",
+      "id": "CIS-5.4",
+      "mitigates": [
+        "account-takeover",
+        "insider-threat",
+        "privilege-escalation"
+      ],
+      "url": "https://korczis.github.io/weapon-ceh-site/controls/cis/cis-5-4/"
+    },
+    {
+      "api_url": "https://korczis.github.io/weapon-ceh-site/api/controls/cis/cis-6-2.json",
+      "cis_url": "https://cas.docs.cisecurity.org/en/latest/source/Controls6/",
+      "id": "CIS-6.2",
+      "mitigates": [
+        "account-takeover",
+        "insider-threat"
+      ],
+      "url": "https://korczis.github.io/weapon-ceh-site/controls/cis/cis-6-2/"
+    },
+    {
+      "api_url": "https://korczis.github.io/weapon-ceh-site/api/controls/cis/cis-6-5.json",
+      "cis_url": "https://cas.docs.cisecurity.org/en/latest/source/Controls6/",
+      "id": "CIS-6.5",
+      "mitigates": [
+        "account-takeover",
+        "insider-threat"
+      ],
+      "url": "https://korczis.github.io/weapon-ceh-site/controls/cis/cis-6-5/"
+    },
+    {
+      "api_url": "https://korczis.github.io/weapon-ceh-site/api/controls/cis/cis-6-8.json",
+      "cis_url": "https://cas.docs.cisecurity.org/en/latest/source/Controls6/",
+      "id": "CIS-6.8",
+      "mitigates": [
+        "data-destruction",
+        "digital-extortion",
+        "financial-fraud",
+        "privilege-escalation",
+        "session-hijacking",
+        "supply-chain-attack"
+      ],
+      "url": "https://korczis.github.io/weapon-ceh-site/controls/cis/cis-6-8/"
+    },
+    {
+      "api_url": "https://korczis.github.io/weapon-ceh-site/api/controls/cis/cis-7-3.json",
+      "cis_url": "https://cas.docs.cisecurity.org/en/latest/source/Controls7/",
+      "id": "CIS-7.3",
+      "mitigates": [
+        "privilege-escalation",
+        "supply-chain-attack"
+      ],
+      "url": "https://korczis.github.io/weapon-ceh-site/controls/cis/cis-7-3/"
+    },
+    {
+      "api_url": "https://korczis.github.io/weapon-ceh-site/api/controls/cis/cis-7-4.json",
+      "cis_url": "https://cas.docs.cisecurity.org/en/latest/source/Controls7/",
+      "id": "CIS-7.4",
+      "mitigates": [
+        "credential-theft",
+        "privilege-escalation",
+        "session-hijacking"
+      ],
+      "url": "https://korczis.github.io/weapon-ceh-site/controls/cis/cis-7-4/"
+    },
+    {
+      "api_url": "https://korczis.github.io/weapon-ceh-site/api/controls/cis/cis-7-7.json",
+      "cis_url": "https://cas.docs.cisecurity.org/en/latest/source/Controls7/",
+      "id": "CIS-7.7",
+      "mitigates": [
+        "credential-theft",
+        "privilege-escalation",
+        "session-hijacking"
+      ],
+      "url": "https://korczis.github.io/weapon-ceh-site/controls/cis/cis-7-7/"
+    },
+    {
+      "api_url": "https://korczis.github.io/weapon-ceh-site/api/controls/cis/cis-9-1.json",
+      "cis_url": "https://cas.docs.cisecurity.org/en/latest/source/Controls9/",
+      "id": "CIS-9.1",
+      "mitigates": [
+        "privilege-escalation",
+        "session-hijacking"
+      ],
+      "url": "https://korczis.github.io/weapon-ceh-site/controls/cis/cis-9-1/"
+    },
+    {
+      "api_url": "https://korczis.github.io/weapon-ceh-site/api/controls/cis/cis-9-2.json",
+      "cis_url": "https://cas.docs.cisecurity.org/en/latest/source/Controls9/",
+      "id": "CIS-9.2",
+      "mitigates": [
+        "phishing"
+      ],
+      "url": "https://korczis.github.io/weapon-ceh-site/controls/cis/cis-9-2/"
+    },
+    {
+      "api_url": "https://korczis.github.io/weapon-ceh-site/api/controls/cis/cis-9-3.json",
+      "cis_url": "https://cas.docs.cisecurity.org/en/latest/source/Controls9/",
+      "id": "CIS-9.3",
+      "mitigates": [
+        "malware",
+        "phishing"
+      ],
+      "url": "https://korczis.github.io/weapon-ceh-site/controls/cis/cis-9-3/"
+    },
+    {
+      "api_url": "https://korczis.github.io/weapon-ceh-site/api/controls/cis/cis-9-4.json",
+      "cis_url": "https://cas.docs.cisecurity.org/en/latest/source/Controls9/",
+      "id": "CIS-9.4",
+      "mitigates": [
+        "session-hijacking"
+      ],
+      "url": "https://korczis.github.io/weapon-ceh-site/controls/cis/cis-9-4/"
+    },
+    {
+      "api_url": "https://korczis.github.io/weapon-ceh-site/api/controls/cis/cis-9-5.json",
+      "cis_url": "https://cas.docs.cisecurity.org/en/latest/source/Controls9/",
+      "id": "CIS-9.5",
+      "mitigates": [
+        "phishing"
+      ],
+      "url": "https://korczis.github.io/weapon-ceh-site/controls/cis/cis-9-5/"
+    },
+    {
+      "api_url": "https://korczis.github.io/weapon-ceh-site/api/controls/cis/cis-9-6.json",
+      "cis_url": "https://cas.docs.cisecurity.org/en/latest/source/Controls9/",
+      "id": "CIS-9.6",
+      "mitigates": [
+        "malware",
+        "phishing"
+      ],
+      "url": "https://korczis.github.io/weapon-ceh-site/controls/cis/cis-9-6/"
+    },
+    {
+      "api_url": "https://korczis.github.io/weapon-ceh-site/api/controls/cis/cis-9-7.json",
+      "cis_url": "https://cas.docs.cisecurity.org/en/latest/source/Controls9/",
+      "id": "CIS-9.7",
+      "mitigates": [
+        "malware",
+        "phishing"
+      ],
+      "url": "https://korczis.github.io/weapon-ceh-site/controls/cis/cis-9-7/"
+    },
+    {
+      "api_url": "https://korczis.github.io/weapon-ceh-site/api/controls/cis/cis-10-5.json",
+      "cis_url": "https://cas.docs.cisecurity.org/en/latest/source/Controls10/",
+      "id": "CIS-10.5",
+      "mitigates": [
+        "privilege-escalation"
+      ],
+      "url": "https://korczis.github.io/weapon-ceh-site/controls/cis/cis-10-5/"
+    },
+    {
+      "api_url": "https://korczis.github.io/weapon-ceh-site/api/controls/cis/cis-10-7.json",
+      "cis_url": "https://cas.docs.cisecurity.org/en/latest/source/Controls10/",
+      "id": "CIS-10.7",
+      "mitigates": [
+        "malware"
+      ],
+      "url": "https://korczis.github.io/weapon-ceh-site/controls/cis/cis-10-7/"
+    },
+    {
+      "api_url": "https://korczis.github.io/weapon-ceh-site/api/controls/cis/cis-11-2.json",
+      "cis_url": "https://cas.docs.cisecurity.org/en/latest/source/Controls11/",
+      "id": "CIS-11.2",
+      "mitigates": [
+        "data-destruction",
+        "data-tampering",
+        "ransomware"
+      ],
+      "url": "https://korczis.github.io/weapon-ceh-site/controls/cis/cis-11-2/"
+    },
+    {
+      "api_url": "https://korczis.github.io/weapon-ceh-site/api/controls/cis/cis-11-3.json",
+      "cis_url": "https://cas.docs.cisecurity.org/en/latest/source/Controls11/",
+      "id": "CIS-11.3",
+      "mitigates": [
+        "data-destruction",
+        "data-tampering",
+        "ransomware"
+      ],
+      "url": "https://korczis.github.io/weapon-ceh-site/controls/cis/cis-11-3/"
+    },
+    {
+      "api_url": "https://korczis.github.io/weapon-ceh-site/api/controls/cis/cis-11-4.json",
+      "cis_url": "https://cas.docs.cisecurity.org/en/latest/source/Controls11/",
+      "id": "CIS-11.4",
+      "mitigates": [
+        "data-destruction",
+        "data-tampering",
+        "ransomware"
+      ],
+      "url": "https://korczis.github.io/weapon-ceh-site/controls/cis/cis-11-4/"
+    },
+    {
+      "api_url": "https://korczis.github.io/weapon-ceh-site/api/controls/cis/cis-12-8.json",
+      "cis_url": "https://cas.docs.cisecurity.org/en/latest/source/Controls12/",
+      "id": "CIS-12.8",
+      "mitigates": [
+        "data-exfiltration",
+        "session-hijacking"
+      ],
+      "url": "https://korczis.github.io/weapon-ceh-site/controls/cis/cis-12-8/"
+    },
+    {
+      "api_url": "https://korczis.github.io/weapon-ceh-site/api/controls/cis/cis-13-5.json",
+      "cis_url": "https://cas.docs.cisecurity.org/en/latest/source/Controls13/",
+      "id": "CIS-13.5",
+      "mitigates": [
+        "account-takeover",
+        "insider-threat"
+      ],
+      "url": "https://korczis.github.io/weapon-ceh-site/controls/cis/cis-13-5/"
+    },
+    {
+      "api_url": "https://korczis.github.io/weapon-ceh-site/api/controls/cis/cis-13-7.json",
+      "cis_url": "https://cas.docs.cisecurity.org/en/latest/source/Controls13/",
+      "id": "CIS-13.7",
+      "mitigates": [
+        "credential-theft",
+        "malware",
+        "ransomware"
+      ],
+      "url": "https://korczis.github.io/weapon-ceh-site/controls/cis/cis-13-7/"
+    },
+    {
+      "api_url": "https://korczis.github.io/weapon-ceh-site/api/controls/cis/cis-13-8.json",
+      "cis_url": "https://cas.docs.cisecurity.org/en/latest/source/Controls13/",
+      "id": "CIS-13.8",
+      "mitigates": [
+        "data-exfiltration",
+        "malware",
+        "phishing"
+      ],
+      "url": "https://korczis.github.io/weapon-ceh-site/controls/cis/cis-13-8/"
+    },
+    {
+      "api_url": "https://korczis.github.io/weapon-ceh-site/api/controls/cis/cis-13-10.json",
+      "cis_url": "https://cas.docs.cisecurity.org/en/latest/source/Controls13/",
+      "id": "CIS-13.10",
+      "mitigates": [
+        "data-exfiltration",
+        "malware",
+        "phishing",
+        "session-hijacking"
+      ],
+      "url": "https://korczis.github.io/weapon-ceh-site/controls/cis/cis-13-10/"
+    },
+    {
+      "api_url": "https://korczis.github.io/weapon-ceh-site/api/controls/cis/cis-15-7.json",
+      "cis_url": "https://cas.docs.cisecurity.org/en/latest/source/Controls15/",
+      "id": "CIS-15.7",
+      "mitigates": [
+        "account-takeover",
+        "insider-threat"
+      ],
+      "url": "https://korczis.github.io/weapon-ceh-site/controls/cis/cis-15-7/"
+    },
+    {
+      "api_url": "https://korczis.github.io/weapon-ceh-site/api/controls/cis/cis-16-3.json",
+      "cis_url": "https://cas.docs.cisecurity.org/en/latest/source/Controls16/",
+      "id": "CIS-16.3",
+      "mitigates": [
+        "account-takeover",
+        "insider-threat",
+        "supply-chain-attack"
+      ],
+      "url": "https://korczis.github.io/weapon-ceh-site/controls/cis/cis-16-3/"
+    },
+    {
+      "api_url": "https://korczis.github.io/weapon-ceh-site/api/controls/cis/cis-16-5.json",
+      "cis_url": "https://cas.docs.cisecurity.org/en/latest/source/Controls16/",
+      "id": "CIS-16.5",
+      "mitigates": [
+        "supply-chain-attack"
+      ],
+      "url": "https://korczis.github.io/weapon-ceh-site/controls/cis/cis-16-5/"
+    },
+    {
+      "api_url": "https://korczis.github.io/weapon-ceh-site/api/controls/cis/cis-16-8.json",
+      "cis_url": "https://cas.docs.cisecurity.org/en/latest/source/Controls16/",
+      "id": "CIS-16.8",
+      "mitigates": [
+        "data-tampering",
+        "session-hijacking"
+      ],
+      "url": "https://korczis.github.io/weapon-ceh-site/controls/cis/cis-16-8/"
+    },
+    {
+      "api_url": "https://korczis.github.io/weapon-ceh-site/api/controls/cis/cis-16-10.json",
+      "cis_url": "https://cas.docs.cisecurity.org/en/latest/source/Controls16/",
+      "id": "CIS-16.10",
+      "mitigates": [
+        "account-takeover",
+        "insider-threat",
+        "osint"
+      ],
+      "url": "https://korczis.github.io/weapon-ceh-site/controls/cis/cis-16-10/"
+    },
+    {
+      "api_url": "https://korczis.github.io/weapon-ceh-site/api/controls/cis/cis-16-11.json",
+      "cis_url": "https://cas.docs.cisecurity.org/en/latest/source/Controls16/",
+      "id": "CIS-16.11",
+      "mitigates": [
+        "supply-chain-attack"
+      ],
+      "url": "https://korczis.github.io/weapon-ceh-site/controls/cis/cis-16-11/"
+    },
+    {
+      "api_url": "https://korczis.github.io/weapon-ceh-site/api/controls/cis/cis-16-12.json",
+      "cis_url": "https://cas.docs.cisecurity.org/en/latest/source/Controls16/",
+      "id": "CIS-16.12",
+      "mitigates": [
+        "account-takeover",
+        "insider-threat",
+        "supply-chain-attack"
+      ],
+      "url": "https://korczis.github.io/weapon-ceh-site/controls/cis/cis-16-12/"
+    },
+    {
+      "api_url": "https://korczis.github.io/weapon-ceh-site/api/controls/cis/cis-18-3.json",
+      "cis_url": "https://cas.docs.cisecurity.org/en/latest/source/Controls18/",
+      "id": "CIS-18.3",
+      "mitigates": [
+        "session-hijacking"
+      ],
+      "url": "https://korczis.github.io/weapon-ceh-site/controls/cis/cis-18-3/"
+    }
+  ],
+  "nist": [
+    {
+      "api_url": "https://korczis.github.io/weapon-ceh-site/api/controls/nist/ac-02.json",
+      "id": "AC-02",
+      "mitigates": [
+        "account-takeover",
+        "credential-theft",
+        "data-exfiltration",
+        "insider-threat",
+        "malware",
+        "privilege-escalation",
+        "session-hijacking",
+        "supply-chain-attack"
+      ],
+      "name": "Account Management",
+      "url": "https://korczis.github.io/weapon-ceh-site/controls/nist/ac-02/"
+    },
+    {
+      "api_url": "https://korczis.github.io/weapon-ceh-site/api/controls/nist/ac-03.json",
+      "id": "AC-03",
+      "mitigates": [
+        "account-takeover",
+        "credential-theft",
+        "data-destruction",
+        "data-exfiltration",
+        "data-tampering",
+        "denial-of-service",
+        "insider-threat",
+        "malware",
+        "privilege-escalation",
+        "ransomware",
+        "session-hijacking",
+        "supply-chain-attack"
+      ],
+      "name": "Access Enforcement",
+      "url": "https://korczis.github.io/weapon-ceh-site/controls/nist/ac-03/"
+    },
+    {
+      "api_url": "https://korczis.github.io/weapon-ceh-site/api/controls/nist/ac-04.json",
+      "id": "AC-04",
+      "mitigates": [
+        "credential-theft",
+        "data-exfiltration",
+        "data-tampering",
+        "denial-of-service",
+        "malware",
+        "phishing",
+        "privilege-escalation",
+        "session-hijacking",
+        "social-engineering"
+      ],
+      "name": "Information Flow Enforcement",
+      "url": "https://korczis.github.io/weapon-ceh-site/controls/nist/ac-04/"
+    },
+    {
+      "api_url": "https://korczis.github.io/weapon-ceh-site/api/controls/nist/ac-05.json",
+      "id": "AC-05",
+      "mitigates": [
+        "account-takeover",
+        "credential-theft",
+        "digital-extortion",
+        "financial-fraud",
+        "insider-threat",
+        "malware",
+        "privilege-escalation",
+        "session-hijacking"
+      ],
+      "name": "Separation of Duties",
+      "url": "https://korczis.github.io/weapon-ceh-site/controls/nist/ac-05/"
+    },
+    {
+      "api_url": "https://korczis.github.io/weapon-ceh-site/api/controls/nist/ac-06.json",
+      "id": "AC-06",
+      "mitigates": [
+        "account-takeover",
+        "credential-theft",
+        "data-destruction",
+        "data-exfiltration",
+        "digital-extortion",
+        "financial-fraud",
+        "insider-threat",
+        "malware",
+        "privilege-escalation",
+        "ransomware",
+        "session-hijacking",
+        "supply-chain-attack"
+      ],
+      "name": "Least Privilege",
+      "url": "https://korczis.github.io/weapon-ceh-site/controls/nist/ac-06/"
+    },
+    {
+      "api_url": "https://korczis.github.io/weapon-ceh-site/api/controls/nist/ac-12.json",
+      "id": "AC-12",
+      "mitigates": [
+        "session-hijacking"
+      ],
+      "name": "Session Termination",
+      "url": "https://korczis.github.io/weapon-ceh-site/controls/nist/ac-12/"
+    },
+    {
+      "api_url": "https://korczis.github.io/weapon-ceh-site/api/controls/nist/ac-16.json",
+      "id": "AC-16",
+      "mitigates": [
+        "credential-theft",
+        "data-exfiltration",
+        "data-tampering",
+        "privilege-escalation"
+      ],
+      "name": "Security and Privacy Attributes",
+      "url": "https://korczis.github.io/weapon-ceh-site/controls/nist/ac-16/"
+    },
+    {
+      "api_url": "https://korczis.github.io/weapon-ceh-site/api/controls/nist/ac-17.json",
+      "id": "AC-17",
+      "mitigates": [
+        "data-tampering",
+        "malware",
+        "session-hijacking"
+      ],
+      "name": "Remote Access",
+      "url": "https://korczis.github.io/weapon-ceh-site/controls/nist/ac-17/"
+    },
+    {
+      "api_url": "https://korczis.github.io/weapon-ceh-site/api/controls/nist/ac-18.json",
+      "id": "AC-18",
+      "mitigates": [
+        "data-tampering"
+      ],
+      "name": "Wireless Access",
+      "url": "https://korczis.github.io/weapon-ceh-site/controls/nist/ac-18/"
+    },
+    {
+      "api_url": "https://korczis.github.io/weapon-ceh-site/api/controls/nist/ac-19.json",
+      "id": "AC-19",
+      "mitigates": [
+        "data-tampering"
+      ],
+      "name": "Access Control for Mobile Devices",
+      "url": "https://korczis.github.io/weapon-ceh-site/controls/nist/ac-19/"
+    },
+    {
+      "api_url": "https://korczis.github.io/weapon-ceh-site/api/controls/nist/ac-20.json",
+      "id": "AC-20",
+      "mitigates": [
+        "credential-theft",
+        "data-exfiltration",
+        "data-tampering",
+        "session-hijacking"
+      ],
+      "name": "Use of External Systems",
+      "url": "https://korczis.github.io/weapon-ceh-site/controls/nist/ac-20/"
+    },
+    {
+      "api_url": "https://korczis.github.io/weapon-ceh-site/api/controls/nist/ac-23.json",
+      "id": "AC-23",
+      "mitigates": [
+        "data-exfiltration"
+      ],
+      "name": "Data Mining Protection",
+      "url": "https://korczis.github.io/weapon-ceh-site/controls/nist/ac-23/"
+    },
+    {
+      "api_url": "https://korczis.github.io/weapon-ceh-site/api/controls/nist/ca-02.json",
+      "id": "CA-02",
+      "mitigates": [
+        "supply-chain-attack"
+      ],
+      "name": "Control Assessments",
+      "url": "https://korczis.github.io/weapon-ceh-site/controls/nist/ca-02/"
+    },
+    {
+      "api_url": "https://korczis.github.io/weapon-ceh-site/api/controls/nist/ca-03.json",
+      "id": "CA-03",
+      "mitigates": [
+        "account-takeover",
+        "data-exfiltration",
+        "insider-threat"
+      ],
+      "name": "Information Exchange",
+      "url": "https://korczis.github.io/weapon-ceh-site/controls/nist/ca-03/"
+    },
+    {
+      "api_url": "https://korczis.github.io/weapon-ceh-site/api/controls/nist/ca-07.json",
+      "id": "CA-07",
+      "mitigates": [
+        "account-takeover",
+        "credential-theft",
+        "data-exfiltration",
+        "data-tampering",
+        "denial-of-service",
+        "insider-threat",
+        "malware",
+        "phishing",
+        "privilege-escalation",
+        "session-hijacking",
+        "social-engineering",
+        "supply-chain-attack"
+      ],
+      "name": "Continuous Monitoring",
+      "url": "https://korczis.github.io/weapon-ceh-site/controls/nist/ca-07/"
+    },
+    {
+      "api_url": "https://korczis.github.io/weapon-ceh-site/api/controls/nist/cm-02.json",
+      "id": "CM-02",
+      "mitigates": [
+        "credential-theft",
+        "data-destruction",
+        "data-tampering",
+        "malware",
+        "phishing",
+        "privilege-escalation",
+        "ransomware",
+        "session-hijacking",
+        "social-engineering",
+        "supply-chain-attack"
+      ],
+      "name": "Baseline Configuration",
+      "url": "https://korczis.github.io/weapon-ceh-site/controls/nist/cm-02/"
+    },
+    {
+      "api_url": "https://korczis.github.io/weapon-ceh-site/api/controls/nist/cm-03.json",
+      "id": "CM-03",
+      "mitigates": [
+        "credential-theft",
+        "privilege-escalation",
+        "supply-chain-attack"
+      ],
+      "name": "Configuration Change Control",
+      "url": "https://korczis.github.io/weapon-ceh-site/controls/nist/cm-03/"
+    },
+    {
+      "api_url": "https://korczis.github.io/weapon-ceh-site/api/controls/nist/cm-05.json",
+      "id": "CM-05",
+      "mitigates": [
+        "account-takeover",
+        "credential-theft",
+        "insider-threat",
+        "malware",
+        "privilege-escalation",
+        "session-hijacking",
+        "supply-chain-attack"
+      ],
+      "name": "Access Restrictions for Change",
+      "url": "https://korczis.github.io/weapon-ceh-site/controls/nist/cm-05/"
+    },
+    {
+      "api_url": "https://korczis.github.io/weapon-ceh-site/api/controls/nist/cm-06.json",
+      "id": "CM-06",
+      "mitigates": [
+        "account-takeover",
+        "credential-theft",
+        "data-tampering",
+        "denial-of-service",
+        "insider-threat",
+        "malware",
+        "phishing",
+        "privilege-escalation",
+        "session-hijacking",
+        "social-engineering",
+        "supply-chain-attack"
+      ],
+      "name": "Configuration Settings",
+      "url": "https://korczis.github.io/weapon-ceh-site/controls/nist/cm-06/"
+    },
+    {
+      "api_url": "https://korczis.github.io/weapon-ceh-site/api/controls/nist/cm-07.json",
+      "id": "CM-07",
+      "mitigates": [
+        "account-takeover",
+        "credential-theft",
+        "data-tampering",
+        "denial-of-service",
+        "insider-threat",
+        "malware",
+        "privilege-escalation",
+        "session-hijacking",
+        "supply-chain-attack"
+      ],
+      "name": "Least Functionality",
+      "url": "https://korczis.github.io/weapon-ceh-site/controls/nist/cm-07/"
+    },
+    {
+      "api_url": "https://korczis.github.io/weapon-ceh-site/api/controls/nist/cm-08.json",
+      "id": "CM-08",
+      "mitigates": [
+        "data-tampering",
+        "malware",
+        "privilege-escalation",
+        "session-hijacking",
+        "supply-chain-attack"
+      ],
+      "name": "System Component Inventory",
+      "url": "https://korczis.github.io/weapon-ceh-site/controls/nist/cm-08/"
+    },
+    {
+      "api_url": "https://korczis.github.io/weapon-ceh-site/api/controls/nist/cm-11.json",
+      "id": "CM-11",
+      "mitigates": [
+        "malware",
+        "supply-chain-attack"
+      ],
+      "name": "User-installed Software",
+      "url": "https://korczis.github.io/weapon-ceh-site/controls/nist/cm-11/"
+    },
+    {
+      "api_url": "https://korczis.github.io/weapon-ceh-site/api/controls/nist/cp-02.json",
+      "id": "CP-02",
+      "mitigates": [
+        "data-destruction",
+        "ransomware"
+      ],
+      "name": "Contingency Plan",
+      "url": "https://korczis.github.io/weapon-ceh-site/controls/nist/cp-02/"
+    },
+    {
+      "api_url": "https://korczis.github.io/weapon-ceh-site/api/controls/nist/cp-06.json",
+      "id": "CP-06",
+      "mitigates": [
+        "data-tampering",
+        "ransomware"
+      ],
+      "name": "Alternate Storage Site",
+      "url": "https://korczis.github.io/weapon-ceh-site/controls/nist/cp-06/"
+    },
+    {
+      "api_url": "https://korczis.github.io/weapon-ceh-site/api/controls/nist/cp-07.json",
+      "id": "CP-07",
+      "mitigates": [
+        "data-destruction",
+        "data-tampering",
+        "ransomware"
+      ],
+      "name": "Alternate Processing Site",
+      "url": "https://korczis.github.io/weapon-ceh-site/controls/nist/cp-07/"
+    },
+    {
+      "api_url": "https://korczis.github.io/weapon-ceh-site/api/controls/nist/cp-09.json",
+      "id": "CP-09",
+      "mitigates": [
+        "credential-theft",
+        "data-destruction",
+        "data-tampering",
+        "ransomware"
+      ],
+      "name": "System Backup",
+      "url": "https://korczis.github.io/weapon-ceh-site/controls/nist/cp-09/"
+    },
+    {
+      "api_url": "https://korczis.github.io/weapon-ceh-site/api/controls/nist/cp-10.json",
+      "id": "CP-10",
+      "mitigates": [
+        "data-destruction",
+        "data-tampering",
+        "ransomware"
+      ],
+      "name": "System Recovery and Reconstitution",
+      "url": "https://korczis.github.io/weapon-ceh-site/controls/nist/cp-10/"
+    },
+    {
+      "api_url": "https://korczis.github.io/weapon-ceh-site/api/controls/nist/ia-02.json",
+      "id": "IA-02",
+      "mitigates": [
+        "account-takeover",
+        "credential-theft",
+        "insider-threat",
+        "malware",
+        "privilege-escalation",
+        "session-hijacking"
+      ],
+      "name": "Identification and Authentication (Organizational Users)",
+      "url": "https://korczis.github.io/weapon-ceh-site/controls/nist/ia-02/"
+    },
+    {
+      "api_url": "https://korczis.github.io/weapon-ceh-site/api/controls/nist/ia-04.json",
+      "id": "IA-04",
+      "mitigates": [
+        "credential-theft",
+        "session-hijacking"
+      ],
+      "name": "Identifier Management",
+      "url": "https://korczis.github.io/weapon-ceh-site/controls/nist/ia-04/"
+    },
+    {
+      "api_url": "https://korczis.github.io/weapon-ceh-site/api/controls/nist/ia-05.json",
+      "id": "IA-05",
+      "mitigates": [
+        "account-takeover",
+        "credential-theft",
+        "insider-threat",
+        "session-hijacking"
+      ],
+      "name": "Authenticator Management",
+      "url": "https://korczis.github.io/weapon-ceh-site/controls/nist/ia-05/"
+    },
+    {
+      "api_url": "https://korczis.github.io/weapon-ceh-site/api/controls/nist/ia-06.json",
+      "id": "IA-06",
+      "mitigates": [
+        "session-hijacking"
+      ],
+      "name": "Authentication Feedback",
+      "url": "https://korczis.github.io/weapon-ceh-site/controls/nist/ia-06/"
+    },
+    {
+      "api_url": "https://korczis.github.io/weapon-ceh-site/api/controls/nist/ia-08.json",
+      "id": "IA-08",
+      "mitigates": [
+        "malware"
+      ],
+      "name": "Identification and Authentication (Non-Organizational Users)",
+      "url": "https://korczis.github.io/weapon-ceh-site/controls/nist/ia-08/"
+    },
+    {
+      "api_url": "https://korczis.github.io/weapon-ceh-site/api/controls/nist/ia-09.json",
+      "id": "IA-09",
+      "mitigates": [
+        "malware",
+        "phishing",
+        "social-engineering"
+      ],
+      "name": "Service Identification and Authentication",
+      "url": "https://korczis.github.io/weapon-ceh-site/controls/nist/ia-09/"
+    },
+    {
+      "api_url": "https://korczis.github.io/weapon-ceh-site/api/controls/nist/ia-12.json",
+      "id": "IA-12",
+      "mitigates": [
+        "account-takeover",
+        "insider-threat"
+      ],
+      "name": "Identity Proofing",
+      "url": "https://korczis.github.io/weapon-ceh-site/controls/nist/ia-12/"
+    },
+    {
+      "api_url": "https://korczis.github.io/weapon-ceh-site/api/controls/nist/ia-13.json",
+      "id": "IA-13",
+      "mitigates": [
+        "account-takeover",
+        "insider-threat"
+      ],
+      "name": "Identity Providers and Authorization Servers",
+      "url": "https://korczis.github.io/weapon-ceh-site/controls/nist/ia-13/"
+    },
+    {
+      "api_url": "https://korczis.github.io/weapon-ceh-site/api/controls/nist/ra-05.json",
+      "id": "RA-05",
+      "mitigates": [
+        "account-takeover",
+        "insider-threat",
+        "malware",
+        "phishing",
+        "privilege-escalation",
+        "session-hijacking",
+        "supply-chain-attack"
+      ],
+      "name": "Vulnerability Monitoring and Scanning",
+      "url": "https://korczis.github.io/weapon-ceh-site/controls/nist/ra-05/"
+    },
+    {
+      "api_url": "https://korczis.github.io/weapon-ceh-site/api/controls/nist/ra-10.json",
+      "id": "RA-10",
+      "mitigates": [
+        "privilege-escalation",
+        "supply-chain-attack"
+      ],
+      "name": "Threat Hunting",
+      "url": "https://korczis.github.io/weapon-ceh-site/controls/nist/ra-10/"
+    },
+    {
+      "api_url": "https://korczis.github.io/weapon-ceh-site/api/controls/nist/sa-03.json",
+      "id": "SA-03",
+      "mitigates": [
+        "account-takeover",
+        "insider-threat"
+      ],
+      "name": "System Development Life Cycle",
+      "url": "https://korczis.github.io/weapon-ceh-site/controls/nist/sa-03/"
+    },
+    {
+      "api_url": "https://korczis.github.io/weapon-ceh-site/api/controls/nist/sa-04.json",
+      "id": "SA-04",
+      "mitigates": [
+        "account-takeover",
+        "insider-threat"
+      ],
+      "name": "Acquisition Process",
+      "url": "https://korczis.github.io/weapon-ceh-site/controls/nist/sa-04/"
+    },
+    {
+      "api_url": "https://korczis.github.io/weapon-ceh-site/api/controls/nist/sa-08.json",
+      "id": "SA-08",
+      "mitigates": [
+        "account-takeover",
+        "data-exfiltration",
+        "insider-threat"
+      ],
+      "name": "Security and Privacy Engineering Principles",
+      "url": "https://korczis.github.io/weapon-ceh-site/controls/nist/sa-08/"
+    },
+    {
+      "api_url": "https://korczis.github.io/weapon-ceh-site/api/controls/nist/sa-09.json",
+      "id": "SA-09",
+      "mitigates": [
+        "data-exfiltration"
+      ],
+      "name": "External System Services",
+      "url": "https://korczis.github.io/weapon-ceh-site/controls/nist/sa-09/"
+    },
+    {
+      "api_url": "https://korczis.github.io/weapon-ceh-site/api/controls/nist/sa-10.json",
+      "id": "SA-10",
+      "mitigates": [
+        "account-takeover",
+        "insider-threat"
+      ],
+      "name": "Developer Configuration Management",
+      "url": "https://korczis.github.io/weapon-ceh-site/controls/nist/sa-10/"
+    },
+    {
+      "api_url": "https://korczis.github.io/weapon-ceh-site/api/controls/nist/sa-11.json",
+      "id": "SA-11",
+      "mitigates": [
+        "account-takeover",
+        "insider-threat"
+      ],
+      "name": "Developer Testing and Evaluation",
+      "url": "https://korczis.github.io/weapon-ceh-site/controls/nist/sa-11/"
+    },
+    {
+      "api_url": "https://korczis.github.io/weapon-ceh-site/api/controls/nist/sa-15.json",
+      "id": "SA-15",
+      "mitigates": [
+        "account-takeover",
+        "insider-threat"
+      ],
+      "name": "Development Process, Standards, and Tools",
+      "url": "https://korczis.github.io/weapon-ceh-site/controls/nist/sa-15/"
+    },
+    {
+      "api_url": "https://korczis.github.io/weapon-ceh-site/api/controls/nist/sa-17.json",
+      "id": "SA-17",
+      "mitigates": [
+        "account-takeover",
+        "insider-threat"
+      ],
+      "name": "Developer Security and Privacy Architecture and Design",
+      "url": "https://korczis.github.io/weapon-ceh-site/controls/nist/sa-17/"
+    },
+    {
+      "api_url": "https://korczis.github.io/weapon-ceh-site/api/controls/nist/sa-22.json",
+      "id": "SA-22",
+      "mitigates": [
+        "supply-chain-attack"
+      ],
+      "name": "Unsupported System Components",
+      "url": "https://korczis.github.io/weapon-ceh-site/controls/nist/sa-22/"
+    },
+    {
+      "api_url": "https://korczis.github.io/weapon-ceh-site/api/controls/nist/sc-02.json",
+      "id": "SC-02",
+      "mitigates": [
+        "privilege-escalation"
+      ],
+      "name": "Separation of System and User Functionality",
+      "url": "https://korczis.github.io/weapon-ceh-site/controls/nist/sc-02/"
+    },
+    {
+      "api_url": "https://korczis.github.io/weapon-ceh-site/api/controls/nist/sc-03.json",
+      "id": "SC-03",
+      "mitigates": [
+        "privilege-escalation"
+      ],
+      "name": "Security Function Isolation",
+      "url": "https://korczis.github.io/weapon-ceh-site/controls/nist/sc-03/"
+    },
+    {
+      "api_url": "https://korczis.github.io/weapon-ceh-site/api/controls/nist/sc-04.json",
+      "id": "SC-04",
+      "mitigates": [
+        "data-tampering"
+      ],
+      "name": "Information in Shared System Resources",
+      "url": "https://korczis.github.io/weapon-ceh-site/controls/nist/sc-04/"
+    },
+    {
+      "api_url": "https://korczis.github.io/weapon-ceh-site/api/controls/nist/sc-07.json",
+      "id": "SC-07",
+      "mitigates": [
+        "account-takeover",
+        "data-exfiltration",
+        "data-tampering",
+        "denial-of-service",
+        "insider-threat",
+        "malware",
+        "phishing",
+        "privilege-escalation",
+        "session-hijacking",
+        "social-engineering"
+      ],
+      "name": "Boundary Protection",
+      "url": "https://korczis.github.io/weapon-ceh-site/controls/nist/sc-07/"
+    },
+    {
+      "api_url": "https://korczis.github.io/weapon-ceh-site/api/controls/nist/sc-13.json",
+      "id": "SC-13",
+      "mitigates": [
+        "data-exfiltration"
+      ],
+      "name": "Cryptographic Protection",
+      "url": "https://korczis.github.io/weapon-ceh-site/controls/nist/sc-13/"
+    },
+    {
+      "api_url": "https://korczis.github.io/weapon-ceh-site/api/controls/nist/sc-18.json",
+      "id": "SC-18",
+      "mitigates": [
+        "malware",
+        "privilege-escalation"
+      ],
+      "name": "Mobile Code",
+      "url": "https://korczis.github.io/weapon-ceh-site/controls/nist/sc-18/"
+    },
+    {
+      "api_url": "https://korczis.github.io/weapon-ceh-site/api/controls/nist/sc-20.json",
+      "id": "SC-20",
+      "mitigates": [
+        "phishing",
+        "social-engineering"
+      ],
+      "name": "Secure Name/Address Resolution Service (Authoritative Source)",
+      "url": "https://korczis.github.io/weapon-ceh-site/controls/nist/sc-20/"
+    },
+    {
+      "api_url": "https://korczis.github.io/weapon-ceh-site/api/controls/nist/sc-28.json",
+      "id": "SC-28",
+      "mitigates": [
+        "account-takeover",
+        "credential-theft",
+        "data-exfiltration",
+        "data-tampering",
+        "insider-threat"
+      ],
+      "name": "Protection of Information at Rest",
+      "url": "https://korczis.github.io/weapon-ceh-site/controls/nist/sc-28/"
+    },
+    {
+      "api_url": "https://korczis.github.io/weapon-ceh-site/api/controls/nist/sc-30.json",
+      "id": "SC-30",
+      "mitigates": [
+        "privilege-escalation"
+      ],
+      "name": "Concealment and Misdirection",
+      "url": "https://korczis.github.io/weapon-ceh-site/controls/nist/sc-30/"
+    },
+    {
+      "api_url": "https://korczis.github.io/weapon-ceh-site/api/controls/nist/sc-31.json",
+      "id": "SC-31",
+      "mitigates": [
+        "data-exfiltration"
+      ],
+      "name": "Covert Channel Analysis",
+      "url": "https://korczis.github.io/weapon-ceh-site/controls/nist/sc-31/"
+    },
+    {
+      "api_url": "https://korczis.github.io/weapon-ceh-site/api/controls/nist/sc-34.json",
+      "id": "SC-34",
+      "mitigates": [
+        "privilege-escalation"
+      ],
+      "name": "Non-modifiable Executable Programs",
+      "url": "https://korczis.github.io/weapon-ceh-site/controls/nist/sc-34/"
+    },
+    {
+      "api_url": "https://korczis.github.io/weapon-ceh-site/api/controls/nist/sc-36.json",
+      "id": "SC-36",
+      "mitigates": [
+        "data-tampering"
+      ],
+      "name": "Distributed Processing and Storage",
+      "url": "https://korczis.github.io/weapon-ceh-site/controls/nist/sc-36/"
+    },
+    {
+      "api_url": "https://korczis.github.io/weapon-ceh-site/api/controls/nist/sc-39.json",
+      "id": "SC-39",
+      "mitigates": [
+        "credential-theft",
+        "privilege-escalation"
+      ],
+      "name": "Process Isolation",
+      "url": "https://korczis.github.io/weapon-ceh-site/controls/nist/sc-39/"
+    },
+    {
+      "api_url": "https://korczis.github.io/weapon-ceh-site/api/controls/nist/sc-43.json",
+      "id": "SC-43",
+      "mitigates": [
+        "account-takeover",
+        "insider-threat"
+      ],
+      "name": "Usage Restrictions",
+      "url": "https://korczis.github.io/weapon-ceh-site/controls/nist/sc-43/"
+    },
+    {
+      "api_url": "https://korczis.github.io/weapon-ceh-site/api/controls/nist/sc-44.json",
+      "id": "SC-44",
+      "mitigates": [
+        "malware",
+        "phishing",
+        "social-engineering"
+      ],
+      "name": "Detonation Chambers",
+      "url": "https://korczis.github.io/weapon-ceh-site/controls/nist/sc-44/"
+    },
+    {
+      "api_url": "https://korczis.github.io/weapon-ceh-site/api/controls/nist/sc-46.json",
+      "id": "SC-46",
+      "mitigates": [
+        "data-tampering",
+        "session-hijacking"
+      ],
+      "name": "Cross Domain Policy Enforcement",
+      "url": "https://korczis.github.io/weapon-ceh-site/controls/nist/sc-46/"
+    },
+    {
+      "api_url": "https://korczis.github.io/weapon-ceh-site/api/controls/nist/si-02.json",
+      "id": "SI-02",
+      "mitigates": [
+        "credential-theft",
+        "malware",
+        "phishing",
+        "privilege-escalation",
+        "supply-chain-attack"
+      ],
+      "name": "Flaw Remediation",
+      "url": "https://korczis.github.io/weapon-ceh-site/controls/nist/si-02/"
+    },
+    {
+      "api_url": "https://korczis.github.io/weapon-ceh-site/api/controls/nist/si-03.json",
+      "id": "SI-03",
+      "mitigates": [
+        "credential-theft",
+        "data-destruction",
+        "data-exfiltration",
+        "malware",
+        "phishing",
+        "privilege-escalation",
+        "ransomware",
+        "session-hijacking",
+        "social-engineering",
+        "supply-chain-attack"
+      ],
+      "name": "Malicious Code Protection",
+      "url": "https://korczis.github.io/weapon-ceh-site/controls/nist/si-03/"
+    },
+    {
+      "api_url": "https://korczis.github.io/weapon-ceh-site/api/controls/nist/si-04.json",
+      "id": "SI-04",
+      "mitigates": [
+        "account-takeover",
+        "credential-theft",
+        "data-destruction",
+        "data-exfiltration",
+        "data-tampering",
+        "denial-of-service",
+        "insider-threat",
+        "malware",
+        "phishing",
+        "privilege-escalation",
+        "ransomware",
+        "session-hijacking",
+        "social-engineering",
+        "supply-chain-attack"
+      ],
+      "name": "System Monitoring",
+      "url": "https://korczis.github.io/weapon-ceh-site/controls/nist/si-04/"
+    },
+    {
+      "api_url": "https://korczis.github.io/weapon-ceh-site/api/controls/nist/si-05.json",
+      "id": "SI-05",
+      "mitigates": [
+        "privilege-escalation"
+      ],
+      "name": "Security Alerts, Advisories, and Directives",
+      "url": "https://korczis.github.io/weapon-ceh-site/controls/nist/si-05/"
+    },
+    {
+      "api_url": "https://korczis.github.io/weapon-ceh-site/api/controls/nist/si-07.json",
+      "id": "SI-07",
+      "mitigates": [
+        "credential-theft",
+        "data-destruction",
+        "data-tampering",
+        "malware",
+        "privilege-escalation",
+        "ransomware",
+        "supply-chain-attack"
+      ],
+      "name": "Software, Firmware, and Information Integrity",
+      "url": "https://korczis.github.io/weapon-ceh-site/controls/nist/si-07/"
+    },
+    {
+      "api_url": "https://korczis.github.io/weapon-ceh-site/api/controls/nist/si-08.json",
+      "id": "SI-08",
+      "mitigates": [
+        "malware",
+        "phishing",
+        "social-engineering"
+      ],
+      "name": "Spam Protection",
+      "url": "https://korczis.github.io/weapon-ceh-site/controls/nist/si-08/"
+    },
+    {
+      "api_url": "https://korczis.github.io/weapon-ceh-site/api/controls/nist/si-10.json",
+      "id": "SI-10",
+      "mitigates": [
+        "denial-of-service",
+        "malware"
+      ],
+      "name": "Information Input Validation",
+      "url": "https://korczis.github.io/weapon-ceh-site/controls/nist/si-10/"
+    },
+    {
+      "api_url": "https://korczis.github.io/weapon-ceh-site/api/controls/nist/si-12.json",
+      "id": "SI-12",
+      "mitigates": [
+        "credential-theft",
+        "data-tampering",
+        "privilege-escalation"
+      ],
+      "name": "Information Management and Retention",
+      "url": "https://korczis.github.io/weapon-ceh-site/controls/nist/si-12/"
+    },
+    {
+      "api_url": "https://korczis.github.io/weapon-ceh-site/api/controls/nist/si-15.json",
+      "id": "SI-15",
+      "mitigates": [
+        "denial-of-service"
+      ],
+      "name": "Information Output Filtering",
+      "url": "https://korczis.github.io/weapon-ceh-site/controls/nist/si-15/"
+    },
+    {
+      "api_url": "https://korczis.github.io/weapon-ceh-site/api/controls/nist/si-16.json",
+      "id": "SI-16",
+      "mitigates": [
+        "data-tampering",
+        "malware",
+        "privilege-escalation"
+      ],
+      "name": "Memory Protection",
+      "url": "https://korczis.github.io/weapon-ceh-site/controls/nist/si-16/"
+    },
+    {
+      "api_url": "https://korczis.github.io/weapon-ceh-site/api/controls/nist/si-23.json",
+      "id": "SI-23",
+      "mitigates": [
+        "data-tampering"
+      ],
+      "name": "Information Fragmentation",
+      "url": "https://korczis.github.io/weapon-ceh-site/controls/nist/si-23/"
+    },
+    {
+      "api_url": "https://korczis.github.io/weapon-ceh-site/api/controls/nist/sr-04.json",
+      "id": "SR-04",
+      "mitigates": [
+        "data-exfiltration",
+        "supply-chain-attack"
+      ],
+      "name": "Provenance",
+      "url": "https://korczis.github.io/weapon-ceh-site/controls/nist/sr-04/"
+    },
+    {
+      "api_url": "https://korczis.github.io/weapon-ceh-site/api/controls/nist/sr-05.json",
+      "id": "SR-05",
+      "mitigates": [
+        "supply-chain-attack"
+      ],
+      "name": "Acquisition Strategies, Tools, and Methods",
+      "url": "https://korczis.github.io/weapon-ceh-site/controls/nist/sr-05/"
+    },
+    {
+      "api_url": "https://korczis.github.io/weapon-ceh-site/api/controls/nist/sr-11.json",
+      "id": "SR-11",
+      "mitigates": [
+        "supply-chain-attack"
+      ],
+      "name": "Component Authenticity",
+      "url": "https://korczis.github.io/weapon-ceh-site/controls/nist/sr-11/"
+    }
+  ],
+  "origin": "https://korczis.github.io/weapon-ceh-site"
+}

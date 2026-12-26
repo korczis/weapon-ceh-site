@@ -1,0 +1,99 @@
+{
+  "api_url": "https://korczis.github.io/weapon-ceh-site/api/techniques/impersonation.json",
+  "attack": [
+    "T1656"
+  ],
+  "category": "social",
+  "controls": [
+    {
+      "control": "Publish and use verified official channels",
+      "control_cs": "Zveřejnit a používat ověřené oficiální kanály",
+      "covers": [
+        "spoofed-identity"
+      ],
+      "id": "verified-channels",
+      "kind": "prevent"
+    },
+    {
+      "control": "Monitor for brand and executive abuse",
+      "control_cs": "Monitorovat zneužití značky a vedení",
+      "covers": [
+        "brand-abuse",
+        "spoofed-identity"
+      ],
+      "id": "brand-monitoring",
+      "kind": "detect"
+    }
+  ],
+  "csf_functions": [
+    {
+      "id": "PR",
+      "kind": "prevent",
+      "name": "Protect"
+    },
+    {
+      "id": "DE",
+      "kind": "detect",
+      "name": "Detect"
+    }
+  ],
+  "d3fend": [],
+  "frameworks": [
+    {
+      "framework": "attack",
+      "id": "T1656",
+      "name": "Impersonation"
+    }
+  ],
+  "id": "impersonation",
+  "indicators": [
+    {
+      "id": "spoofed-identity",
+      "signal": "Messages or profiles that spoof a trusted party",
+      "signal_cs": "Zprávy nebo profily předstírající důvěryhodnou stranu",
+      "telemetry": [
+        "email-gateway",
+        "osint-monitor"
+      ],
+      "weight": 3
+    },
+    {
+      "id": "brand-abuse",
+      "signal": "Brand or executive name abused",
+      "signal_cs": "Zneužití značky nebo jména vedení",
+      "telemetry": [
+        "osint-monitor"
+      ],
+      "weight": 2
+    }
+  ],
+  "mitigating_controls": {
+    "cis": [],
+    "nist": []
+  },
+  "name": {
+    "cs": "Vydávání se za jiného",
+    "en": "Impersonation"
+  },
+  "references": [
+    "https://attack.mitre.org/techniques/T1656/"
+  ],
+  "score": {
+    "covered": 5,
+    "exposure": 0,
+    "percent": 100,
+    "total": 5
+  },
+  "sigma": [
+    {
+      "attack_id": "T1656",
+      "tag": "attack.t1656",
+      "url": "https://github.com/search?q=repo%3ASigmaHQ%2Fsigma+attack.t1656&type=code"
+    }
+  ],
+  "summary": {
+    "cs": "Vydávání se za jinou osobu nebo organizaci.",
+    "en": "Posing as another person or organisation."
+  },
+  "url": "https://korczis.github.io/weapon-ceh-site/techniques/impersonation/"
+}
